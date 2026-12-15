@@ -1,0 +1,500 @@
+{
+  "schema": "connectome.kitchen-agent/v1",
+  "pins": {
+    "node": {
+      "version": "24.14.0",
+      "sha256": "e237a2839d0cbdc9a9a2adda1a184afc0f5b20306ffbe923af5686550472d8a8"
+    },
+    "bun": {
+      "version": "1.4.4",
+      "input": "bun",
+      "sha256": "10702245766b225e70bbf6235fd6b47214fd94b4760d00ffaed8ab0df57ac235",
+      "url": "https://unpkg.com/@oven/bun-linux-x64@1.4.4/bin/bun"
+    },
+    "cook": {
+      "commit": "33ca46392867c7ca0841786cadb522b561f87ab6",
+      "input": "cook.bundle",
+      "sha256": "80fee7bb5fb5b1e399d1b5758bc784361c4aafb5c61d0ee1c514306beb815c51",
+      "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/cook.bundle"
+    },
+    "host": {
+      "git": "https://github.com/theaspirational/connectome-host.git",
+      "commit": "58d2e995313372bd4c246b5c3773d1167fdfbf5f",
+      "tree": "c656debc813adcfb2c429ad904f53d372f86d2cb"
+    },
+    "packages": {
+      "agent-framework": {
+        "name": "@animalabs/agent-framework",
+        "version": "0.34.0",
+        "input": "animalabs-agent-framework-0.34.0.tgz",
+        "sha256": "8f38676fd5925981e8e9cac240b05ea2d57dcd779354792c6e180ad448abc8e3",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/animalabs-agent-framework-0.34.0.tgz"
+      },
+      "chronicle": {
+        "name": "@animalabs/chronicle",
+        "version": "0.6.0",
+        "input": "animalabs-chronicle-0.6.0.tgz",
+        "sha256": "81c28926de6da7d60bad5bcbed985a3154f4322b22545b9ebfd2487d2fedad14",
+        "url": "https://registry.npmjs.org/@animalabs/chronicle/-/chronicle-0.6.0.tgz"
+      },
+      "context-manager": {
+        "name": "@animalabs/context-manager",
+        "version": "0.27.0",
+        "input": "animalabs-context-manager-0.27.0.tgz",
+        "sha256": "3da65136f04ee2d0c453a369c343f407783353c220ca2f476032aa722687258e",
+        "url": "https://registry.npmjs.org/@animalabs/context-manager/-/context-manager-0.27.0.tgz"
+      },
+      "membrane": {
+        "name": "@animalabs/membrane",
+        "version": "0.10.4",
+        "input": "animalabs-membrane-0.10.4.tgz",
+        "sha256": "5036daef24fcbdcb67cedca0042ffc917ae5b9d1ba06b7fd527e71a291175e48",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/animalabs-membrane-0.10.4.tgz"
+      }
+    }
+  },
+  "parameters": {
+    "dna_sha256": {
+      "kind": "sha256",
+      "default": "d0d178f147c3ff680b216ce22b9fd8302f0e5246519a134143395b04220251d4"
+    },
+    "effort": {
+      "kind": "word",
+      "default": "high"
+    },
+    "shell": {
+      "kind": "toggle",
+      "connector": "shell",
+      "default": "off"
+    },
+    "telegram_owner": {
+      "kind": "optional_id",
+      "connector": "telegram",
+      "default": "off"
+    },
+    "context_max": {
+      "kind": "integer",
+      "default": "160000"
+    },
+    "max_output": {
+      "kind": "integer",
+      "default": "16384"
+    },
+    "max_stream": {
+      "kind": "integer",
+      "default": "150000"
+    },
+    "cache_ttl": {
+      "kind": "word",
+      "default": "5m"
+    },
+    "gap_core": {
+      "kind": "toggle",
+      "default": "off"
+    }
+  },
+  "agent": {
+    "model": "gpt-6.3-astra",
+    "recipe": {
+      "input": "recipe.json",
+      "sha256": "ff1c931c2eac146459fc361e3078c7c0f46e2c3dde34b9cea93d0f364ee4963f"
+    },
+    "model_bindings": {
+      "codex": {
+        "profile": {
+          "id": "bundle-memory",
+          "version": 1
+        },
+        "plugin": {
+          "input": "bundle-memory.mjs",
+          "sha256": "de630f4c96ef9f182c11eabf6277ea7d0cf916329fb276a674d59f6e28d1be9d",
+          "capabilities": [
+            "check",
+            "state",
+            "host_admission"
+          ],
+          "readback": [
+            "pack",
+            "data_dir"
+          ],
+          "config": {
+            "pack": "pack"
+          },
+          "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/bundle-memory.mjs"
+        },
+        "provider": "openai-codex",
+        "models": [
+          "gpt-6.3-astra",
+          "gpt-6.2-sol",
+          "gpt-6.1-sol",
+          "gpt-5.4",
+          "gpt-*"
+        ],
+        "secrets": [],
+        "agent_clis": {
+          "codex": {
+            "source": "pinned",
+            "pin": {
+              "version": "0.177.4",
+              "sha256": "59e1a39c26fefa79dc757aaaa0bdcb5416d68b0cb27f0f810b63f653c3709182"
+            }
+          }
+        },
+        "params": {
+          "codex": {
+            "fastMode": false
+          },
+          "responses": {
+            "reasoningEffort": null,
+            "reasoningContext": "all_turns"
+          }
+        },
+        "bindings": [
+          {
+            "at": "/agent/responses/reasoningEffort",
+            "value": "parameters.effort",
+            "map": {
+              "none": "none",
+              "minimal": "minimal",
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh",
+              "max": "max"
+            }
+          }
+        ]
+      },
+      "claude": {
+        "profile": {
+          "id": "bundle-memory",
+          "version": 1
+        },
+        "plugin": {
+          "input": "bundle-memory.mjs",
+          "sha256": "de630f4c96ef9f182c11eabf6277ea7d0cf916329fb276a674d59f6e28d1be9d",
+          "capabilities": [
+            "check",
+            "state",
+            "host_admission"
+          ],
+          "readback": [
+            "pack",
+            "data_dir"
+          ],
+          "config": {
+            "pack": "pack"
+          },
+          "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/bundle-memory.mjs"
+        },
+        "provider": "anthropic",
+        "models": [
+          "claude-fable-5-2",
+          "claude-opus-5-5",
+          "claude-sonnet-4-6",
+          "claude-*"
+        ],
+        "secrets": [
+          "ANTHROPIC_AUTH_TOKEN"
+        ],
+        "params": {
+          "thinking": {
+            "enabled": true,
+            "type": "adaptive",
+            "effort": null
+          }
+        },
+        "bindings": [
+          {
+            "at": "/agent/thinking/effort",
+            "value": "parameters.effort",
+            "map": {
+              "default": "default",
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh",
+              "max": "max"
+            }
+          }
+        ]
+      },
+      "gate": {
+        "profile": {
+          "id": "bundle-memory",
+          "version": 1
+        },
+        "plugin": {
+          "input": "bundle-memory.mjs",
+          "sha256": "de630f4c96ef9f182c11eabf6277ea7d0cf916329fb276a674d59f6e28d1be9d",
+          "capabilities": [
+            "check",
+            "state",
+            "host_admission"
+          ],
+          "readback": [
+            "pack",
+            "data_dir"
+          ],
+          "config": {
+            "pack": "pack"
+          },
+          "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/bundle-memory.mjs"
+        },
+        "provider": "openai-codex",
+        "models": [
+          "gpt-6.3-astra",
+          "gpt-6.2-sol",
+          "gpt-6.1-sol",
+          "gpt-5.4",
+          "gpt-*"
+        ],
+        "secrets": [
+          "CODEX_GATE_TOKEN",
+          "CODEX_BASE_URL"
+        ],
+        "params": {
+          "codex": {
+            "fastMode": false
+          },
+          "responses": {
+            "reasoningEffort": null,
+            "reasoningContext": "all_turns"
+          }
+        },
+        "bindings": [
+          {
+            "at": "/agent/responses/reasoningEffort",
+            "value": "parameters.effort",
+            "map": {
+              "none": "none",
+              "minimal": "minimal",
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh",
+              "max": "max"
+            }
+          }
+        ]
+      }
+    },
+    "bindings": [
+      {
+        "at": "/extensions/bundle-memory/config/bundlePath",
+        "value": "state.pack"
+      },
+      {
+        "at": "/extensions/bundle-memory/config/dnaSha256",
+        "value": "parameters.dna_sha256"
+      },
+      {
+        "at": "/mcpServers/memory/command",
+        "value": "externals.memory.command"
+      },
+      {
+        "at": "/mcpServers/memory/args/1",
+        "value": "state.pack"
+      },
+      {
+        "at": "/agent/contextBudgetTokens",
+        "value": "parameters.context_max"
+      },
+      {
+        "at": "/agent/maxTokens",
+        "value": "parameters.max_output"
+      },
+      {
+        "at": "/agent/maxStreamTokens",
+        "value": "parameters.max_stream"
+      },
+      {
+        "at": "/agent/cacheTtl",
+        "value": "parameters.cache_ttl"
+      },
+      {
+        "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMs",
+        "value": "parameters.cache_ttl",
+        "map": {
+          "5m": 300000,
+          "1h": 3600000
+        }
+      },
+      {
+        "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMarginMs",
+        "value": "parameters.cache_ttl",
+        "map": {
+          "5m": 75000,
+          "1h": 900000
+        }
+      },
+      {
+        "at": "/mcpServers/shell/command",
+        "value": "externals.shell.command"
+      },
+      {
+        "at": "/mcpServers/shell/args/0",
+        "value": "externals.shell.script"
+      },
+      {
+        "at": "/mcpServers/telegram/command",
+        "value": "externals.telegram.command"
+      },
+      {
+        "at": "/mcpServers/telegram/args/0",
+        "value": "externals.telegram.script"
+      },
+      {
+        "at": "/mcpServers/telegram/env/TELEGRAM_ALLOWED_CHAT_IDS",
+        "value": "parameters.telegram_owner"
+      },
+      {
+        "at": "/mcpServers/telegram/env/TELEGRAM_ALLOWED_USER_IDS",
+        "value": "parameters.telegram_owner"
+      },
+      {
+        "at": "/mcpServers/telegram/env/TELEGRAM_STATE_FILE",
+        "value": "paths.data_dir",
+        "filename": "telegram-state.json"
+      },
+      {
+        "at": "/extensions/bundle-memory/config/nativeReview/v1GapCoreReview",
+        "value": "parameters.gap_core",
+        "map": {
+          "off": false,
+          "on": true
+        }
+      }
+    ]
+  },
+  "state": {
+    "pack": {
+      "kind": "git",
+      "frozen": [
+        "dna/00-identity.md",
+        "dna/10-discipline.md",
+        "dna/20-disclosure.md"
+      ],
+      "seed": {
+        "input": "seed.bundle",
+        "sha256": "a2ef7e76adb0a69a6d16a9d400a82111026e0396a4e2a6714eadec1a7539c3d6",
+        "commit": "46fa3ac2469e68787608ec18b8acc7b33608ff98"
+      },
+      "init": {
+        "okfy": {
+          "runtime": "/opt/connectome/store/sha256/cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a",
+          "python": "/opt/connectome/store/sha256/cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a/bin/python3.12",
+          "command": "/opt/connectome/store/sha256/cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a/bin/okfy",
+          "sha256": "cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a",
+          "commit": "315b766e78d1ac5d5d9a0c0f4799f25fae1ce9c3"
+        }
+      }
+    }
+  },
+  "externals": {
+    "memory": {
+      "command": "/opt/connectome/store/sha256/cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a/bin/okfy-mcp",
+      "sha256": "86a7e12f72ab76c3f3df23d9f14bcd1457f5ea76152959343567240fb857a7be",
+      "data": "pack",
+      "commit": "315b766e78d1ac5d5d9a0c0f4799f25fae1ce9c3",
+      "package": {
+        "input": "okfy.gz",
+        "sha256": "c6dd28e950f799e12181d945a864fdc8e13a7e6e804da6d55ff7a59b3fcb9bfb",
+        "tree_sha256": "cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/okfy.gz"
+      }
+    },
+    "shell": {
+      "package": {
+        "input": "shell.gz",
+        "sha256": "f2c10f9749753dc321d3b2dc6dc9853f10ece0e9dd941c54d632727598ae80ae",
+        "tree_sha256": "2a013f690ad3af113e3ac25af53364b49077fc68dd71e7f6183bfd919ceeaffb",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/shell.gz"
+      },
+      "command": "/opt/connectome/store/sha256/2a013f690ad3af113e3ac25af53364b49077fc68dd71e7f6183bfd919ceeaffb/launch-shell",
+      "script": "/opt/connectome/store/sha256/2a013f690ad3af113e3ac25af53364b49077fc68dd71e7f6183bfd919ceeaffb/dist/src/mcp/mcp-stdio-server.js",
+      "sha256": "61942adeea79dcfa352c32cb6f5ac52c602bb4598a615cd6e14b2e3b554acfbc",
+      "commit": "4d4f879ea9290bcf63ca488165f20abb9bedca6e"
+    },
+    "telegram": {
+      "package": {
+        "input": "telegram.gz",
+        "sha256": "53a7a99f696ada297e503b0776b002e4792cf2ac3cbe1a8b7869a6f6e5578987",
+        "tree_sha256": "9c6cadf6454df7079478104aa23cecbcdcaee074c94104299df90d24b874c4df",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.1/telegram.gz"
+      },
+      "command": "/usr/local/bin/node",
+      "script": "/opt/connectome/store/sha256/9c6cadf6454df7079478104aa23cecbcdcaee074c94104299df90d24b874c4df/dist/src/index.js",
+      "sha256": "c1ba431ebc472f520f778a538658b8916f149e56a5c8ae25f56d0cf6954b0b3b",
+      "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f"
+    }
+  },
+  "install": {
+    "remote": "pack",
+    "prompts": {
+      "name": {
+        "label": "Agent name",
+        "help": "A short lowercase name for this agent and its private memory.",
+        "required": true,
+        "validation": {
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        }
+      },
+      "git.name": {
+        "label": "Name for the memory commits",
+        "help": "Shown as the author of the commits in the memory bundle.",
+        "required": true
+      },
+      "git.email": {
+        "label": "Email for the memory commits",
+        "help": "This address appears in commits. Use a noreply address for privacy.",
+        "required": true
+      },
+      "settings.effort": {
+        "label": "Reasoning effort",
+        "help": "Choose a level supported by your model and plan.",
+        "default": "high",
+        "choices": [
+          "default",
+          "none",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "settings.context_max": {
+        "label": "Maximum context tokens",
+        "help": "Enter the context limit for this model as a number of tokens.",
+        "default": "160000"
+      },
+      "settings.shell": {
+        "label": "Shell access",
+        "help": "Allow commands with ALL rights of this Linux user, including access to private files and credentials. Use a dedicated account.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.telegram_owner": {
+        "label": "Telegram owner user ID",
+        "help": "Optional private Telegram chat. Enter your positive numeric user ID or off. The bot token is requested privately later.",
+        "default": "off"
+      }
+    },
+    "chat": true
+  },
+  "connector_secrets": {
+    "telegram": {
+      "files": [
+        {
+          "secret": "TELEGRAM_BOT_TOKEN",
+          "env": "TELEGRAM_BOT_TOKEN_FILE"
+        }
+      ]
+    }
+  }
+}

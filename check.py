@@ -1,0 +1,167 @@
+"""Check the tracked seed and template. Use --release to check remote inputs too."""
+import argparse
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+
+root = Path(__file__).resolve().parent
+template = json.loads((root / "template.yaml").read_text())
+sources = json.loads((root / "sources.json").read_text())
+recipe = json.loads((root / "recipe.json").read_text())
+
+
+def git(directory, *args):
+    return subprocess.check_output(["git", "-C", directory, *args], text=True).strip()
+
+
+def require(condition, label):
+    if not condition:
+        raise SystemExit(f"Mismatch in {label}")
+
+
+def verify_seed():
+    pin = template["state"]["pack"]["seed"]
+    with tempfile.TemporaryDirectory() as tmp:
+        git(root, "clone", "--quiet", "--bare", "--", str(root / pin["input"]), tmp)
+        require(git(tmp, "rev-parse", "refs/heads/main") == pin["commit"], "seed commit")
+        require(git(tmp, "rev-parse", pin["commit"] + "^{tree}") ==
+                git(root, "rev-parse", "HEAD:seed"), "seed tree")
+    require("bundle_uid:" not in (root / "seed/meta/purpose.md").read_text(), "fresh UID")
+    require("ownerAdoption" not in recipe["extensions"]["bundle-memory"]["config"], "fresh pack")
+
+
+def inputs():
+    pins = template["pins"]
+    yield pins["bun"]
+    host = sources["host"]
+    require(pins["host"] == {"git": host["repository"], "commit": host["commit"],
+                             "tree": host["tree"]}, "Host Git pin")
+    require(pins["cook"]["commit"] == sources["cook"]["commit"], "Cook pin")
+    yield pins["cook"]
+    yield from pins["packages"].values()
+    yield template["agent"]["recipe"]
+    yield template["state"]["pack"]["seed"]
+    for binding in template["agent"]["model_bindings"].values():
+        yield binding["plugin"]
+        for name, cli in binding.get("agent_clis", {}).items():
+            pin = cli["pin"]
+            require(pin["version"] in sources[name]["url"], name)
+            yield dict(pin, input=name + "-linux-x64.tgz", url=sources[name]["url"])
+    for name, external in template["externals"].items():
+        require(external["commit"] == sources[name]["commit"], name)
+        yield external["package"]
+
+
+def remote_hash(url):
+    require(url.startswith("https://"), url)
+    with urllib.request.urlopen(url, timeout=60) as response:
+        require(response.geturl().startswith("https://"), url)
+        return hashlib.file_digest(response, "sha256").hexdigest()
+
+
+def check_public_sources():
+    """Check that the pinned commits are reachable from the agreed public branches."""
+    errors = []
+    for name in ("kitchen", "memory", "host", "agent-framework", "membrane"):
+        pin = sources[name]
+        branch = "main" if name in ("kitchen", "memory") else "bundle-memory"
+        require(pin.get("branch", "main") == branch, name + " branch")
+        require(pin["repository"].startswith("https://github.com/theaspirational/"), name)
+        commit = pin["commit"]
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {"PATH": os.environ["PATH"], "HOME": tmp, "GIT_CONFIG_NOSYSTEM": "1",
+                   "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0"}
+
+            def run(*args):
+                return subprocess.run(["git", *args], cwd=tmp, env=env, timeout=120,
+                                      stdout=subprocess.PIPE, text=True)
+
+            run("init", "--quiet", "--bare", "--template=").check_returncode()
+            try:
+                fetch = run("fetch", "--quiet", "--no-tags", "--filter=blob:none",
+                            pin["repository"], "refs/heads/" + branch)
+            except subprocess.TimeoutExpired:
+                errors.append(name + " fetch timed out")
+                continue
+            if fetch.returncode or run("merge-base", "--is-ancestor", commit, "FETCH_HEAD").returncode:
+                errors.append(f"{name} {commit} on {branch}")
+                continue
+            if "tree" in pin:
+                require(run("rev-parse", commit + "^{tree}").stdout.strip() == pin["tree"], name + " tree")
+            if name == "host":
+                ext = pin["extension"]
+                require(run("rev-parse", commit + ":" + ext["path"]).stdout.strip() == ext["tree"],
+                        "Host extension subtree")
+            print("Verified public source", name, branch, commit)
+    return errors
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release", action="store_true")
+    args = parser.parse_args()
+    require(not git(root, "status", "--porcelain", "--untracked-files=no"), "tracked files")
+    verify_seed()
+    require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
+            sources["host"]["extension"]["runtime_commit"], "extension")
+    extension = recipe["extensions"]["bundle-memory"]
+    require(extension["source"]["url"] == "/opt/connectome/store/sha256/" +
+            template["externals"]["memory"]["package"]["tree_sha256"] + "/extension.git", "runtime path")
+    native = extension["config"]["nativeReview"]
+    require(native["v1GapReview"] and native["v1Timeline"] and native["v1GapCoreReview"] is None,
+            "late Review prerequisites and slot")
+    require(template["parameters"]["gap_core"] == {"kind": "toggle", "default": "off"}, "Gap default")
+    require({"at": "/extensions/bundle-memory/config/nativeReview/v1GapCoreReview",
+             "value": "parameters.gap_core", "map": {"on": True, "off": False}}
+            in template["agent"]["bindings"], "Gap binding")
+    release_base = "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/"
+    release_files = {"cook.bundle", "bundle-memory.mjs", "okfy.gz", "shell.gz", "telegram.gz",
+                     template["pins"]["packages"]["agent-framework"]["input"],
+                     template["pins"]["packages"]["membrane"]["input"]}
+    missing, failed, seen = [], [], {}
+    for pin in inputs():
+        name, url, sha = pin["input"], pin.get("url"), pin["sha256"]
+        if name in seen:
+            require(seen[name] == (url, sha), name)
+            continue
+        seen[name] = url, sha
+        if name in ("recipe.json", "seed.bundle"):
+            require(not url and hashlib.sha256((root / name).read_bytes()).hexdigest() == sha, name)
+        elif not url:
+            missing.append(name)
+        elif args.release:
+            try:
+                digest = remote_hash(url)
+            except urllib.error.HTTPError as error:
+                failed.append(f"{name} (HTTP {error.code})")
+            except (OSError, EOFError, http.client.HTTPException) as error:
+                failed.append(f"{name} ({type(error).__name__})")
+            else:
+                if digest != sha:
+                    failed.append(f"{name} (SHA-256 mismatch)")
+                else:
+                    print("Verified", name)
+    downloads = {name: url for name, (url, _) in seen.items() if url and url.startswith(release_base)}
+    require(downloads.keys() == release_files, "release file set")
+    require(all(url.endswith("/" + name) for name, url in downloads.items()), "release file names")
+    require(len({url.rsplit("/", 1)[0] for url in downloads.values()}) == 1, "release tag")
+    print("Seed, recipe, Host Git pin and release file list verified.")
+    for name in sorted(missing):
+        print("Missing HTTPS input", name)
+    for problem in failed:
+        print("Download failed", problem)
+    unavailable = check_public_sources() if args.release else []
+    for name in unavailable:
+        print("Public source unavailable", name)
+    return 1 if missing or failed or unavailable else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

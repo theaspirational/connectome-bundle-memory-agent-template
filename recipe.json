@@ -1,0 +1,180 @@
+{
+  "name": "Bundle Memory agent",
+  "agent": {
+    "name": "Agent",
+    "provider": null,
+    "model": null,
+    "formatter": "native",
+    "systemPrompt": "",
+    "autoContinue": false,
+    "contextBudgetTokens": null,
+    "maxTokens": null,
+    "maxStreamTokens": null,
+    "cacheTtl": null,
+    "cacheKeepalive": {
+      "enabled": false
+    },
+    "clock": {
+      "intervalMinutes": 10
+    },
+    "strategy": {
+      "type": "bundle-memory"
+    }
+  },
+  "extensions": {
+    "bundle-memory": {
+      "kind": "strategy",
+      "path": "index.ts",
+      "config": {
+        "bundlePath": null,
+        "dnaSha256": null,
+        "dnaPath": "dna",
+        "coreDir": "core",
+        "notesDir": "notes",
+        "rolloverKeepRatio": 0.5,
+        "dnaAlertKind": "bundle-dna-unavailable",
+        "rolloverAlertKind": "bundle-rollover-blocked",
+        "autoReviewOnBlockedRollover": false,
+        "proactiveReview": {
+          "enabled": false
+        },
+        "readBeforeWrite": {
+          "enabled": true,
+          "maxQueryHits": 15,
+          "maxQueryTokens": 2000,
+          "maxReadCalls": 16,
+          "maxRounds": 8,
+          "maxShowChars": 32000
+        },
+        "reviewInstructions": "- Host Memory Review. Return one plain JSON object per round. Use \"lookup\" for Host reads. Call no tools.\n- First ask: what must I know BEFORE I would think to search? For each correction, decision, failure or success worth repeating, find the cue visible at the time, the next action and how to verify completion. Identify each supported lesson as a candidate, even across unrelated subjects.\n- One incident can reveal a missing check. If a valid rule still allowed a mistake, specify the missing step. If it already covers the case, leave it alone. Do not invent causes or generalize one-off instructions. A past approval grants no new authority.\n- Reserve plan slots for durable changes to core/ first. Write them THIS pass. In one or two lines say when to act, what to do, how to check and any exception. Test the rule against the incident and a nearby case where it must not apply. Use the narrowest justified scope.\n- Compare active and pending core. Request relevant core IDs via \"shows\" alongside the first notes search. Amend the current rule in place with its exceptions. Create a small topic file only for a separate rule. Core is always in context.\n- A core change needs NO companion note. Use notes/ for independent value: a durable fact, project decision, unresolved question or synthesis costly to recover from history. Lead with the current answer. Give only necessary scope, reasons and sources (date, speaker, message IDs). Omit chronology. Refer to long outputs by ID. Update the topic in place, preserving unrelated facts and a brief correction trail. Leave routine events in history. If nothing durable changes, return no_change.\n- Skip cleanup before dropping a lesson. Never store secret values or unnecessary private details. Missing evidence means unknown. Only the owner edits dna/. Put suggestions in notes/dna-proposals/.",
+        "nativeReview": {
+          "enabled": true,
+          "reviewCeilingTokens": 1000000,
+          "lookupReserveTokens": 10000,
+          "suffixReserveTokens": 2048,
+          "startHeadroomTokens": 0,
+          "idleDelayMs": 0,
+          "v1Window": true,
+          "v1HoldTimeoutMs": 600000,
+          "v1AutoStart": true,
+          "v1PressureMaxAttempts": 2,
+          "cacheTtlMs": null,
+          "cacheTtlMarginMs": null,
+          "v1EarlyStartPercent": 50,
+          "v1EarlyIdleMs": 60000,
+          "v1CarryTurnsPercent": 10,
+          "v1Handoff": true,
+          "v1HandoffWake": "hint",
+          "v1Snapshot": true,
+          "v1SnapshotBeside": true,
+          "v1Timeline": true,
+          "v1TimelineTool": true,
+          "v1TimelineHandoffInstructions": "Write in the language of the conversation.\nThree short parts:\n1. Decided: each decision, who made it, and the reason only if someone named it.\n2. Open: what is still waiting, and on whom.\n3. Last: the final exchange in one line.\nUse names, not \"the user\"; cover this stretch only. No secret values and no private details the next window does not need. Leave the handoff out only when the stretch was pure routine: no request, no decision, no change.",
+          "v1GapReview": true,
+          "signedThinkingWitness": false,
+          "pilotItinerary": false,
+          "v1IdleReview": {
+            "instructions": "Use the extra time to check each independent lesson against existing rules, exceptions and newer decisions. Cover all subjects before tidying any one of them. A core change can stand alone. Write a note only when its answer is useful in its own right.\nWith spare capacity, tidy one related subject. Keep one current answer per subject. Preserve unique evidence and unresolved disagreements. Skip optional edits first. The plan must fit in one reply.",
+            "maxRounds": 16,
+            "maxReadCalls": 64,
+            "maxPlanUpdates": 8
+          },
+          "v1GapCoreReview": null
+        },
+        "ordinaryConnectors": {
+          "shell": {
+            "kind": "shell"
+          },
+          "telegram": {
+            "kind": "open"
+          }
+        }
+      },
+      "source": {
+        "url": "/opt/connectome/store/sha256/cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a/extension.git",
+        "ref": "88292fffa0e4525a7500a86453c7d83aeb464e23"
+      }
+    }
+  },
+  "modules": {
+    "workspace": false,
+    "history": true,
+    "wake": false,
+    "channelMode": false,
+    "subscriptionGc": false,
+    "instructions": false,
+    "activity": false,
+    "notices": false,
+    "heartbeat": true,
+    "subagents": false,
+    "lessons": false,
+    "retrieval": false,
+    "mcplAdmin": false,
+    "identity": false,
+    "fleet": false,
+    "webui": false,
+    "ttsRelay": false,
+    "selfRestart": false
+  },
+  "mcpServers": {
+    "memory": {
+      "source": {
+        "external": true
+      },
+      "toolPrefix": "memory",
+      "enabledTools": [
+        "okfy_query",
+        "okfy_show",
+        "okfy_write",
+        "okfy_overview"
+      ],
+      "command": null,
+      "args": [
+        "serve",
+        null
+      ]
+    },
+    "shell": {
+      "source": {
+        "external": true
+      },
+      "command": null,
+      "args": [
+        null,
+        "--disable-screenshot"
+      ],
+      "toolPrefix": "shell",
+      "enabledTools": [
+        "runCommand",
+        "launch",
+        "tailLogs",
+        "searchLogs",
+        "sendInput",
+        "sendSignal",
+        "listSessions",
+        "killSession"
+      ]
+    },
+    "telegram": {
+      "source": {
+        "external": true
+      },
+      "command": null,
+      "args": [
+        null
+      ],
+      "toolPrefix": "telegram",
+      "enabledFeatureSets": [
+        "telegram.messaging",
+        "telegram.streaming",
+        "telegram.media"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN_FILE": "${TELEGRAM_BOT_TOKEN_FILE}",
+        "TELEGRAM_ALLOWED_CHAT_IDS": null,
+        "TELEGRAM_ALLOWED_USER_IDS": null,
+        "TELEGRAM_STATE_FILE": null
+      }
+    }
+  }
+}
