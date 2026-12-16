@@ -2,28 +2,17 @@
 
 This template starts a personal assistant with a private Git memory pack. The owner chooses the model and identity. Shell and Telegram start disabled.
 
-## Install a published candidate
+## Install v0.1.0-rc.2 on Ubuntu 24.04 x86-64
 
-This [template](https://github.com/theaspirational/connectome-bundle-memory-agent-template) uses an exact Host commit and Git tree. Install only after the release is available and the public source checks below pass.
+Download the single [prebuilt archive](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.2/connectome-bundle-memory-v0.1.0-rc.2-ubuntu-24.04-x86_64.tar.gz) from the [rc.2 prerelease](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.2). It includes Kitchen, Host, a neutral memory pack and local installation tools. You can install offline without building the agent. Provider login and model calls may still require network access.
 
-This template targets Linux x86-64 with systemd. Install [Kitchen and its shared package helper](https://github.com/theaspirational/connectome-kitchen/blob/cf01341cdb07787e1ef0914009e283c2e46664cc/docs/kitchen-cli.md) first. If you build Kitchen from a clean clone without a populated npm cache, run `npm ci --offline=false --ignore-scripts --no-audit --no-fund` followed by `npm run build` in the Kitchen checkout.
+1. Follow the [verification and setup instructions](releases/v0.1.0-rc.2/RELEASE-NOTES.md). Check the archive against the [SHA-256 checksum](releases/v0.1.0-rc.2/SHA256SUMS) before unpacking it. GitHub's automatic source archives lack the install media.
+2. Follow the README inside the verified archive. Use a dedicated Linux account with a systemd user session. Keep the default service mode for updates.
+3. Run `"$HOME/.local/bin/kitchen" chat --decl "$HOME/bundle-memory/agent.yaml"` to attach. Type `/detach` to leave the service running. Keep the declaration, login files and installed pack private.
 
-Use the account that will own the agent. Check the template commit and file digest against the [v0.1.0-rc.1 release](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.1) before accepting the installation.
+**Which commit goes where?** The GitHub tag identifies this documentation and checksum. Kitchen installs the template inside `agent.bundle` from `bundle:main`. Use the archive's `COMMIT` file for `--commit` and check its value against the release notes. The repository's root `template.yaml` still describes the Git-based rc.1 installer.
 
-```sh
-kitchen install --from github.com/theaspirational/connectome-bundle-memory-agent-template --dir "$HOME/bundle-memory"
-```
-
-Choose the model and login method in the installer. Enter credentials only at hidden prompts. Kitchen downloads the pinned inputs and checks their hashes. On a new machine it may pause at `packages` with `E_HOST_PREREQ`. Have the administrator check and run the printed `kitchen-store` command, then resume with the command Kitchen prints. Kitchen fetches OKFy for every installation. It also fetches the Shell and Telegram packages when you enable those connectors.
-
-Once the service starts, run
-
-```sh
-kitchen verify --local --decl "$HOME/bundle-memory/agent.yaml"
-kitchen chat --decl "$HOME/bundle-memory/agent.yaml"
-```
-
-Use `/detach` to leave the chat while the agent keeps running. Keep the instance declaration and the private pack separate from this repository.
+**Upgrades.** There is no in-place migration from a Git-based rc.1 installation. Keep that installation and its data separate. For a future compatible bundle release, back up your data and follow the update section in the archive's README. Preview the update with `--plan-only` before applying it.
 
 ## Organize your own pack
 
@@ -61,7 +50,9 @@ The Host uses one round of the existing budget for a separate check. It includes
 
 For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming. Use the Host owner adoption procedure for manual DNA or core changes. Editing those files alone cannot update the pinned state.
 
-## Release inputs
+## Git-based v0.1.0-rc.1 only
+
+The [original instructions and pins](https://github.com/theaspirational/connectome-bundle-memory-agent-template/blob/v0.1.0-rc.1/README.md) remain available. The files, checks and download table below describe rc.1. For rc.2, see the archive's `RELEASE.json` for component versions and digests.
 
 [template.yaml](template.yaml) pins the input hashes and [recipe.json](recipe.json) sets the Review behavior. [sources.json](sources.json) records the source revisions. Branch names identify publication targets. Only full commits identify source revisions. The npm packages are pinned by SHA-256 because their manifests omit `gitHead`. The two modified packages must retain their fixes for private Review rounds and failed tool results.
 
