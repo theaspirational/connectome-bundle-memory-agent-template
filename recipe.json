@@ -71,6 +71,7 @@
           "v1TimelineTool": true,
           "v1TimelineHandoffInstructions": "Write in the language of the conversation.\nThree short parts:\n1. Decided: each decision, who made it, and the reason only if someone named it.\n2. Open: what is still waiting, and on whom.\n3. Last: the final exchange in one line.\nUse names, not \"the user\"; cover this stretch only. No secret values and no private details the next window does not need. Leave the handoff out only when the stretch was pure routine: no request, no decision, no change.",
           "v1GapReview": true,
+          "maxNoteBytes": 8192,
           "signedThinkingWitness": false,
           "pilotItinerary": false,
           "v1IdleReview": {
