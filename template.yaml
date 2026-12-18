@@ -324,7 +324,7 @@
         "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMarginMs",
         "value": "parameters.cache_ttl",
         "map": {
-          "5m": 75000,
+          "5m": 30000,
           "1h": 900000
         }
       },
