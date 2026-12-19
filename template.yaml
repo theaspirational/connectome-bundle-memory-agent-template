@@ -2,14 +2,10 @@
   "schema": "connectome.kitchen-agent/v1",
   "pins": {
     "node": {
-      "version": "24.14.0",
-      "sha256": "e237a2839d0cbdc9a9a2adda1a184afc0f5b20306ffbe923af5686550472d8a8"
+      "min_version": "24.14.0"
     },
     "bun": {
-      "version": "1.4.4",
-      "input": "bun",
-      "sha256": "10702245766b225e70bbf6235fd6b47214fd94b4760d00ffaed8ab0df57ac235",
-      "url": "https://unpkg.com/@oven/bun-linux-x64@1.4.4/bin/bun"
+      "min_version": "1.4.4"
     },
     "cook": {
       "commit": "33ca46392867c7ca0841786cadb522b561f87ab6",
@@ -129,11 +125,8 @@
         "secrets": [],
         "agent_clis": {
           "codex": {
-            "source": "pinned",
-            "pin": {
-              "version": "0.177.4",
-              "sha256": "59e1a39c26fefa79dc757aaaa0bdcb5416d68b0cb27f0f810b63f653c3709182"
-            }
+            "source": "system",
+            "min_version": "0.177.4"
           }
         },
         "params": {

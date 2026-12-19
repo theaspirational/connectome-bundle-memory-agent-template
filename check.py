@@ -37,9 +37,22 @@ def verify_seed():
     require("ownerAdoption" not in recipe["extensions"]["bundle-memory"]["config"], "fresh pack")
 
 
+def check_prerequisites():
+    """Node, Bun and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
+    pins = template["pins"]
+    for name in ("node", "bun"):
+        require(pins[name] == {"min_version": sources[name]["min_version"]}, "system " + name)
+    for binding in template["agent"]["model_bindings"].values():
+        clis = binding.get("agent_clis", {})
+        require(all(cli == {"source": "system", "min_version": sources[name]["min_version"]}
+                    for name, cli in clis.items()), "system Codex CLI")
+        # Only the local Codex subscription route runs a Codex CLI; Claude and the Gate need none.
+        local_codex = binding["provider"] == "openai-codex" and "CODEX_GATE_TOKEN" not in binding["secrets"]
+        require(local_codex == ("codex" in clis), "Codex CLI only for the local Codex route")
+
+
 def inputs():
     pins = template["pins"]
-    yield pins["bun"]
     host = sources["host"]
     require(pins["host"] == {"git": host["repository"], "commit": host["commit"],
                              "tree": host["tree"]}, "Host Git pin")
@@ -50,10 +63,6 @@ def inputs():
     yield template["state"]["pack"]["seed"]
     for binding in template["agent"]["model_bindings"].values():
         yield binding["plugin"]
-        for name, cli in binding.get("agent_clis", {}).items():
-            pin = cli["pin"]
-            require(pin["version"] in sources[name]["url"], name)
-            yield dict(pin, input=name + "-linux-x64.tgz", url=sources[name]["url"])
     for name, external in template["externals"].items():
         require(external["commit"] == sources[name]["commit"], name)
         yield external["package"]
@@ -73,7 +82,8 @@ def check_public_sources():
     for name, pin in [*((name, sources[name]) for name in
                         ("kitchen", "memory", "host", "agent-framework", "context-manager", "membrane")),
                       ("kitchen plugin", plugin)]:
-        branch = {"kitchen": "main", "memory": "main", "kitchen plugin": plugin["branch"]}.get(name, "bundle-memory")
+        branch = {"kitchen": sources["kitchen"].get("branch", "main"), "memory": "main",
+                  "kitchen plugin": plugin["branch"]}.get(name, "bundle-memory")
         require(pin.get("branch", "main") == branch, name + " branch")
         require(pin["repository"].startswith("https://github.com/theaspirational/"), name)
         commit = pin["commit"]
@@ -111,6 +121,7 @@ def main():
     args = parser.parse_args()
     require(not git(root, "status", "--porcelain", "--untracked-files=no"), "tracked files")
     verify_seed()
+    check_prerequisites()
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
     extension = recipe["extensions"]["bundle-memory"]
@@ -158,7 +169,7 @@ def main():
     require(downloads.keys() == release_files, "release file set")
     require(all(url.endswith("/" + name) for name, url in downloads.items()), "release file names")
     require(len({url.rsplit("/", 1)[0] for url in downloads.values()}) == 1, "release tag")
-    print("Seed, recipe, Host Git pin and release file list verified.")
+    print("Seed, recipe, Host Git pin, release file list and system prerequisites verified.")
     for name in sorted(missing):
         print("Missing HTTPS input", name)
     for problem in failed:

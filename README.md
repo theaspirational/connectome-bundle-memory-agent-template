@@ -4,7 +4,22 @@ This template starts a personal assistant with a private Git memory pack. The ow
 
 ## Install v0.1.0-rc.3 on Ubuntu 24.04 x86-64
 
-Download the single [prebuilt archive](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/connectome-bundle-memory-v0.1.0-rc.3-ubuntu-24.04-x86_64.tar.gz) from the [rc.3 prerelease](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.3). It includes Kitchen, Host, a neutral memory pack and local installation tools. You can install offline without building the agent. Provider login and model calls may still require network access.
+Download the single [prebuilt archive](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/connectome-bundle-memory-v0.1.0-rc.3-ubuntu-24.04-x86_64.tar.gz) from the [rc.3 prerelease](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.3). It includes Kitchen, Host, a neutral memory pack and local installation tools. You can install offline without building the agent once the [prerequisites](#prerequisites) are in place. Provider login and model calls may still require network access.
+
+### Prerequisites
+
+The archive does not include Node, Bun or the Codex CLI. Install them from their official sources first. Kitchen checks each version before it writes anything, and refuses with the name of a missing or older tool and where to get it.
+
+| Tool | Minimum version | Needed for | Install from |
+|---|---|---|---|
+| Node.js | 24.14.0 | Kitchen and the shared package helper | [nodejs.org](https://nodejs.org/en/download) |
+| Bun | 1.4.4 | The Host (Kitchen copies it into each build) and Kitchen's file publication | [bun.com](https://bun.com) |
+| Codex CLI (`@openai/codex`) | 0.177.4 | Only the local Codex subscription binding. Claude and Gate do not use it | [github.com/openai/codex](https://github.com/openai/codex), for example `npm install -g @openai/codex` |
+
+- The agent account finds `node`, `bun` and `codex` on its `PATH`. `KITCHEN_NODE` chooses the Node for `kitchen-bootstrap.sh`. At installation, Kitchen writes the Bun and Codex CLI it found into the declaration as `tools.bun` and `tools.codex`; set them yourself to choose others.
+- The shared package helper runs as root. It needs root-owned Node and Bun at `/usr/local/bin` or `/usr/bin`. `install-prerequisites.sh` checks them.
+- The machine also needs Ubuntu 24.04 x86-64, a systemd user session, Git, sudo, loginctl, GNU tar, gzip, coreutils and flock.
+- OKFy, the memory tools, ships in the archive as `okfy.gz` with its own Python 3.12. The administrator installs it with the other shared packages when Kitchen pauses at `packages`. Python 3.11 or newer is needed only to run `check.py`.
 
 1. Follow the [verification and setup instructions](releases/v0.1.0-rc.3/RELEASE-NOTES.md). Check the archive against the [SHA-256 checksum](releases/v0.1.0-rc.3/SHA256SUMS) before unpacking it. GitHub's automatic source archives lack the install media.
 2. Follow the README inside the verified archive. Use a dedicated Linux account with a systemd user session. Keep the default service mode for updates.
@@ -12,7 +27,7 @@ Download the single [prebuilt archive](https://github.com/theaspirational/connec
 
 **Which commit goes where?** The GitHub tag identifies this documentation and checksum. Kitchen installs the template inside `agent.bundle` from `bundle:main`. Use the archive's `COMMIT` file for `--commit` and check its value against the release notes. The repository's root `template.yaml` is the Git-based form of the same release (see [Git-based installation](#git-based-installation)).
 
-**Upgrade from rc.2.** Back up the memory pack and the agent's data first. rc.3 changes how memory is kept: the pack must declare a `timeline` type before the update, the `gap_core` setting is gone, and the OKFy index must be rebuilt afterwards. Follow **Update from rc.2** in the archive's README and the [release notes](releases/v0.1.0-rc.3/RELEASE-NOTES.md). Preview the update with `--plan-only` before applying it. There is still no in-place migration from a Git-based rc.1 installation. Keep that installation and its data separate.
+**Upgrade from rc.2.** Back up the memory pack and the agent's data first. rc.3 changes how memory is kept: the pack must declare a `timeline` type before the update, the `gap_core` setting is gone, and the OKFy index must be rebuilt afterwards. rc.3 also stops shipping Node, Bun and the Codex CLI: run the new `install-prerequisites.sh` and `kitchen-bootstrap.sh` first. Follow **Update from rc.2** in the archive's README and the [release notes](releases/v0.1.0-rc.3/RELEASE-NOTES.md). Preview the update with `--plan-only` before applying it. There is still no in-place migration from a Git-based rc.1 installation. Keep that installation and its data separate.
 
 ## Organize your own pack
 
@@ -65,7 +80,7 @@ The [original rc.1 instructions and pins](https://github.com/theaspirational/con
 
 Kitchen reads [seed.bundle](seed.bundle) as its Git seed. Its commit tree must match [seed/](seed/) exactly. This is the only Git bundle in this repository. The template contains no runtime binaries or installed agent data.
 
-In a clean clone, run `python3 check.py` with Git and Python 3.11+ to check the seed and pins. Use `python3 check.py --release` to download and hash the configured files and check that Kitchen and OKFy are reachable from `main`, that the Kitchen plugin commit is on its branch, and that the Host, Agent Framework, Context Manager and Membrane commits and trees are on their respective `bundle-memory` branches. These Git fetches use anonymous access. This can transfer several hundred megabytes. Neither check starts an agent.
+In a clean clone, run `python3 check.py` with Git and Python 3.11+ to check the seed and pins. Use `python3 check.py --release` to download and hash the configured files and check that OKFy is reachable from `main`, that the Kitchen and Kitchen plugin commits are on `release/v0.1.0-rc.3`, and that the Host, Agent Framework, Context Manager and Membrane commits and trees are on their respective `bundle-memory` branches. These Git fetches use anonymous access. This can transfer several hundred megabytes. Neither check starts an agent.
 
 Kitchen uses up to eight files from [GitHub Releases](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.3). The three model bindings share one plugin. Cook is distributed as a Git bundle. Kitchen fetches Host and its full history directly over HTTPS. It verifies the pinned commit and tree before handing the repository to Cook. The three fork npm packages keep their upstream version numbers, so use the hashes below to identify the builds.
 
@@ -76,6 +91,8 @@ The three Kitchen packages are gzip streams in [connectome.kitchen-package/v1](h
 [Host](https://github.com/theaspirational/connectome-host) uses commit `9e8c99c9f7e45897febd5a7bdcc690b4d40ab326` and tree `add447c95f485242d41465420ca9f4c0ab8f744f`. The extension in `okfy.gz` is commit `8e5ff4e629e7ab4281be854550e1cf6a56190624` of its own repository `extension.git`, with the same tree `b31c5812f0b81fa1707f335c0e2dd71d489113b7` as the `extensions/bundle-memory` directory at that commit.
 
 The Agent Framework and Context Manager archives were built from the pinned public commits with `npm ci`, `tsc` and `npm pack` (Node 22.23.5, npm 10.9.9; Agent Framework with the derived build lock in the Host's `extensions/bundle-memory/scripts/closure/`). The Agent Framework archive has 951 entries and repeated byte for byte across two builds. The Context Manager archive differs between builds only in `dist/tsconfig.tsbuildinfo`. Neither carries a `gitHead` field.
+
+Node, Bun and the Codex CLI are not inputs: `pins.node`, `pins.bun` and the Codex binding's CLI policy give minimum versions (see [Prerequisites](#prerequisites)). The Git form builds with Cook, whose archive reader Kitchen runs only on Node 24.14.0, so this form needs exactly that Node.
 
 The [source pins](sources.json) identify the revisions used for this candidate. The table lists the SHA-256 digests of the files. Host uses the Git object IDs in `pins.host` instead. The Shell package includes an additional launcher whose SHA-256 is listed separately in the source pins.
 
@@ -92,8 +109,5 @@ The [source pins](sources.json) identify the revisions used for this candidate. 
 | [`d657c0ee0f31667087612d71da72812fa27eaf73`](https://github.com/theaspirational/okfy/commit/d657c0ee0f31667087612d71da72812fa27eaf73) | `okfy.gz` | `677524ee5aea46e1cff9c1c51267937e7d08abcb4683ee9e37dabbadb789e72f` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/okfy.gz) |
 | [`4d4f879ea9290bcf63ca488165f20abb9bedca6e`](https://github.com/theaspirational/terminal-sessions-mcp/commit/4d4f879ea9290bcf63ca488165f20abb9bedca6e) | `shell.gz` | `f2c10f9749753dc321d3b2dc6dc9853f10ece0e9dd941c54d632727598ae80ae` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/shell.gz), unchanged since rc.1 |
 | [`0cdbdd45daa9caaaab6c4dabf231a215f802e48f`](https://github.com/theaspirational/telegram-bot-mcpl/commit/0cdbdd45daa9caaaab6c4dabf231a215f802e48f) | `telegram.gz` | `53a7a99f696ada297e503b0776b002e4792cf2ac3cbe1a8b7869a6f6e5578987` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/telegram.gz), unchanged since rc.1 |
-| @oven/bun-linux-x64@1.4.4 | `bun` | `10702245766b225e70bbf6235fd6b47214fd94b4760d00ffaed8ab0df57ac235` | [Upstream download](https://unpkg.com/@oven/bun-linux-x64@1.4.4/bin/bun) |
-| @openai/codex 0.177.4 | `codex-linux-x64.tgz` | `59e1a39c26fefa79dc757aaaa0bdcb5416d68b0cb27f0f810b63f653c3709182` | [Upstream download](https://registry.npmjs.org/@openai/codex/-/codex-0.177.4-linux-x64.tgz) for Codex login |
-| Node 24.14.0 | `bin/node` | `e237a2839d0cbdc9a9a2adda1a184afc0f5b20306ffbe923af5686550472d8a8` | [Verified binary inside upstream archive](https://nodejs.org/dist/v24.14.0/node-v24.14.0-linux-x64.tar.xz) |
-| [`5287078886b4b6c2bb2ece193e1f182974fa8266`](https://github.com/theaspirational/connectome-kitchen/commit/5287078886b4b6c2bb2ece193e1f182974fa8266) | `kitchen-0.1.0.mjs` | `57f175c495e3c3a3fb21349619c155e5190c0dcfabb8b6ce19cb91fa6da13e61` | System prerequisite built byte for byte from public Kitchen, unchanged since rc.2. |
-| [`5287078886b4b6c2bb2ece193e1f182974fa8266`](https://github.com/theaspirational/connectome-kitchen/commit/5287078886b4b6c2bb2ece193e1f182974fa8266) | `kitchen-store.mjs` | `383629537d49535fe83605ee82601d9cd343645d30ad56d398901c686e43f2ab` | System prerequisite built byte for byte from public Kitchen, unchanged since rc.2. |
+| [`65345f1234bd5ffec20ef6f0d38d54ee3424cee2`](https://github.com/theaspirational/connectome-kitchen/commit/65345f1234bd5ffec20ef6f0d38d54ee3424cee2) | `kitchen-0.1.0.mjs` | `15dbe8d2b58abff526a75a1782808477c41b2ab56dea9de7a52a2924b349582f` | Kitchen CLI from branch `release/v0.1.0-rc.3` (Node 24.14.0, `npm run build`), runs on the machine's own Node |
+| [`65345f1234bd5ffec20ef6f0d38d54ee3424cee2`](https://github.com/theaspirational/connectome-kitchen/commit/65345f1234bd5ffec20ef6f0d38d54ee3424cee2) | `kitchen-store.mjs` | `18cb45516f7807a99c3fe565abdcd7a7c2157db73a112b4cda7c54cdaca27a71` | Shared package helper from the same build, run with the machine's root-owned Node and Bun |
