@@ -28,16 +28,7 @@
       "config": {
         "bundlePath": null,
         "dnaSha256": null,
-        "dnaPath": "dna",
-        "coreDir": "core",
-        "notesDir": "notes",
-        "rolloverKeepRatio": 0.5,
         "dnaAlertKind": "bundle-dna-unavailable",
-        "rolloverAlertKind": "bundle-rollover-blocked",
-        "autoReviewOnBlockedRollover": false,
-        "proactiveReview": {
-          "enabled": false
-        },
         "readBeforeWrite": {
           "enabled": true,
           "maxQueryHits": 15,
@@ -69,18 +60,25 @@
           "v1SnapshotBeside": true,
           "v1Timeline": true,
           "v1TimelineTool": true,
+          "v1TimelineFiles": true,
+          "v1LatestTimelineEntry": true,
           "v1TimelineHandoffInstructions": "Write in the language of the conversation.\nThree short parts:\n1. Decided: each decision, who made it, and the reason only if someone named it.\n2. Open: what is still waiting, and on whom.\n3. Last: the final exchange in one line.\nUse names, not \"the user\"; cover this stretch only. No secret values and no private details the next window does not need. Leave the handoff out only when the stretch was pure routine: no request, no decision, no change.",
           "v1GapReview": true,
           "maxNoteBytes": 8192,
-          "signedThinkingWitness": false,
-          "pilotItinerary": false,
           "v1IdleReview": {
             "instructions": "Idle Review. Nobody is waiting, and nothing in this pass reaches anyone. Use the time to keep your memory short, current and complete. Nothing here is a request from a person.\n1. If this pass has a stretch to review, review it first, as any Review would.\n2. Then work through the host's list, top first, with the budget left:\n- Fold the oldest timeline records into topic pages and list them in \"folded\". A \"For core:\" part is a candidate for core memory: check it against present core and newer records, then amend core, or drop it if it was later replaced.\n- Fix pages: split a page that covers two subjects, merge duplicates and delete the copy, shorten a page over 8 KB, remove what is no longer true, correction trails and message numbers.\n- Re-check pages past verified_at or expires against newer records. Update verified_at if the page still holds; otherwise say on the page that it is not confirmed.\n- Check core against notes and records. Change a core rule outside your stretch only where a page, a record or a message shows it changed, and give that evidence.\n3. Stop when the list is done or the budget runs out. If nothing needs fixing, reply no_change. The plan must fit in one reply.",
             "maxRounds": 16,
             "maxReadCalls": 64,
-            "maxPlanUpdates": 8
+            "maxPlanUpdates": 8,
+            "maxShowChars": 32000,
+            "quietAfterMs": 7200000,
+            "quietMinIntervalMs": 86400000,
+            "quietHours": null,
+            "fold": true
           },
-          "v1GapCoreReview": null
+          "compaction": {
+            "enabled": true
+          }
         },
         "ordinaryConnectors": {
           "shell": {
@@ -92,8 +90,8 @@
         }
       },
       "source": {
-        "url": "/opt/connectome/store/sha256/cabdc3fd21fc5ac46947b87e31c84f1c96689fd7f82c0ab9e7062eb64dae804a/extension.git",
-        "ref": "88292fffa0e4525a7500a86453c7d83aeb464e23"
+        "url": "/opt/connectome/store/sha256/22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125/extension.git",
+        "ref": "8e5ff4e629e7ab4281be854550e1cf6a56190624"
       }
     }
   },

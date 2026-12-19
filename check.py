@@ -69,9 +69,11 @@ def remote_hash(url):
 def check_public_sources():
     """Check that the pinned commits are reachable from the agreed public branches."""
     errors = []
-    for name in ("kitchen", "memory", "host", "agent-framework", "membrane"):
-        pin = sources[name]
-        branch = "main" if name in ("kitchen", "memory") else "bundle-memory"
+    plugin = dict(sources["kitchen"]["plugin"], repository=sources["kitchen"]["repository"])
+    for name, pin in [*((name, sources[name]) for name in
+                        ("kitchen", "memory", "host", "agent-framework", "context-manager", "membrane")),
+                      ("kitchen plugin", plugin)]:
+        branch = {"kitchen": "main", "memory": "main", "kitchen plugin": plugin["branch"]}.get(name, "bundle-memory")
         require(pin.get("branch", "main") == branch, name + " branch")
         require(pin["repository"].startswith("https://github.com/theaspirational/"), name)
         commit = pin["commit"]
@@ -112,19 +114,23 @@ def main():
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
     extension = recipe["extensions"]["bundle-memory"]
+    require(all(binding["plugin"]["sha256"] == sources["kitchen"]["plugin"]["sha256"]
+                for binding in template["agent"]["model_bindings"].values()), "Kitchen plugin")
     require(extension["source"]["url"] == "/opt/connectome/store/sha256/" +
             template["externals"]["memory"]["package"]["tree_sha256"] + "/extension.git", "runtime path")
     native = extension["config"]["nativeReview"]
-    require(native["v1GapReview"] and native["v1Timeline"] and native["v1GapCoreReview"] is None,
-            "late Review prerequisites and slot")
-    require(template["parameters"]["gap_core"] == {"kind": "toggle", "default": "off"}, "Gap default")
-    require({"at": "/extensions/bundle-memory/config/nativeReview/v1GapCoreReview",
-             "value": "parameters.gap_core", "map": {"on": True, "off": False}}
-            in template["agent"]["bindings"], "Gap binding")
+    require(native["v1GapReview"] and native["v1Timeline"] and native["v1TimelineFiles"]
+            and native["v1IdleReview"]["fold"] is True, "late Review and timeline pages")
+    # The Host refuses v1GapCoreReview: true; the template neither sets it nor binds a setting to it.
+    require("v1GapCoreReview" not in native and "gap_core" not in template["parameters"] and
+            not any("v1GapCoreReview" in binding["at"] for binding in template["agent"]["bindings"]),
+            "retired Gap Review of core")
+    plan = (root / "seed/meta/extraction-plan.md").read_text()
+    require("types: [Memory, timeline]" in plan, "seed declares the timeline type")
     release_base = "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/"
     release_files = {"cook.bundle", "bundle-memory.mjs", "okfy.gz", "shell.gz", "telegram.gz",
-                     template["pins"]["packages"]["agent-framework"]["input"],
-                     template["pins"]["packages"]["membrane"]["input"]}
+                     *(template["pins"]["packages"][name]["input"]
+                       for name in ("agent-framework", "context-manager", "membrane"))}
     missing, failed, seen = [], [], {}
     for pin in inputs():
         name, url, sha = pin["input"], pin.get("url"), pin["sha256"]

@@ -1,6 +1,6 @@
 ---
 type: ExtractionPlan
-types: [Memory]
+types: [Memory, timeline]
 archetype: decision-support
 archetype_version: 1
 layout: {}

@@ -1,10 +1,16 @@
 {
   "kitchen": {
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
-    "commit": "cf01341cdb07787e1ef0914009e283c2e46664cc",
-    "cli_sha256": "0ef8307865a72c397e0cac55aaedf93d7d28d30c9702f7182360cbc21bddbd7a",
-    "store_sha256": "0b5057f08e3aeb46fce74f9e7e4e253b1b8c052d9dfc57518006494435c58442",
-    "tree": "37fd37444db8f845bdcef8399ff1a01cb508b140"
+    "commit": "5287078886b4b6c2bb2ece193e1f182974fa8266",
+    "tree": "a31aaeaf2cb1fc47f08e451c78085ac5581cfc00",
+    "cli_sha256": "57f175c495e3c3a3fb21349619c155e5190c0dcfabb8b6ce19cb91fa6da13e61",
+    "store_sha256": "383629537d49535fe83605ee82601d9cd343645d30ad56d398901c686e43f2ab",
+    "plugin": {
+      "commit": "eed503e5220ec7f6946cd00a60928188ba204659",
+      "branch": "release/v0.1.0-rc.3",
+      "path": "plugins/bundle-memory.ts",
+      "sha256": "b1ba2978ce649b7eadd50d419367211692f6a305127932c090f3d44ba8a29bbc"
+    }
   },
   "cook": {
     "repository": "https://github.com/theaspirational/connectome-cook.git",
@@ -12,30 +18,31 @@
   },
   "host": {
     "repository": "https://github.com/theaspirational/connectome-host.git",
-    "commit": "58d2e995313372bd4c246b5c3773d1167fdfbf5f",
-    "tree": "c656debc813adcfb2c429ad904f53d372f86d2cb",
+    "commit": "9e8c99c9f7e45897febd5a7bdcc690b4d40ab326",
+    "tree": "add447c95f485242d41465420ca9f4c0ab8f744f",
     "branch": "bundle-memory",
     "extension": {
       "path": "extensions/bundle-memory",
-      "tree": "6848cb6a1876d74bde82d9993c764865c9d2b01c",
-      "runtime_commit": "88292fffa0e4525a7500a86453c7d83aeb464e23"
+      "tree": "b31c5812f0b81fa1707f335c0e2dd71d489113b7",
+      "runtime_commit": "8e5ff4e629e7ab4281be854550e1cf6a56190624"
     }
   },
   "agent-framework": {
     "repository": "https://github.com/theaspirational/agent-framework.git",
-    "commit": "2f202414f45cef2122f5676a51525fd49624c804",
+    "commit": "db6fbc226f0a11d6d135786ab1a5c01d091931cc",
     "branch": "bundle-memory",
-    "tree": "41cd5d212265b7a812e5b41b8e4645ac3199b69d"
+    "tree": "6521ec2ad2af5a530098fbb961253b5d36865594"
   },
   "chronicle": {
     "repository": "https://github.com/anima-research/chronicle.git",
-    "commit": "d2e95c558953729692405f1ca6329593180261a8",
-    "npm": "@animalabs/chronicle@0.6.0"
+    "commit": "4e572fc5b07b37c4f1b3a219bd61c33c581caa7b",
+    "npm": "@animalabs/chronicle@0.8.1"
   },
   "context-manager": {
-    "repository": "https://github.com/anima-research/context-manager.git",
-    "commit": "5cd5e17d6553fb814875a02eca6945763da65f17",
-    "npm": "@animalabs/context-manager@0.27.0"
+    "repository": "https://github.com/theaspirational/context-manager.git",
+    "commit": "a9fa7e9f5d37d4d2c0e012c6cbbfe8e1e080aa8d",
+    "branch": "bundle-memory",
+    "tree": "f471b0a8c490fe3deb917610b92185527ea61c9b"
   },
   "membrane": {
     "repository": "https://github.com/theaspirational/membrane.git",
@@ -45,7 +52,7 @@
   },
   "memory": {
     "repository": "https://github.com/theaspirational/okfy.git",
-    "commit": "315b766e78d1ac5d5d9a0c0f4799f25fae1ce9c3"
+    "commit": "d657c0ee0f31667087612d71da72812fa27eaf73"
   },
   "shell": {
     "repository": "https://github.com/theaspirational/terminal-sessions-mcp.git",
