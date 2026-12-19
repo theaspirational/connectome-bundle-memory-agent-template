@@ -1,10 +1,10 @@
 {
   "kitchen": {
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
-    "commit": "f724a94c37bcd51a10f61a92ade905e62896665f",
-    "tree": "c96604b91738a536dc54fa6e97400cb231ac3f38",
+    "commit": "141c32624e0a3da4e96eaedca645969656699f03",
+    "tree": "cfdb1b253519b73c900ce0883f7bc6859d944956",
     "branch": "release/v0.1.0-rc.3",
-    "cli_sha256": "4a03a1e016416fe241a2102512fa9833f25ee6b1607ca8e7b519324fba33d503",
+    "cli_sha256": "c447b67da845d12fe6ad371117f23a7df91fb0c9c0d511cf3d76b36dd24ceb05",
     "store_sha256": "05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126",
     "plugin": {
       "commit": "eed503e5220ec7f6946cd00a60928188ba204659",
