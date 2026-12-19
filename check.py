@@ -38,10 +38,19 @@ def verify_seed():
 
 
 def check_prerequisites():
-    """Node, Bun and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
+    """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
     for name in ("node", "bun"):
         require(pins[name] == {"min_version": sources[name]["min_version"]}, "system " + name)
+    # OKFy ships wheels for these CPython tags; kitchen-store builds its venv from the machine's Python.
+    require(pins["python"] == {"min_version": sources["python"]["min_version"], "tags": sources["python"]["tags"]},
+            "system Python")
+    tree = template["externals"]["memory"]["package"]["tree_sha256"]
+    store, venv = "/opt/connectome/store/sha256/" + tree, "/opt/connectome/venv/sha256/" + tree
+    require(template["state"]["pack"]["init"]["okfy"] == {
+        "runtime": store, "venv": venv, "command": store + "/bin/okfy", "sha256": tree,
+        "commit": sources["memory"]["commit"]}, "OKFy state init in the shared venv")
+    require(template["externals"]["memory"]["command"] == store + "/bin/okfy-mcp", "OKFy launcher")
     for binding in template["agent"]["model_bindings"].values():
         clis = binding.get("agent_clis", {})
         require(all(cli == {"source": "system", "min_version": sources[name]["min_version"]}

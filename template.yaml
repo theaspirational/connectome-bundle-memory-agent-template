@@ -7,6 +7,12 @@
     "bun": {
       "min_version": "1.4.4"
     },
+    "python": {
+      "min_version": "3.12.0",
+      "tags": [
+        "cp312"
+      ]
+    },
     "cook": {
       "commit": "33ca46392867c7ca0841786cadb522b561f87ab6",
       "input": "cook.bundle",
@@ -89,7 +95,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "4ba1d8ec2253a32fdb1bb8db330fee5d73a6fde75784b6fd7fae2c56205cd7af"
+      "sha256": "8fadf656538ba475737465e5252300a7a4f34884a0684291b57a83512b340132"
     },
     "model_bindings": {
       "codex": {
@@ -363,10 +369,10 @@
       },
       "init": {
         "okfy": {
-          "runtime": "/opt/connectome/store/sha256/22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125",
-          "python": "/opt/connectome/store/sha256/22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125/bin/python3.12",
-          "command": "/opt/connectome/store/sha256/22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125/bin/okfy",
-          "sha256": "22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125",
+          "runtime": "/opt/connectome/store/sha256/6b60d1eac4d763acdd795fd36846f513d3e736654c84e5c928870e317a3357bf",
+          "venv": "/opt/connectome/venv/sha256/6b60d1eac4d763acdd795fd36846f513d3e736654c84e5c928870e317a3357bf",
+          "command": "/opt/connectome/store/sha256/6b60d1eac4d763acdd795fd36846f513d3e736654c84e5c928870e317a3357bf/bin/okfy",
+          "sha256": "6b60d1eac4d763acdd795fd36846f513d3e736654c84e5c928870e317a3357bf",
           "commit": "d657c0ee0f31667087612d71da72812fa27eaf73"
         }
       }
@@ -374,26 +380,26 @@
   },
   "externals": {
     "memory": {
-      "command": "/opt/connectome/store/sha256/22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125/bin/okfy-mcp",
-      "sha256": "86a7e12f72ab76c3f3df23d9f14bcd1457f5ea76152959343567240fb857a7be",
+      "command": "/opt/connectome/store/sha256/6b60d1eac4d763acdd795fd36846f513d3e736654c84e5c928870e317a3357bf/bin/okfy-mcp",
+      "sha256": "4b7c3ef44e78fade264d31528d3e779449665c1ce34c176feae819e0f930ed85",
       "data": "pack",
       "commit": "d657c0ee0f31667087612d71da72812fa27eaf73",
       "package": {
         "input": "okfy.gz",
-        "sha256": "677524ee5aea46e1cff9c1c51267937e7d08abcb4683ee9e37dabbadb789e72f",
-        "tree_sha256": "22643c0a2d5e731696ff56389249f288f254a3c36605d96216cf27b8d4706125",
+        "sha256": "a92ef883b681e928ab4f90369d67fbfd032a6828ce93d088e047a9e97ae03a60",
+        "tree_sha256": "6b60d1eac4d763acdd795fd36846f513d3e736654c84e5c928870e317a3357bf",
         "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/okfy.gz"
       }
     },
     "shell": {
       "package": {
         "input": "shell.gz",
-        "sha256": "f2c10f9749753dc321d3b2dc6dc9853f10ece0e9dd941c54d632727598ae80ae",
-        "tree_sha256": "2a013f690ad3af113e3ac25af53364b49077fc68dd71e7f6183bfd919ceeaffb",
+        "sha256": "34350d5c74959bc189dafeee36699ce0a4fb3b3eefc98ea31ae381b551ca7396",
+        "tree_sha256": "e4151ffd2e0db0cc79fae3f4968ccdf5d02b10977d6ea7ac54cf9193d6619b34",
         "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/shell.gz"
       },
-      "command": "/opt/connectome/store/sha256/2a013f690ad3af113e3ac25af53364b49077fc68dd71e7f6183bfd919ceeaffb/launch-shell",
-      "script": "/opt/connectome/store/sha256/2a013f690ad3af113e3ac25af53364b49077fc68dd71e7f6183bfd919ceeaffb/dist/src/mcp/mcp-stdio-server.js",
+      "command": "/opt/connectome/store/sha256/e4151ffd2e0db0cc79fae3f4968ccdf5d02b10977d6ea7ac54cf9193d6619b34/launch-shell",
+      "script": "/opt/connectome/store/sha256/e4151ffd2e0db0cc79fae3f4968ccdf5d02b10977d6ea7ac54cf9193d6619b34/dist/src/mcp/mcp-stdio-server.js",
       "sha256": "61942adeea79dcfa352c32cb6f5ac52c602bb4598a615cd6e14b2e3b554acfbc",
       "commit": "4d4f879ea9290bcf63ca488165f20abb9bedca6e"
     },

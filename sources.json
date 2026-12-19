@@ -1,11 +1,11 @@
 {
   "kitchen": {
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
-    "commit": "65345f1234bd5ffec20ef6f0d38d54ee3424cee2",
-    "tree": "3ab32dc472bb19201e15b8c1909421364d831b7f",
+    "commit": "f724a94c37bcd51a10f61a92ade905e62896665f",
+    "tree": "c96604b91738a536dc54fa6e97400cb231ac3f38",
     "branch": "release/v0.1.0-rc.3",
-    "cli_sha256": "15dbe8d2b58abff526a75a1782808477c41b2ab56dea9de7a52a2924b349582f",
-    "store_sha256": "18cb45516f7807a99c3fe565abdcd7a7c2157db73a112b4cda7c54cdaca27a71",
+    "cli_sha256": "4a03a1e016416fe241a2102512fa9833f25ee6b1607ca8e7b519324fba33d503",
+    "store_sha256": "05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126",
     "plugin": {
       "commit": "eed503e5220ec7f6946cd00a60928188ba204659",
       "branch": "release/v0.1.0-rc.3",
@@ -53,7 +53,9 @@
   },
   "memory": {
     "repository": "https://github.com/theaspirational/okfy.git",
-    "commit": "d657c0ee0f31667087612d71da72812fa27eaf73"
+    "commit": "d657c0ee0f31667087612d71da72812fa27eaf73",
+    "python": "no interpreter: okfy.gz holds wheels for CPython 3.12 (cp312, manylinux x86_64 and pure) and kitchen-store builds the venv at /opt/connectome/venv/sha256/<tree> from the machine's Python, offline",
+    "requirements": "adapters/mcp/uv.lock at the OKFy commit, derived by the Host's scripts/closure/okfy-requirements.py (equal to its committed okfy-requirements.txt), plus okfy and okfy-mcp 0.29.0 wheels built from the commit with hatchling"
   },
   "shell": {
     "repository": "https://github.com/theaspirational/terminal-sessions-mcp.git",
@@ -62,7 +64,8 @@
       "path": "launch-shell",
       "sha256": "1e83f352b2fc22358cec7e55ed7de45d0e3a9efaee0112bd441897d06c780e8c",
       "source": null
-    }
+    },
+    "package": "rc.1 shell.gz without the dev tools left in node_modules (TypeScript, @types), source maps, declaration files, node-pty sources, test/doc directories and READMEs; native objects stripped"
   },
   "telegram": {
     "repository": "https://github.com/theaspirational/telegram-bot-mcpl.git",
@@ -86,5 +89,14 @@
     "install": "https://github.com/openai/codex",
     "npm": "@openai/codex",
     "basis": "the Codex CLI rc.1 and rc.2 shipped; the Host starts `codex app-server --listen stdio://` and names no version"
+  },
+  "python": {
+    "prerequisite": "system",
+    "min_version": "3.12.0",
+    "tags": [
+      "cp312"
+    ],
+    "install": "https://www.python.org/downloads/ (Ubuntu 24.04: apt install python3.12 python3.12-venv)",
+    "basis": "OKFy requires Python 3.11 or newer; the bundled wheels are for CPython 3.12, the Python of Ubuntu 24.04 and of rc.1 and rc.2"
   }
 }
