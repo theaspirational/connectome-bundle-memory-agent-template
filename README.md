@@ -1,6 +1,6 @@
 # Meet Bundle Memory for Connectome
 
-> **Unpublished test build.** Download links are reserved for the proposed release. Try this version with a new agent or a copy of your data. Back up your existing agent before you update. See [the test results](releases/v0.1.0-rc.3/RELEASE-NOTES.md#scope-of-verification).
+> **Prerelease for testing.** We tested Ubuntu 24.04 x86-64 on KVM and observed instability under QEMU TCG. Use a new agent or a copy of your data. Back up your agent before updating. See [the test results](releases/v0.1.0-rc.3/RELEASE-NOTES.md#scope-of-verification).
 
 Bundle Memory gives your Connectome assistant a different way to remember what matters across conversations. This template gives you a starting setup and a private folder of Markdown files. Choose a model, give the agent a name and build up your own knowledge base as you work together.
 
@@ -10,7 +10,7 @@ Shell and Telegram start disabled. Your model provider may receive conversation 
 
 ## Install v0.1.0-rc.3 on Ubuntu 24.04 x86-64
 
-Once published, download the single [prebuilt archive](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/connectome-bundle-memory-v0.1.0-rc.3-ubuntu-24.04-x86_64.tar.gz) from the [rc.3 prerelease](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.3). It includes Kitchen, Host, a neutral memory pack and local installation tools. You can install offline without building the agent once the [prerequisites](#what-you-need-on-this-computer) are in place. Provider login and model calls may still require network access.
+Download the single [prebuilt archive](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/connectome-bundle-memory-v0.1.0-rc.3-ubuntu-24.04-x86_64.tar.gz) from the [rc.3 prerelease](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.3). It includes Kitchen, Host, a neutral memory pack and local installation tools. You can install offline without building the agent once the [prerequisites](#what-you-need-on-this-computer) are in place. Provider login and model calls may still require network access.
 
 ### Get started
 
@@ -39,7 +39,7 @@ The archive includes the agent and its memory tools. The setup scripts check the
 - The machine also needs Ubuntu 24.04 x86-64, a systemd user session, Git, sudo, loginctl, GNU tar, gzip, coreutils and flock.
 - OKFy, the memory tools, ships in the archive as `okfy.gz`: wheels for CPython 3.12, no interpreter. When Kitchen pauses at `packages`, the administrator's command installs it and builds its venv at `/opt/connectome/venv/sha256/<tree>` from the machine's Python, without network access. `check.py` needs Python 3.11 or newer.
 
-**Which commit goes where?** The proposed GitHub tag identifies this documentation and checksum. Kitchen installs the template inside `agent.bundle` from `bundle:main`. Use the archive's `COMMIT` file for `--commit` and check its value against the release notes. The repository's root `template.yaml` is the Git-based form of the same release (see [Git-based installation](#git-based-installation)).
+**Which commit goes where?** The GitHub tag identifies this documentation and checksum. Kitchen installs the template inside `agent.bundle` from `bundle:main`. Use the archive's `COMMIT` file for `--commit` and check its value against the release notes. The repository's root `template.yaml` is the Git-based form of the same release (see [Git-based installation](#git-based-installation)).
 
 **Upgrade from rc.2.** Back up the memory pack and the agent's data first. rc.3 changes how memory is kept: the pack must declare a `timeline` type before the update, the `gap_core` setting is gone, and the new OKFy needs a fresh index. Use system Bun 1.5.0 or later. Run the new `install-prerequisites.sh` and `kitchen-bootstrap.sh` first. Follow **Update from rc.2** in the archive's README and the [release notes](releases/v0.1.0-rc.3/RELEASE-NOTES.md). Preview the update with `--plan-only` before applying it. There is still no in-place migration from a Git-based rc.1 installation. Keep that installation and its data separate.
 
