@@ -401,7 +401,10 @@
       "command": "/opt/connectome/store/sha256/e4151ffd2e0db0cc79fae3f4968ccdf5d02b10977d6ea7ac54cf9193d6619b34/launch-shell",
       "script": "/opt/connectome/store/sha256/e4151ffd2e0db0cc79fae3f4968ccdf5d02b10977d6ea7ac54cf9193d6619b34/dist/src/mcp/mcp-stdio-server.js",
       "sha256": "61942adeea79dcfa352c32cb6f5ac52c602bb4598a615cd6e14b2e3b554acfbc",
-      "commit": "4d4f879ea9290bcf63ca488165f20abb9bedca6e"
+      "commit": "4d4f879ea9290bcf63ca488165f20abb9bedca6e",
+      "node": {
+        "min_version": "24.14.0"
+      }
     },
     "telegram": {
       "package": {
@@ -413,7 +416,10 @@
       "command": "/usr/local/bin/node",
       "script": "/opt/connectome/store/sha256/9c6cadf6454df7079478104aa23cecbcdcaee074c94104299df90d24b874c4df/dist/src/index.js",
       "sha256": "c1ba431ebc472f520f778a538658b8916f149e56a5c8ae25f56d0cf6954b0b3b",
-      "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f"
+      "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f",
+      "node": {
+        "min_version": "24.14.0"
+      }
     }
   },
   "install": {

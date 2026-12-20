@@ -1,10 +1,10 @@
 {
   "kitchen": {
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
-    "commit": "141c32624e0a3da4e96eaedca645969656699f03",
-    "tree": "cfdb1b253519b73c900ce0883f7bc6859d944956",
+    "commit": "65420252617f0e44b44ef00fbcc995946fbfcbae",
+    "tree": "2ed2f838375f6c7a1f63a27fa2e78610aa91b4ec",
     "branch": "release/v0.1.0-rc.3",
-    "cli_sha256": "c447b67da845d12fe6ad371117f23a7df91fb0c9c0d511cf3d76b36dd24ceb05",
+    "cli_sha256": "b0b575c505962a1b0a4ecc5d64fac685a64762afefed735fb376d2b88fd7e330",
     "store_sha256": "05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126",
     "plugin": {
       "commit": "eed503e5220ec7f6946cd00a60928188ba204659",
@@ -72,23 +72,23 @@
     "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f"
   },
   "node": {
-    "prerequisite": "system",
+    "prerequisite": "system, only for the Shell and Telegram connectors when enabled, and for the Git form",
     "min_version": "24.14.0",
     "install": "https://nodejs.org/en/download",
-    "basis": "the Node rc.1 and rc.2 shipped and Kitchen is qualified on; Kitchen needs Node 24 or newer (package.json engines)"
+    "basis": "the Node rc.1 and rc.2 shipped; node-pty in shell.gz is built for Node 24 (module version 137) and the Telegram connector runs on /usr/local/bin/node; the Git form runs Kitchen on Node because its archive reader is verified on Node 22.23.3 and 24.14.0 only. Kitchen itself runs on Bun"
   },
   "bun": {
     "prerequisite": "system",
     "min_version": "1.4.4",
     "install": "https://bun.com",
-    "basis": "the Bun rc.1 and rc.2 shipped; the Host package.json engines require Bun 1.4.3 or newer"
+    "basis": "the Bun rc.1 and rc.2 shipped; the Host package.json engines require Bun 1.4.3 or newer; Kitchen and its root package helper run on it"
   },
   "codex": {
     "prerequisite": "system, local Codex subscription route only",
     "min_version": "0.177.4",
     "install": "https://github.com/openai/codex",
     "npm": "@openai/codex",
-    "basis": "the Codex CLI rc.1 and rc.2 shipped; the Host starts `codex app-server --listen stdio://` and names no version"
+    "basis": "the Codex CLI rc.1 and rc.2 shipped; the Host starts `codex app-server --listen stdio://` and names no version; Kitchen installs the npm package with Bun and runs its native binary, so no Node is needed"
   },
   "python": {
     "prerequisite": "system",

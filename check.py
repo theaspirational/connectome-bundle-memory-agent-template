@@ -38,10 +38,16 @@ def verify_seed():
 
 
 def check_prerequisites():
-    """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
+    """Bun, Python, the Codex CLI and (where something needs it) Node are the machine's own: minimum versions, not
+    shipped inputs. Kitchen runs on Bun; this Git form runs Kitchen on Node (its archive reader is verified on Node only),
+    and the Shell and Telegram connectors run on the machine's Node while they are enabled."""
     pins = template["pins"]
     for name in ("node", "bun"):
         require(pins[name] == {"min_version": sources[name]["min_version"]}, "system " + name)
+    node = {"min_version": sources["node"]["min_version"]}
+    require({name: external.get("node") for name, external in template["externals"].items()} ==
+            {"memory": None, "shell": node, "telegram": node}, "Node only for the Shell and Telegram connectors")
+    require(template["externals"]["telegram"]["command"] == "/usr/local/bin/node", "Telegram runs the root-owned Node")
     # OKFy ships wheels for these CPython tags; kitchen-store builds its venv from the machine's Python.
     require(pins["python"] == {"min_version": sources["python"]["min_version"], "tags": sources["python"]["tags"]},
             "system Python")
