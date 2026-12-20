@@ -18,6 +18,8 @@ The prebuilt Ubuntu archive contains the agent, Kitchen, the neutral memory seed
 
 The GitHub tag identifies the repository revision with these notes and the archive checksum. Kitchen reads a separate Git history inside `agent.bundle`. For installation, compare the archive's `COMMIT` and the template digest shown by Kitchen with the media values above. The root template and source pins in the repository are the Git-based form of this release.
 
+**Kitchen source correction.** The two Kitchen branch labels in the archive’s `RELEASE.json` still say `main`. Use [`bundle-memory`](https://github.com/theaspirational/connectome-kitchen/tree/bundle-memory) for Kitchen and its plugin at the exact commit above. The commit, tree and executable checksums are unchanged. Keep `bundle:main` for installation. It refers to the branch inside `agent.bundle`.
+
 ## Prerequisites
 
 The administrator checks system tools before installing the package helper. Review the proposed commands before approving any downloads. For an offline install, prepare these tools first.

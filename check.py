@@ -111,8 +111,7 @@ def check_public_sources():
     for name, pin in [*((name, sources[name]) for name in
                         ("kitchen", "memory", "host", "agent-framework", "context-manager", "membrane")),
                       ("kitchen plugin", plugin)]:
-        branch = {"kitchen": sources["kitchen"].get("branch", "main"), "memory": "main",
-                  "kitchen plugin": plugin["branch"]}.get(name, "bundle-memory")
+        branch = "main" if name == "memory" else "bundle-memory"
         require(pin.get("branch", "main") == branch, name + " branch")
         require(pin["repository"].startswith("https://github.com/theaspirational/"), name)
         commit = pin["commit"]
@@ -162,7 +161,12 @@ def check_archive(archive, version, notes, expected):
                 release["commit"] in notes and release["template_sha256"] in notes,
                 "archive commit and template")
         pins = release["sources"]
-        for name in ("kitchen", "agent-framework", "context-manager", "membrane", "memory",
+        # The frozen rc.3 manifest recorded main before the integration branch was selected.
+        # Check both labels literally and compare every other field with the public pins.
+        kitchen = sources["kitchen"]
+        archive_kitchen = dict(kitchen, branch="main", plugin=dict(kitchen["plugin"], branch="main"))
+        require(pins["kitchen"] == archive_kitchen, "archive kitchen")
+        for name in ("agent-framework", "context-manager", "membrane", "memory",
                      "shell", "telegram", "bun", "python"):
             require(pins[name] == sources[name], "archive " + name)
         for key in ("repository", "commit", "tree", "branch"):
@@ -202,7 +206,7 @@ def main():
     for binding in template["agent"]["model_bindings"].values():
         require(binding["profile"]["version"] == 3, "Git template profile")
     kitchen = sources["kitchen"]
-    require(kitchen["branch"] == kitchen["plugin"]["branch"] == "main" and
+    require(kitchen["branch"] == kitchen["plugin"]["branch"] == "bundle-memory" and
             kitchen["plugin"]["commit"] == kitchen["commit"], "Kitchen and plugin source")
     for connector in ("shell", "telegram"):
         spec = template["externals"][connector]

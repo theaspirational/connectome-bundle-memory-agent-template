@@ -3,12 +3,12 @@
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
     "commit": "978b135f3f01d56cf391410766a7bb689b0663c4",
     "tree": "52aaf4ade4249b39a756881ea4e615a6e12c3c75",
-    "branch": "main",
+    "branch": "bundle-memory",
     "cli_sha256": "d42ce719b84e28ebe3b2d440419a312d3dde948382ccac51e2ead87d2da7ba3e",
     "store_sha256": "05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126",
     "plugin": {
       "commit": "978b135f3f01d56cf391410766a7bb689b0663c4",
-      "branch": "main",
+      "branch": "bundle-memory",
       "path": "plugins/bundle-memory.ts",
       "sha256": "4f9eb5931e8155383bb269314cf1fadd41fbe1f06a90b72db0b630bf5d6c13ab"
     }
