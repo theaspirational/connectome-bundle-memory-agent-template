@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 import tempfile
 import urllib.error
 import urllib.request
@@ -38,16 +39,10 @@ def verify_seed():
 
 
 def check_prerequisites():
-    """Bun, Python, the Codex CLI and (where something needs it) Node are the machine's own: minimum versions, not
-    shipped inputs. Kitchen runs on Bun; this Git form runs Kitchen on Node (its archive reader is verified on Node only),
-    and the Shell and Telegram connectors run on the machine's Node while they are enabled."""
+    """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
     for name in ("node", "bun"):
         require(pins[name] == {"min_version": sources[name]["min_version"]}, "system " + name)
-    node = {"min_version": sources["node"]["min_version"]}
-    require({name: external.get("node") for name, external in template["externals"].items()} ==
-            {"memory": None, "shell": node, "telegram": node}, "Node only for the Shell and Telegram connectors")
-    require(template["externals"]["telegram"]["command"] == "/usr/local/bin/node", "Telegram runs the root-owned Node")
     # OKFy ships wheels for these CPython tags; kitchen-store builds its venv from the machine's Python.
     require(pins["python"] == {"min_version": sources["python"]["min_version"], "tags": sources["python"]["tags"]},
             "system Python")
@@ -57,6 +52,11 @@ def check_prerequisites():
         "runtime": store, "venv": venv, "command": store + "/bin/okfy", "sha256": tree,
         "commit": sources["memory"]["commit"]}, "OKFy state init in the shared venv")
     require(template["externals"]["memory"]["command"] == store + "/bin/okfy-mcp", "OKFy launcher")
+    for name in ("shell", "telegram"):
+        ext = template["externals"][name]
+        base = "/opt/connectome/store/sha256/" + ext["package"]["tree_sha256"] + "/"
+        require(ext["command"] == base + sources[name]["launcher"]["path"], name + " launcher")
+        require(ext["script"].startswith(base), name + " script")
     for binding in template["agent"]["model_bindings"].values():
         clis = binding.get("agent_clis", {})
         require(all(cli == {"source": "system", "min_version": sources[name]["min_version"]}
@@ -88,6 +88,20 @@ def remote_hash(url):
     with urllib.request.urlopen(url, timeout=60) as response:
         require(response.geturl().startswith("https://"), url)
         return hashlib.file_digest(response, "sha256").hexdigest()
+
+
+def check_download(name, url, sha, failed):
+    try:
+        digest = remote_hash(url)
+    except urllib.error.HTTPError as error:
+        failed.append(f"{name} (HTTP {error.code})")
+    except (OSError, EOFError, http.client.HTTPException) as error:
+        failed.append(f"{name} ({type(error).__name__})")
+    else:
+        if digest != sha:
+            failed.append(f"{name} (SHA-256 mismatch)")
+        else:
+            print("Verified", name)
 
 
 def check_public_sources():
@@ -130,9 +144,43 @@ def check_public_sources():
     return errors
 
 
+def check_archive(archive, version, notes, expected):
+    """Match the prebuilt archive to the Git pins without extracting any files."""
+    with tarfile.open(archive, "r:gz") as package:
+        members = {item.name: item for item in package}
+        require(len(members) == len(package.getmembers()), "unique archive member names")
+
+        def payload(name):
+            item = members["connectome-bundle-memory/" + name]
+            require(item.isfile(), name + " archive member")
+            return package.extractfile(item)
+
+        release = json.load(payload("RELEASE.json"))
+        require(release["release"] == version and release["channel"] == "bundle:main",
+                "archive release")
+        require(release["commit"] == payload("COMMIT").read().decode().strip() and
+                release["commit"] in notes and release["template_sha256"] in notes,
+                "archive commit and template")
+        pins = release["sources"]
+        for name in ("kitchen", "agent-framework", "context-manager", "membrane", "memory",
+                     "shell", "telegram", "bun", "python"):
+            require(pins[name] == sources[name], "archive " + name)
+        for key in ("repository", "commit", "tree", "branch"):
+            require(pins["host"][key] == sources["host"][key], "archive Host " + key)
+        require(pins["host"]["extension"]["tree"] == sources["host"]["extension"]["tree"],
+                "archive extension")
+        for name in ("bundle-memory.mjs", "okfy.gz", "shell.gz", "telegram.gz"):
+            require(release["inputs"][name]["sha256"] == expected[name], "embedded " + name)
+        for name, digest in (("agent.bundle", release["bundle_sha256"]),
+                             ("kitchen-0.1.0.mjs", pins["kitchen"]["cli_sha256"]),
+                             ("kitchen-store.mjs", pins["kitchen"]["store_sha256"])):
+            require(hashlib.file_digest(payload(name), "sha256").hexdigest() == digest, name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", action="store_true")
+    parser.add_argument("--assets-dir", type=Path, help="check the complete local release directory")
     args = parser.parse_args()
     require(not git(root, "status", "--porcelain", "--untracked-files=no"), "tracked files")
     verify_seed()
@@ -147,6 +195,22 @@ def main():
     native = extension["config"]["nativeReview"]
     require(native["v1GapReview"] and native["v1Timeline"] and native["v1TimelineFiles"]
             and native["v1IdleReview"]["fold"] is True, "late Review and timeline pages")
+    require('"idle_work": true' in extension["config"]["reviewInstructions"],
+            "unfinished lessons stay open for Idle Review")
+    require(native["maxNoteBytes"] == 8192 and native["v1LatestTimelineEntry"] is True,
+            "note size and confirmed timeline handoff")
+    for binding in template["agent"]["model_bindings"].values():
+        require(binding["profile"]["version"] == 3, "Git template profile")
+    kitchen = sources["kitchen"]
+    require(kitchen["branch"] == kitchen["plugin"]["branch"] == "main" and
+            kitchen["plugin"]["commit"] == kitchen["commit"], "Kitchen and plugin source")
+    for connector in ("shell", "telegram"):
+        spec = template["externals"][connector]
+        expected_path = "/opt/connectome/store/sha256/" + spec["package"]["tree_sha256"]
+        launcher = sources[connector]["launcher"]
+        require(launcher["source"] == "system Bun launcher" and "node" not in spec and
+                spec["command"] == expected_path + "/" + launcher["path"],
+                connector + " system Bun launcher")
     # The Host refuses v1GapCoreReview: true; the template neither sets it nor binds a setting to it.
     require("v1GapCoreReview" not in native and "gap_core" not in template["parameters"] and
             not any("v1GapCoreReview" in binding["at"] for binding in template["agent"]["bindings"]),
@@ -169,21 +233,33 @@ def main():
         elif not url:
             missing.append(name)
         elif args.release:
-            try:
-                digest = remote_hash(url)
-            except urllib.error.HTTPError as error:
-                failed.append(f"{name} (HTTP {error.code})")
-            except (OSError, EOFError, http.client.HTTPException) as error:
-                failed.append(f"{name} ({type(error).__name__})")
-            else:
-                if digest != sha:
-                    failed.append(f"{name} (SHA-256 mismatch)")
-                else:
-                    print("Verified", name)
+            check_download(name, url, sha, failed)
     downloads = {name: url for name, (url, _) in seen.items() if url and url.startswith(release_base)}
     require(downloads.keys() == release_files, "release file set")
     require(all(url.endswith("/" + name) for name, url in downloads.items()), "release file names")
     require(len({url.rsplit("/", 1)[0] for url in downloads.values()}) == 1, "release tag")
+    version = "v0.1.0-rc.3"
+    archive = f"connectome-bundle-memory-{version}-ubuntu-24.04-x86_64.tar.gz"
+    sums = (root / "releases" / version / "SHA256SUMS").read_text().splitlines()
+    expected = {name: digest for digest, name in (line.split() for line in sums)}
+    require(len(sums) == len(expected) and expected.keys() == release_files | {archive},
+            "nine release checksums")
+    notes = (root / "releases" / version / "RELEASE-NOTES.md").read_text()
+    require(expected[archive] in notes and archive in notes, "archive in release notes")
+    for name, url in downloads.items():
+        require(url == release_base + version + "/" + name and expected[name] == seen[name][1],
+                name + " URL and digest")
+    if args.assets_dir:
+        require({f.name for f in args.assets_dir.iterdir()} == set(expected), "asset directory")
+        for name, digest in expected.items():
+            f = args.assets_dir / name
+            require(f.is_file() and not f.is_symlink(), name)
+            with f.open("rb") as stream:
+                require(hashlib.file_digest(stream, "sha256").hexdigest() == digest, name)
+        check_archive(args.assets_dir / archive, version, notes, expected)
+        print("Verified the nine local assets and prebuilt source pins.")
+    if args.release:
+        check_download(archive, release_base + version + "/" + archive, expected[archive], failed)
     print("Seed, recipe, Host Git pin, release file list and system prerequisites verified.")
     for name in sorted(missing):
         print("Missing HTTPS input", name)

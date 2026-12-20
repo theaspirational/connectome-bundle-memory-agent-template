@@ -1,16 +1,16 @@
 {
   "kitchen": {
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
-    "commit": "65420252617f0e44b44ef00fbcc995946fbfcbae",
-    "tree": "2ed2f838375f6c7a1f63a27fa2e78610aa91b4ec",
-    "branch": "release/v0.1.0-rc.3",
-    "cli_sha256": "b0b575c505962a1b0a4ecc5d64fac685a64762afefed735fb376d2b88fd7e330",
+    "commit": "978b135f3f01d56cf391410766a7bb689b0663c4",
+    "tree": "52aaf4ade4249b39a756881ea4e615a6e12c3c75",
+    "branch": "main",
+    "cli_sha256": "d42ce719b84e28ebe3b2d440419a312d3dde948382ccac51e2ead87d2da7ba3e",
     "store_sha256": "05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126",
     "plugin": {
-      "commit": "eed503e5220ec7f6946cd00a60928188ba204659",
-      "branch": "release/v0.1.0-rc.3",
+      "commit": "978b135f3f01d56cf391410766a7bb689b0663c4",
+      "branch": "main",
       "path": "plugins/bundle-memory.ts",
-      "sha256": "b1ba2978ce649b7eadd50d419367211692f6a305127932c090f3d44ba8a29bbc"
+      "sha256": "4f9eb5931e8155383bb269314cf1fadd41fbe1f06a90b72db0b630bf5d6c13ab"
     }
   },
   "cook": {
@@ -19,20 +19,20 @@
   },
   "host": {
     "repository": "https://github.com/theaspirational/connectome-host.git",
-    "commit": "9e8c99c9f7e45897febd5a7bdcc690b4d40ab326",
-    "tree": "add447c95f485242d41465420ca9f4c0ab8f744f",
+    "commit": "0ff7bc285e352197783a6d6be3c02e7c797fa46d",
+    "tree": "e53f810676853b82d3af01cdc1465b11fef242de",
     "branch": "bundle-memory",
     "extension": {
       "path": "extensions/bundle-memory",
-      "tree": "b31c5812f0b81fa1707f335c0e2dd71d489113b7",
-      "runtime_commit": "8e5ff4e629e7ab4281be854550e1cf6a56190624"
+      "tree": "d7001185ff04eb7d2266d1aa6058e361facd0b01",
+      "runtime_commit": "2298499ff34b21b5aba28ac6009e40cadc6a0347"
     }
   },
   "agent-framework": {
     "repository": "https://github.com/theaspirational/agent-framework.git",
-    "commit": "db6fbc226f0a11d6d135786ab1a5c01d091931cc",
+    "commit": "b6095cf6eeb08af73b976b5e7b86922b4f34f7f5",
     "branch": "bundle-memory",
-    "tree": "6521ec2ad2af5a530098fbb961253b5d36865594"
+    "tree": "8de42a698f9c3e1a4d1e9a0bcd582ed25aa71dd0"
   },
   "chronicle": {
     "repository": "https://github.com/anima-research/chronicle.git",
@@ -62,33 +62,41 @@
     "commit": "4d4f879ea9290bcf63ca488165f20abb9bedca6e",
     "launcher": {
       "path": "launch-shell",
-      "sha256": "1e83f352b2fc22358cec7e55ed7de45d0e3a9efaee0112bd441897d06c780e8c",
-      "source": null
+      "sha256": "954bd3c523592d963265d274cff2d3ee42921eeac5ff729a43a587a14fbb1c4b",
+      "source": "system Bun launcher",
+      "session_cjs_sha256": "6d89c5a54581ac1cc3356f788a7e49d34bbfce94f7a0dffa08c3c83d01b0627c",
+      "bun_pty_sha256": "19eba50f952357c275e7a932b81e8800143b96d40f3e920f56cbabfa71dd4371",
+      "server_sha256": "4e27f96805f11dff06795a172f54f7d97b35aba437aab735f67b4580bf5b53a2"
     },
-    "package": "rc.1 shell.gz without the dev tools left in node_modules (TypeScript, @types), source maps, declaration files, node-pty sources, test/doc directories and READMEs; native objects stripped"
+    "package": "Shell uses Bun.Terminal in place of the Node native PTY module."
   },
   "telegram": {
     "repository": "https://github.com/theaspirational/telegram-bot-mcpl.git",
-    "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f"
+    "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f",
+    "launcher": {
+      "path": "launch-telegram",
+      "sha256": "8e3c1c39620671a585939dc56d1813c10449703eaa2d5e783a09513378db04a4",
+      "source": "system Bun launcher"
+    }
   },
   "node": {
-    "prerequisite": "system, only for the Shell and Telegram connectors when enabled, and for the Git form",
+    "prerequisite": "system",
     "min_version": "24.14.0",
     "install": "https://nodejs.org/en/download",
-    "basis": "the Node rc.1 and rc.2 shipped; node-pty in shell.gz is built for Node 24 (module version 137) and the Telegram connector runs on /usr/local/bin/node; the Git form runs Kitchen on Node because its archive reader is verified on Node 22.23.3 and 24.14.0 only. Kitchen itself runs on Bun"
+    "basis": "The Git installation uses Node for Cook. Building Kitchen from source requires Node 24 or newer. The prebuilt installation uses Bun."
   },
   "bun": {
     "prerequisite": "system",
-    "min_version": "1.4.4",
+    "min_version": "1.5.0",
     "install": "https://bun.com",
-    "basis": "the Bun rc.1 and rc.2 shipped; the Host package.json engines require Bun 1.4.3 or newer; Kitchen and its root package helper run on it"
+    "basis": "The offline service and its connectors use the system Bun runtime."
   },
   "codex": {
     "prerequisite": "system, local Codex subscription route only",
     "min_version": "0.177.4",
     "install": "https://github.com/openai/codex",
     "npm": "@openai/codex",
-    "basis": "the Codex CLI rc.1 and rc.2 shipped; the Host starts `codex app-server --listen stdio://` and names no version; Kitchen installs the npm package with Bun and runs its native binary, so no Node is needed"
+    "basis": "the Codex CLI rc.1 and rc.2 shipped; the Host starts `codex app-server --listen stdio://` and names no version"
   },
   "python": {
     "prerequisite": "system",
