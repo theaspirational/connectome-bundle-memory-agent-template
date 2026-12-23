@@ -92,7 +92,9 @@ The [original rc.1 instructions and pins](https://github.com/theaspirational/con
 
 [template.yaml](template.yaml) pins the input hashes and [recipe.json](recipe.json) sets the Review behavior. [sources.json](sources.json) records the source revisions. Branch names identify publication targets. Only full commits identify source revisions. The npm packages are pinned by SHA-256 because their manifests omit `gitHead`. The three fork packages, Agent Framework, Context Manager and Membrane, must keep their changes: private Review rounds and their compaction, the compaction chain, and failed tool results on Responses.
 
-When you update an rc.3 instance to this Git template, `codex` and `gate` use a 30-minute cache estimate with a 5-minute margin for Idle Review. The cache-based trigger can fire from minute 25 until minute 30. Actual cache lifetime may vary. Existing `settings.cache_ttl` values (`5m` or `1h`) still set `agent.cacheTtl`. For Claude, the default is `5m` with a 30-second margin, and `1h` keeps a 15-minute margin. Other Review triggers are unchanged.
+This Idle Review schedule applies to fresh installations from this Git template and to rc.3 instances updated to it. The published rc.3 archive keeps its original schedule.
+
+For `codex` and `gate`, Idle Review uses an estimated cache lifetime of 30 minutes with a 5-minute margin. The cache-based trigger can fire from minute 25 up to, but excluding, minute 30. The estimate does not guarantee that the provider will retain the cache. Existing `settings.cache_ttl` values (`5m` or `1h`) still set `agent.cacheTtl`. For Claude, the default is `5m` with a 30-second margin, and `1h` keeps a 15-minute margin. Other Review triggers are unchanged.
 
 Kitchen reads [seed.bundle](seed.bundle) as its Git seed. Its commit tree must match [seed/](seed/) exactly. This is the only Git bundle in this repository. The template contains no runtime binaries or installed agent data.
 
