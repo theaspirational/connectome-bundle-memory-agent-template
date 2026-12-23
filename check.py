@@ -38,6 +38,29 @@ def verify_seed():
     require("ownerAdoption" not in recipe["extensions"]["bundle-memory"]["config"], "fresh pack")
 
 
+def check_review_timing():
+    """Keep the provider setting separate from Idle Review scheduling."""
+    agent = template["agent"]
+    require(template["parameters"]["cache_ttl"]["default"] == "5m", "cache_ttl default")
+    review = "/extensions/bundle-memory/config/nativeReview/"
+    for name in ("codex", "gate", "claude"):
+        route = agent["model_bindings"][name]
+        slots = agent["bindings"] + route["bindings"]
+
+        def check_slot(pointer, **options):
+            matches = [slot for slot in slots if slot["at"] == pointer]
+            require(matches == [{"at": pointer, "value": "parameters.cache_ttl", **options}],
+                    name + " " + pointer)
+
+        check_slot("/agent/cacheTtl")
+        if name == "claude":
+            check_slot(review + "cacheTtlMs", map={"5m": 300000, "1h": 3600000})
+            check_slot(review + "cacheTtlMarginMs", map={"5m": 30000, "1h": 900000})
+        else:
+            check_slot(review + "cacheTtlMs", map={"5m": 1800000, "1h": 1800000})
+            check_slot(review + "cacheTtlMarginMs", map={"5m": 300000, "1h": 300000})
+
+
 def check_prerequisites():
     """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
@@ -189,6 +212,7 @@ def main():
     require(not git(root, "status", "--porcelain", "--untracked-files=no"), "tracked files")
     verify_seed()
     check_prerequisites()
+    check_review_timing()
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
     extension = recipe["extensions"]["bundle-memory"]

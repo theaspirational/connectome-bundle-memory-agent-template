@@ -157,6 +157,22 @@
               "xhigh": "xhigh",
               "max": "max"
             }
+          },
+          {
+            "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMs",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": 1800000,
+              "1h": 1800000
+            }
+          },
+          {
+            "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMarginMs",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": 300000,
+              "1h": 300000
+            }
           }
         ]
       },
@@ -210,6 +226,22 @@
               "high": "high",
               "xhigh": "xhigh",
               "max": "max"
+            }
+          },
+          {
+            "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMs",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": 300000,
+              "1h": 3600000
+            }
+          },
+          {
+            "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMarginMs",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": 30000,
+              "1h": 900000
             }
           }
         ]
@@ -270,6 +302,22 @@
               "xhigh": "xhigh",
               "max": "max"
             }
+          },
+          {
+            "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMs",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": 1800000,
+              "1h": 1800000
+            }
+          },
+          {
+            "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMarginMs",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": 300000,
+              "1h": 300000
+            }
           }
         ]
       }
@@ -306,22 +354,6 @@
       {
         "at": "/agent/cacheTtl",
         "value": "parameters.cache_ttl"
-      },
-      {
-        "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMs",
-        "value": "parameters.cache_ttl",
-        "map": {
-          "5m": 300000,
-          "1h": 3600000
-        }
-      },
-      {
-        "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMarginMs",
-        "value": "parameters.cache_ttl",
-        "map": {
-          "5m": 30000,
-          "1h": 900000
-        }
       },
       {
         "at": "/mcpServers/shell/command",
