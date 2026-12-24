@@ -1,6 +1,6 @@
 # Meet Bundle Memory for Connectome
 
-> **Prerelease for testing.** We tested the archive on Ubuntu 24.04 x86-64 with a synthetic model. Earlier releases showed instability under QEMU TCG. Use a new agent or a copy of your data. Back up your agent before updating. See [the test results](releases/v0.1.0-rc.4/RELEASE-NOTES.md#scope-of-verification).
+> **Prerelease for testing.** We tested installation, chat, Shell, updates and removal on macOS 15 and 26 (Apple silicon) and on Ubuntu 24.04 x86-64 with a synthetic model. Earlier releases showed instability under QEMU TCG. Back up your agent before updating. See [the release notes](releases/v0.1.0-rc.5/RELEASE-NOTES.md).
 
 Bundle Memory gives your Connectome assistant a different way to remember what matters across conversations. This template gives you a starting setup and a private folder of Markdown files. Choose a model, give the agent a name and build up your own knowledge base as you work together.
 
@@ -8,40 +8,37 @@ For example, tell your assistant, “Before saying a task is done, check what ac
 
 Shell and Telegram start disabled. Your model provider may receive conversation excerpts and memory content during Review.
 
-## Install v0.1.0-rc.4 on Ubuntu 24.04 x86-64
+## Install v0.1.0-rc.5 on a Mac or on Ubuntu
 
-Download the single [prebuilt archive](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/connectome-bundle-memory-v0.1.0-rc.4-ubuntu-24.04-x86_64.tar.gz) from the [rc.4 prerelease](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.4). It includes Kitchen, Host, a neutral memory pack and local installation tools. You can install offline without building the agent once the [prerequisites](#what-you-need-on-this-computer) are in place. Provider login and model calls may still require network access.
+One command for macOS 13 or newer on Apple silicon and for Ubuntu 24.04 x86-64. It finds out which of the two it is on, and refuses any other system before it changes anything.
 
-### Get started
+```sh
+sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.5/install.sh)"
+```
 
-You need a model account, an Ubuntu computer and help from someone who can install software on it. If you already have an agent, use the update instructions inside the archive before changing anything.
+It says what it will do and asks first. Then it downloads the archive for your system, checks its SHA-256, installs what the agent runs on (this needs an administrator password once), and asks for the model, a name and whether to turn on Shell and Telegram. The agent then runs in the background. To talk to it:
 
-1. Follow the [verification and setup instructions](releases/v0.1.0-rc.4/RELEASE-NOTES.md). Check the archive against the [SHA-256 checksum](releases/v0.1.0-rc.4/SHA256SUMS) before unpacking it. GitHub's automatic source archives lack the install media.
-2. Follow the README inside the verified archive. Use a dedicated Linux account with a systemd user session. Keep the default service mode for updates.
-3. Run `"$HOME/.local/bin/kitchen" chat --decl "$HOME/bundle-memory/agent.yaml"` to attach. Type `/detach` to leave the service running. Keep the declaration, login files and installed pack private.
+```sh
+~/.local/bin/kitchen chat --decl ~/bundle-memory/agent.yaml
+```
 
-If chat closes after you send a message, reconnect and check the conversation before sending it again. The service may already have answered.
+Type `/detach` to leave chat while the agent keeps running. If chat closes after you send a message, reconnect and check the conversation before sending it again. The service may already have answered.
 
-If chat cannot connect just after installation, give the service a minute and try the same chat command again. If it still fails, run `"$HOME/.local/bin/kitchen" verify --decl "$HOME/bundle-memory/agent.yaml" --local` and check the service log before making changes.
+You need a model account, and Git: on a Mac it comes with the Command Line Tools (`xcode-select --install`). Bun 1.5 and Python 3.12 are installed where they are missing. The Codex CLI is needed only for a ChatGPT (Codex) subscription. Add `install --codex` to the end of the command to get it.
 
-### What you need on this computer
+### Which account
 
-The archive includes the agent and its memory tools. The setup scripts check the following programs and can offer to install missing ones. Read the proposed commands before you accept. If the machine is offline, ask the administrator to prepare them first.
+The agent runs as the account that installs it. Your own account is fine. Shell is off by default. Turned on, it gives the agent all rights of that account, so use a separate account for an agent with Shell. If that account cannot use `sudo`, first run the command in an administrator's account with `install --prepare` at its end.
 
-| Tool | Minimum version | Needed for | Install from |
-|---|---|---|---|
-| Bun | 1.5.0 | Kitchen, Host, terminal chat, the package helper, Shell and Telegram | [bun.com](https://bun.com) |
-| Python | 3.12 (CPython 3.12.x, with `venv`) | OKFy, the memory tools: the package helper builds their venv from the wheels in `okfy.gz`, offline | Ubuntu 24.04: `sudo apt install python3.12 python3.12-venv` |
-| Codex CLI (`@openai/codex`) | 0.177.4 | Only the local Codex subscription binding. Claude and Gate do not use it | [github.com/openai/codex](https://github.com/openai/codex), for example `npm install -g @openai/codex` |
+On a Mac, the agent runs while its account is logged in at the screen. On Ubuntu it keeps running after you log out.
 
-- Leave `KITCHEN_NODE` unset for this archive. Use the same Bun version for the administrator and the agent account. Kitchen copies Bun into each prebuilt installation.
-- The shared package helper runs as root. It needs root-owned Bun at `/usr/local/bin` or `/usr/bin`, and Python 3.12 with `venv` there. `install-prerequisites.sh` checks them.
-- The machine also needs Ubuntu 24.04 x86-64, a systemd user session, Git, sudo, loginctl, GNU tar, gzip, coreutils and flock.
-- OKFy, the memory tools, ships in the archive as `okfy.gz`: wheels for CPython 3.12, no interpreter. When Kitchen pauses at `packages`, the administrator's command installs it and builds its venv at `/opt/connectome/venv/sha256/<tree>` from the machine's Python, without network access. `check.py` needs Python 3.11 or newer.
+### Update, stop, remove
 
-**Which commit goes where?** The GitHub tag identifies this documentation and checksum. Kitchen installs the template inside `agent.bundle` from `bundle:main`. Use the archive's `COMMIT` file for `--commit` and check its value against the release notes. The repository's root `template.yaml` is the Git-based form of the same release (see [Git-based installation](#git-based-installation)).
+Run the command of a newer release again. It shows what would change and asks. The memory and the conversation stay. An agent that runs only in its terminal (`install --tui`) can become a background service the same way.
 
-**Upgrade from rc.3.** rc.4 stores memory differently, and rc.3 must not be started on data that rc.4 has already changed. Stop every writer and keep a full cold copy of the memory pack with its `.git`, the agent's data directory and the declaration. A Git-based or hand-kept declaration also needs `gitPublication: true` and `nativeReview.compaction.enabled: true` in the `bundle-memory` config. Without the first, the new Host silently keeps writing memory the old way. Follow the [release notes](releases/v0.1.0-rc.4/RELEASE-NOTES.md#upgrade-from-rc3) and preview the update with `--plan-only`.
+The archive's README has the same steps by hand, the way back to an earlier release, the service's log, and removal. The [release notes](releases/v0.1.0-rc.5/RELEASE-NOTES.md) list the files and their checksums.
+
+**Which commit goes where?** The GitHub tag identifies this documentation. Kitchen installs the template inside the archive's `agent.bundle`, whose commit is in the archive's `COMMIT` file. The repository's root `template.yaml` is the Git-based form of rc.4 (see [Git-based installation](#git-based-installation)).
 
 ## Organize your own pack
 
