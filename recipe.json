@@ -91,8 +91,8 @@
         }
       },
       "source": {
-        "url": "/opt/connectome/store/sha256/e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204/extension.git",
-        "ref": "2298499ff34b21b5aba28ac6009e40cadc6a0347"
+        "url": "/opt/connectome/store/sha256/77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea/extension.git",
+        "ref": "0f77cdb7c3106c5afddb3d1f09d4fa21b867097a"
       }
     }
   },

@@ -17,6 +17,13 @@ template = json.loads((root / "template.yaml").read_text())
 sources = json.loads((root / "sources.json").read_text())
 recipe = json.loads((root / "recipe.json").read_text())
 
+VERSION = "v0.1.0-rc.4"
+# This release publishes only the inputs that changed. The others keep their rc.3 URLs and digests.
+REUSED = "v0.1.0-rc.3"
+CHANGED = {"okfy.gz", *(template["pins"]["packages"][name]["input"] for name in ("agent-framework", "context-manager"))}
+PUBLIC_BRANCHES = {"kitchen": "main", "kitchen plugin": "main", "membrane": "bundle-memory",
+                   **dict.fromkeys(("memory", "host", "agent-framework", "context-manager"), "release/" + VERSION)}
+
 
 def git(directory, *args):
     return subprocess.check_output(["git", "-C", directory, *args], text=True).strip()
@@ -134,8 +141,8 @@ def check_public_sources():
     for name, pin in [*((name, sources[name]) for name in
                         ("kitchen", "memory", "host", "agent-framework", "context-manager", "membrane")),
                       ("kitchen plugin", plugin)]:
-        branch = "main" if name == "memory" else "bundle-memory"
-        require(pin.get("branch", "main") == branch, name + " branch")
+        branch = PUBLIC_BRANCHES[name]
+        require(pin["branch"] == branch, name + " branch")
         require(pin["repository"].startswith("https://github.com/theaspirational/"), name)
         commit = pin["commit"]
         with tempfile.TemporaryDirectory() as tmp:
@@ -184,12 +191,7 @@ def check_archive(archive, version, notes, expected):
                 release["commit"] in notes and release["template_sha256"] in notes,
                 "archive commit and template")
         pins = release["sources"]
-        # The frozen rc.3 manifest recorded main before the integration branch was selected.
-        # Check both labels literally and compare every other field with the public pins.
-        kitchen = sources["kitchen"]
-        archive_kitchen = dict(kitchen, branch="main", plugin=dict(kitchen["plugin"], branch="main"))
-        require(pins["kitchen"] == archive_kitchen, "archive kitchen")
-        for name in ("agent-framework", "context-manager", "membrane", "memory",
+        for name in ("kitchen", "agent-framework", "context-manager", "membrane", "memory",
                      "shell", "telegram", "bun", "python"):
             require(pins[name] == sources[name], "archive " + name)
         for key in ("repository", "commit", "tree", "branch"):
@@ -202,6 +204,13 @@ def check_archive(archive, version, notes, expected):
                              ("kitchen-0.1.0.mjs", pins["kitchen"]["cli_sha256"]),
                              ("kitchen-store.mjs", pins["kitchen"]["store_sha256"])):
             require(hashlib.file_digest(payload(name), "sha256").hexdigest() == digest, name)
+
+
+def read_sums(version):
+    lines = (root / "releases" / version / "SHA256SUMS").read_text().splitlines()
+    sums = {name: digest for digest, name in (line.split() for line in lines)}
+    require(len(sums) == len(lines), version + " checksums")
+    return sums
 
 
 def main():
@@ -229,9 +238,9 @@ def main():
     require(native["maxNoteBytes"] == 8192 and native["v1LatestTimelineEntry"] is True,
             "note size and confirmed timeline handoff")
     for binding in template["agent"]["model_bindings"].values():
-        require(binding["profile"]["version"] == 3, "Git template profile")
+        require(binding["profile"]["version"] == 4, "Git template profile")
     kitchen = sources["kitchen"]
-    require(kitchen["branch"] == kitchen["plugin"]["branch"] == "bundle-memory" and
+    require(kitchen["branch"] == kitchen["plugin"]["branch"] == PUBLIC_BRANCHES["kitchen"] and
             kitchen["plugin"]["commit"] == kitchen["commit"], "Kitchen and plugin source")
     for connector in ("shell", "telegram"):
         spec = template["externals"][connector]
@@ -266,17 +275,15 @@ def main():
     downloads = {name: url for name, (url, _) in seen.items() if url and url.startswith(release_base)}
     require(downloads.keys() == release_files, "release file set")
     require(all(url.endswith("/" + name) for name, url in downloads.items()), "release file names")
-    require(len({url.rsplit("/", 1)[0] for url in downloads.values()}) == 1, "release tag")
-    version = "v0.1.0-rc.3"
-    archive = f"connectome-bundle-memory-{version}-ubuntu-24.04-x86_64.tar.gz"
-    sums = (root / "releases" / version / "SHA256SUMS").read_text().splitlines()
-    expected = {name: digest for digest, name in (line.split() for line in sums)}
-    require(len(sums) == len(expected) and expected.keys() == release_files | {archive},
-            "nine release checksums")
-    notes = (root / "releases" / version / "RELEASE-NOTES.md").read_text()
+    archive = f"connectome-bundle-memory-{VERSION}-ubuntu-24.04-x86_64.tar.gz"
+    expected = read_sums(VERSION)
+    require(expected.keys() == CHANGED | {archive}, "release checksums")
+    digests = {**read_sums(REUSED), **expected}
+    notes = (root / "releases" / VERSION / "RELEASE-NOTES.md").read_text()
     require(expected[archive] in notes and archive in notes, "archive in release notes")
     for name, url in downloads.items():
-        require(url == release_base + version + "/" + name and expected[name] == seen[name][1],
+        version = VERSION if name in CHANGED else REUSED
+        require(url == release_base + version + "/" + name and digests[name] == seen[name][1],
                 name + " URL and digest")
     if args.assets_dir:
         require({f.name for f in args.assets_dir.iterdir()} == set(expected), "asset directory")
@@ -285,10 +292,10 @@ def main():
             require(f.is_file() and not f.is_symlink(), name)
             with f.open("rb") as stream:
                 require(hashlib.file_digest(stream, "sha256").hexdigest() == digest, name)
-        check_archive(args.assets_dir / archive, version, notes, expected)
-        print("Verified the nine local assets and prebuilt source pins.")
+        check_archive(args.assets_dir / archive, VERSION, notes, digests)
+        print("Verified the four local assets and prebuilt source pins.")
     if args.release:
-        check_download(archive, release_base + version + "/" + archive, expected[archive], failed)
+        check_download(archive, release_base + VERSION + "/" + archive, expected[archive], failed)
     print("Seed, recipe, Host Git pin, release file list and system prerequisites verified.")
     for name in sorted(missing):
         print("Missing HTTPS input", name)

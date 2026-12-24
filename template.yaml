@@ -21,16 +21,16 @@
     },
     "host": {
       "git": "https://github.com/theaspirational/connectome-host.git",
-      "commit": "0ff7bc285e352197783a6d6be3c02e7c797fa46d",
-      "tree": "e53f810676853b82d3af01cdc1465b11fef242de"
+      "commit": "fb614bfa2b4e8451c99eceee3891e1a10beaac09",
+      "tree": "09b035c78b26379fc9ccbb5c3d1c54680dc650eb"
     },
     "packages": {
       "agent-framework": {
         "name": "@animalabs/agent-framework",
         "version": "0.37.2",
         "input": "animalabs-agent-framework-0.37.2.tgz",
-        "sha256": "f0ab191a553ac4393bc7c45e42ac17bedf1f686e7174773bf32c3b4d746767d5",
-        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/animalabs-agent-framework-0.37.2.tgz"
+        "sha256": "b1f4b88629fc6779069113731a334da808de999a3a0feb9f30087204fa87cd6b",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/animalabs-agent-framework-0.37.2.tgz"
       },
       "chronicle": {
         "name": "@animalabs/chronicle",
@@ -43,8 +43,8 @@
         "name": "@animalabs/context-manager",
         "version": "0.30.1",
         "input": "animalabs-context-manager-0.30.1.tgz",
-        "sha256": "b0fa81e597c435b1a8f7ca6e5a7c1b6ffd602cd29802e52d16dc6b00bdcfe5f9",
-        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/animalabs-context-manager-0.30.1.tgz"
+        "sha256": "a9c932ae69aaf5b740d3f33fb065f344100113485f75aa391fe59b5d465fc4cf",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/animalabs-context-manager-0.30.1.tgz"
       },
       "membrane": {
         "name": "@animalabs/membrane",
@@ -95,13 +95,13 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "061ba017c29a3479bd354607e3d26e3f44848d6f04f01303725dd1424c02c0db"
+      "sha256": "3cb546568d295d29564dfbbb1445d4515afd9b0f7bf38b369864823b09f7902d"
     },
     "model_bindings": {
       "codex": {
         "profile": {
           "id": "bundle-memory",
-          "version": 3
+          "version": 4
         },
         "plugin": {
           "input": "bundle-memory.mjs",
@@ -179,7 +179,7 @@
       "claude": {
         "profile": {
           "id": "bundle-memory",
-          "version": 3
+          "version": 4
         },
         "plugin": {
           "input": "bundle-memory.mjs",
@@ -249,7 +249,7 @@
       "gate": {
         "profile": {
           "id": "bundle-memory",
-          "version": 3
+          "version": 4
         },
         "plugin": {
           "input": "bundle-memory.mjs",
@@ -396,31 +396,31 @@
       ],
       "seed": {
         "input": "seed.bundle",
-        "sha256": "cd2a95ee0c86ba0361a4afec65b70af32b589a7f6907d23c148741c18cd884bf",
-        "commit": "a0eb43e83aa1122d49182bec28e53ab34a5a9391"
+        "sha256": "3f2ed0e96edd3ef6026585afca8dcbe798049d9cb3c79fadd4aceaf2bb161378",
+        "commit": "583de24ec71d8f3c0e32f7c3b5059b0cadf7858a"
       },
       "init": {
         "okfy": {
-          "runtime": "/opt/connectome/store/sha256/e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204",
-          "venv": "/opt/connectome/venv/sha256/e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204",
-          "command": "/opt/connectome/store/sha256/e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204/bin/okfy",
-          "sha256": "e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204",
-          "commit": "d657c0ee0f31667087612d71da72812fa27eaf73"
+          "runtime": "/opt/connectome/store/sha256/77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea",
+          "venv": "/opt/connectome/venv/sha256/77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea",
+          "command": "/opt/connectome/store/sha256/77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea/bin/okfy",
+          "sha256": "77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea",
+          "commit": "1b8362986bfc67f2277ab59cfc60e4df8793abbd"
         }
       }
     }
   },
   "externals": {
     "memory": {
-      "command": "/opt/connectome/store/sha256/e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204/bin/okfy-mcp",
+      "command": "/opt/connectome/store/sha256/77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea/bin/okfy-mcp",
       "sha256": "6d0a4449ff7d4b64e415d65dcaebc0b561f20647adef9ee95e9c8b6a3851577f",
       "data": "pack",
-      "commit": "d657c0ee0f31667087612d71da72812fa27eaf73",
+      "commit": "1b8362986bfc67f2277ab59cfc60e4df8793abbd",
       "package": {
         "input": "okfy.gz",
-        "sha256": "55ead01fc2406b56f4c693c8b5e868098801b8200a1559983c2b091598fd1a5a",
-        "tree_sha256": "e7a67a1cd0067f8dd8226eaebac12eac749da8298dcc74e7180a04bc648bd204",
-        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/okfy.gz"
+        "sha256": "e39f04a0cfe8a198b69e1edbb53c4aafbaece51fb67ddb7f48570f440cd40a89",
+        "tree_sha256": "77b7a92525d107cb905b4f0268abfa4ceb790d9d3fe0d462d4a22b2836fd0bea",
+        "url": "https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/okfy.gz"
       }
     },
     "shell": {

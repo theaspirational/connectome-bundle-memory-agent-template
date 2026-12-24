@@ -1,16 +1,30 @@
 {
   "kitchen": {
     "repository": "https://github.com/theaspirational/connectome-kitchen.git",
-    "commit": "978b135f3f01d56cf391410766a7bb689b0663c4",
+    "commit": "a5f78a39a14dbae1f96e2e2d31acc24257a51d68",
     "tree": "52aaf4ade4249b39a756881ea4e615a6e12c3c75",
-    "branch": "bundle-memory",
+    "branch": "main",
     "cli_sha256": "d42ce719b84e28ebe3b2d440419a312d3dde948382ccac51e2ead87d2da7ba3e",
     "store_sha256": "05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126",
     "plugin": {
-      "commit": "978b135f3f01d56cf391410766a7bb689b0663c4",
-      "branch": "bundle-memory",
+      "commit": "a5f78a39a14dbae1f96e2e2d31acc24257a51d68",
+      "branch": "main",
       "path": "plugins/bundle-memory.ts",
       "sha256": "4f9eb5931e8155383bb269314cf1fadd41fbe1f06a90b72db0b630bf5d6c13ab"
+    },
+    "artifact_provenance": {
+      "reused_from": "v0.1.0-rc.3",
+      "archive_sha256": "d00440f260edf724f46b95c6749a7b3b8d79f2c444161bab746e8f53d9f1626c",
+      "release_source_pin": "978b135f3f01d56cf391410766a7bb689b0663c4",
+      "archive_files": [
+        "kitchen-0.1.0.mjs",
+        "kitchen-store.mjs"
+      ],
+      "release_asset": "bundle-memory.mjs",
+      "reproduced_from_commit": "a5f78a39a14dbae1f96e2e2d31acc24257a51d68",
+      "reproduced_tree": "52aaf4ade4249b39a756881ea4e615a6e12c3c75",
+      "node": "24.14.0",
+      "typescript": "5.9.3"
     }
   },
   "cook": {
@@ -19,20 +33,20 @@
   },
   "host": {
     "repository": "https://github.com/theaspirational/connectome-host.git",
-    "commit": "0ff7bc285e352197783a6d6be3c02e7c797fa46d",
-    "tree": "e53f810676853b82d3af01cdc1465b11fef242de",
-    "branch": "bundle-memory",
+    "commit": "fb614bfa2b4e8451c99eceee3891e1a10beaac09",
+    "tree": "09b035c78b26379fc9ccbb5c3d1c54680dc650eb",
+    "branch": "release/v0.1.0-rc.4",
     "extension": {
       "path": "extensions/bundle-memory",
-      "tree": "d7001185ff04eb7d2266d1aa6058e361facd0b01",
-      "runtime_commit": "2298499ff34b21b5aba28ac6009e40cadc6a0347"
+      "tree": "1e448192f089f1819643e7bf0174f7566c8b788e",
+      "runtime_commit": "0f77cdb7c3106c5afddb3d1f09d4fa21b867097a"
     }
   },
   "agent-framework": {
     "repository": "https://github.com/theaspirational/agent-framework.git",
-    "commit": "b6095cf6eeb08af73b976b5e7b86922b4f34f7f5",
-    "branch": "bundle-memory",
-    "tree": "8de42a698f9c3e1a4d1e9a0bcd582ed25aa71dd0"
+    "commit": "3e09d4015485a65becb76a5179c3a3cb2d5e7b71",
+    "branch": "release/v0.1.0-rc.4",
+    "tree": "f6eb5a70f7403d5d9f524a05d7661778a4579a8b"
   },
   "chronicle": {
     "repository": "https://github.com/anima-research/chronicle.git",
@@ -41,9 +55,9 @@
   },
   "context-manager": {
     "repository": "https://github.com/theaspirational/context-manager.git",
-    "commit": "a9fa7e9f5d37d4d2c0e012c6cbbfe8e1e080aa8d",
-    "branch": "bundle-memory",
-    "tree": "f471b0a8c490fe3deb917610b92185527ea61c9b"
+    "commit": "160e29f4e8e7e9d919526c40bafd94e26bf965a2",
+    "branch": "release/v0.1.0-rc.4",
+    "tree": "3b9d4b3b7f91fd5310a66e88dfb00caca7973141"
   },
   "membrane": {
     "repository": "https://github.com/theaspirational/membrane.git",
@@ -53,9 +67,11 @@
   },
   "memory": {
     "repository": "https://github.com/theaspirational/okfy.git",
-    "commit": "d657c0ee0f31667087612d71da72812fa27eaf73",
+    "commit": "1b8362986bfc67f2277ab59cfc60e4df8793abbd",
     "python": "no interpreter: okfy.gz holds wheels for CPython 3.12 (cp312, manylinux x86_64 and pure) and kitchen-store builds the venv at /opt/connectome/venv/sha256/<tree> from the machine's Python, offline",
-    "requirements": "adapters/mcp/uv.lock at the OKFy commit, derived by the Host's scripts/closure/okfy-requirements.py (equal to its committed okfy-requirements.txt), plus okfy and okfy-mcp 0.29.0 wheels built from the commit with hatchling"
+    "requirements": "adapters/mcp/uv.lock at the OKFy commit, derived by the Host's scripts/closure/okfy-requirements.py (equal to its committed okfy-requirements.txt), plus okfy and okfy-mcp 0.29.0 wheels built from the commit with hatchling",
+    "tree": "9a77434132c26b688420e0240c5962878c0ad2b7",
+    "branch": "release/v0.1.0-rc.4"
   },
   "shell": {
     "repository": "https://github.com/theaspirational/terminal-sessions-mcp.git",
