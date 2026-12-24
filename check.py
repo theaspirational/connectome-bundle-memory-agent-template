@@ -216,6 +216,7 @@ def main():
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
     extension = recipe["extensions"]["bundle-memory"]
+    require(extension["config"].get("gitPublication") is True, "Git publication")
     require(all(binding["plugin"]["sha256"] == sources["kitchen"]["plugin"]["sha256"]
                 for binding in template["agent"]["model_bindings"].values()), "Kitchen plugin")
     require(extension["source"]["url"] == "/opt/connectome/store/sha256/" +

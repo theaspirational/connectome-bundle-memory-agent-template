@@ -95,7 +95,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "9e4e1aa3d2d432720fce05df585199eab91c44864a08271bdc1338aef44983d6"
+      "sha256": "061ba017c29a3479bd354607e3d26e3f44848d6f04f01303725dd1424c02c0db"
     },
     "model_bindings": {
       "codex": {
