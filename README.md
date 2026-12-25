@@ -69,6 +69,8 @@ An agent from v0.1.0-rc.5 or earlier can be updated the same way. It stays where
 
 With Shell the agent can run commands with everything your account can do: read and change your files, start programs, use what you are signed in to. That is why it is off. If you want an agent with Shell kept apart from your own files, install it in a separate account on the computer. If that account cannot use `sudo`, run the install command in an administrator's account first, with `install --prepare` at its end.
 
+On a Mac, windows may then ask whether Connectome may read your music, photos or other folders, because a command that the agent ran touched them. Don't Allow is fine: the agent works without them. If you never want to be asked, leave Shell off.
+
 Your model provider receives the conversation, and parts of the memory with it.
 
 ## Build on it
