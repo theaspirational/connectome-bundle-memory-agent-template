@@ -1,0 +1,54 @@
+# How this agent remembers
+
+Bundle Memory is the working title of an experimental memory extension for Connectome. The strategy that Connectome uses by default, the autobiographical one, condenses a long conversation into summaries, then summaries of those, over several levels, and each level costs tokens to write. Bundle Memory tries to spend fewer: now and then the agent reviews a stretch of the conversation once and sorts what matters into short Markdown notes, which it can look up later. That is an aim and an experiment, not a measured result.
+
+The notes are a folder with a Git history: `memory/pack` in the agent's folder, for example `~/connectome/mac/memory/pack`.
+
+## Organize your own notes
+
+Edit the pack of your installed agent. The [starter tree](../seed/) is a reference. connectome-kitchen gives each new pack its own identity.
+
+| Location | Use |
+| --- | --- |
+| [dna/](../seed/dna/) | Owner instructions about identity and authority |
+| [core/](../seed/core/) | Short rules that should affect the next action. Host includes them in context. |
+| [notes/](../seed/notes/) | Searchable evidence, project details, history and decisions |
+| `notes/timeline/` | One page per reviewed stretch of conversation, written by the Host after each Memory Review |
+| [meta/](../seed/meta/) and [protocols/](../seed/protocols/) | Bundle configuration, generated records and OKFy guidance |
+
+Choose your own topics and folders. A single file such as `notes/travel.md` works, as does a hierarchy such as `notes/projects/atlas/decisions/api.md`. Start each path component with a lowercase ASCII letter or digit. For pages the agent can write, use lowercase ASCII letters and digits, with single hyphens between words. Avoid underscores, repeated hyphens and trailing hyphens. Use Markdown with a lowercase `.md` extension. Titles and text can use your language.
+
+For example, after adding `Decision` to the type list, the API note could contain
+
+```markdown
+---
+type: Decision
+title: Atlas API
+description: Why Atlas uses GraphQL for the dashboard
+---
+The dashboard needs different fields on each screen. The project team chose GraphQL on 14 December 2026.
+```
+
+The default is `Memory`. The list in [meta/extraction-plan.md](../seed/meta/extraction-plan.md) also holds `timeline`, the type of the Host's timeline pages. To add a type, keep `Memory` and `timeline` in the YAML list, for example `types: [Memory, timeline, Decision, Runbook]`. Host can list up to 32 unique type names in Review guidance. Use names matching `[A-Za-z][A-Za-z0-9_-]{0,63}`. Direct updates preserve the existing type. A folder is enough if you only need to group related notes.
+
+The ordinary agent searches and reads under `notes/`. A page elsewhere can appear in the standalone OKFy index and remain invisible to the agent. Ordinary Memory Review prioritizes rules that change the next action. Keep the cue, action, completion check and exceptions together in the most specific `core/` file. No companion note is required. Reserve `notes/` for independently useful material. For example, an acknowledgment can leave a handoff pending until delivery is verified.
+
+Aim for 8 KB or less per topic (`maxNoteBytes: 8192` in [recipe.json](../recipe.json)). Split larger pages by subject and link them. Existing long notes can shrink gradually. Late Gap Review can preserve a longer note.
+
+## Timeline and Idle Review
+
+Each credited Review writes one timeline page for the stretch it reviewed, under `notes/timeline/`. The Host sets its path, type, period and tags. The model writes only the text: what was decided, what is still open and the last exchange. After the window moves, the agent starts from the timeline entry for the last confirmed window when available. Topic searches leave timeline pages out. The agent finds them by searching with type `timeline`.
+
+Idle Review can run while nobody is waiting, early, before the prompt cache expires, and once a day after two quiet hours (`quietAfterMs` and `quietMinIntervalMs` in `nativeReview.v1IdleReview`). Review can mark unfinished lessons for later with `"idle_work": true`. Routine summaries can close immediately. Idle Review can turn open timeline entries into topic notes or rules, then mark the entries `folded: true`. It can split a page by subject, merge duplicates and move or delete ordinary topic notes. It cannot move or delete core rules, DNA or timeline records. Links in a timeline record can change when a linked note moves. When a pass outgrows its context, the Host compacts its earlier rounds instead of stopping it (`nativeReview.compaction`). A note over the size limit is split into linked pages.
+
+## How memory is written
+
+Each Review plan becomes one Git commit. OKFy prepares it in a temporary clone and switches the branch in one step, so an interrupted Review leaves either the whole plan or none of it (`gitPublication`). After an interruption the Host checks what happened and does not write the same plan twice. The agent reads notes from the committed branch. It does not see a manual edit until you commit it.
+
+If the conversation store is missing while the pack already holds published memory, the agent does not start an empty conversation. It stops and tells you to restore the store.
+
+## Late review of missed conversations
+
+A late Gap Review covers a stretch that no Review could credit in time. The Host retries an open gap after 24 hours, again after 24 hours and then every 7 days, with at most four retries a day. It does not retry a gap once Git shows that its notes were already changed. A late Review adds to topic pages under `notes/` and writes its own timeline page. It never changes core rules: where the stretch shows a new or corrected rule, it quotes it in its timeline page under "For core:", with who said it and when, and a later Idle Review can check that against the current core. Review does not grant new permissions.
+
+For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming. Use the Host owner adoption procedure for manual DNA or core changes. Editing those files alone cannot update the pinned state.

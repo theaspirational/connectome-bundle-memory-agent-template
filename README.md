@@ -1,132 +1,95 @@
-# Meet Bundle Memory for Connectome
+# A Connectome agent you can install, and build your own from
 
-> **Prerelease for testing.** We tested installation, chat, Shell, updates and removal on macOS 15 and 26 (Apple silicon) and on Ubuntu 24.04 x86-64 with a synthetic model. Earlier releases showed instability under QEMU TCG. Back up your agent before updating. See [the release notes](releases/v0.1.0-rc.5/RELEASE-NOTES.md).
+[Connectome](https://animalabs.ai/connectome/) is Anima Labs' open-source platform for AI agents that carry on over time, with one continuous memory instead of a new chat every day.
 
-Bundle Memory gives your Connectome assistant a different way to remember what matters across conversations. This template gives you a starting setup and a private folder of Markdown files. Choose a model, give the agent a name and build up your own knowledge base as you work together.
+This repository is one person's Connectome agent, captured as a template with [connectome-kitchen](https://github.com/theaspirational/connectome-kitchen). It holds what makes the agent what it is: the exact versions it runs on, its recipe, its starting memory and the questions to ask whoever installs it. You can
 
-For example, tell your assistant, “Before saying a task is done, check what actually shipped.” Memory Review can turn that into a short rule in `core/` for the next conversation. The agent sees core rules and the current conversation right away. It can search topic notes and timeline pages for details. Review can miss a lesson, and the timeline is a summary. Check important decisions yourself.
+- **install it** with one command, and have an agent of your own that starts the same way,
+- **follow it**, and take each new release when you like, keeping your agent's name, memory and settings,
+- **build on it**: make a copy, change what you want, and give others your version the same way.
 
-Shell and Telegram start disabled. Your model provider may receive conversation excerpts and memory content during Review.
+> **Prerelease for testing, and not a release of Anima Labs.** The agent runs on modified versions of Connectome's packages and remembers in an experimental way. Back it up before you update.
 
-## Install v0.1.0-rc.5 on a Mac or on Ubuntu
+## Install
 
-One command for macOS 13 or newer on Apple silicon and for Ubuntu 24.04 x86-64. It finds out which of the two it is on, and refuses any other system before it changes anything.
-
-```sh
-sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.5/install.sh)"
-```
-
-It says what it will do and asks first. Then it downloads the archive for your system, checks its SHA-256, installs what the agent runs on (this needs an administrator password once), and asks for the model, a name and whether to turn on Shell and Telegram. The agent then runs in the background. To talk to it:
+On a Mac with Apple silicon (macOS 13 or newer), or on Ubuntu 24.04 x86-64:
 
 ```sh
-~/.local/bin/kitchen chat --decl ~/bundle-memory/agent.yaml
+sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.6/install.sh)"
 ```
 
-Type `/detach` to leave chat while the agent keeps running. If chat closes after you send a message, reconnect and check the conversation before sending it again. The service may already have answered.
+It first shows what it will put on your computer, where, and why. Nothing is installed until you say yes. Then you choose how the agent gets to its model, give it a name, any name in any language, and can start talking to it.
 
-You need a model account, and Git: on a Mac it comes with the Command Line Tools (`xcode-select --install`). Bun 1.5 and Python 3.12 are installed where they are missing. The Codex CLI is needed only for a ChatGPT (Codex) subscription. Add `install --codex` to the end of the command to get it.
+You need an account with a model provider: a ChatGPT subscription, a Claude API key or subscription token, or a Codex gateway. You need an administrator password once. On a Mac, Git comes with Apple's Command Line Tools (`xcode-select --install`).
 
-### Which account
+### What it installs
 
-The agent runs as the account that installs it. Your own account is fine. Shell is off by default. Turned on, it gives the agent all rights of that account, so use a separate account for an agent with Shell. If that account cannot use `sudo`, first run the command in an administrator's account with `install --prepare` at its end.
-
-On a Mac, the agent runs while its account is logged in at the screen. On Ubuntu it keeps running after you log out.
-
-### Update, stop, remove
-
-Run the command of a newer release again. It shows what would change and asks. The memory and the conversation stay. An agent that runs only in its terminal (`install --tui`) can become a background service the same way.
-
-The archive's README has the same steps by hand, the way back to an earlier release, the service's log, and removal. The [release notes](releases/v0.1.0-rc.5/RELEASE-NOTES.md) list the files and their checksums.
-
-**Which commit goes where?** The GitHub tag identifies this documentation. Kitchen installs the template inside the archive's `agent.bundle`, whose commit is in the archive's `COMMIT` file. The repository's root `template.yaml` is the Git-based form of rc.4 (see [Git-based installation](#git-based-installation)).
-
-## Organize your own pack
-
-Edit your installed pack. The [starter tree](seed/) is a reference. Kitchen gives each new pack its own identity.
-
-| Location | Use |
+| Part | What it is for |
 | --- | --- |
-| [dna/](seed/dna/) | Owner instructions about identity and authority |
-| [core/](seed/core/) | Short rules that should affect the next action. Host includes them in context. |
-| [notes/](seed/notes/) | Searchable evidence, project details, history and decisions |
-| `notes/timeline/` | One page per reviewed stretch of conversation, written by the Host after each Memory Review |
-| [meta/](seed/meta/) and [protocols/](seed/protocols/) | Bundle configuration, generated records and OKFy guidance |
+| Connectome | The agent itself: Host, Agent Framework, Context Manager and Membrane, these four modified, and Chronicle, which keeps the conversation |
+| Bundle Memory with OKFy | An experimental memory extension. Bundle Memory is a working title. [How this agent remembers](docs/memory.md) |
+| Shell and Telegram | Connectors, off until you turn them on |
+| connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `kitchen` |
+| Bun 1.5 and Python 3.12 | What all of this runs on. On a Mac they come along and your own copies stay as they are. On Ubuntu they are added where they are missing |
 
-Choose your own topics and folders. A single file such as `notes/travel.md` works, as does a hierarchy such as `notes/projects/atlas/decisions/api.md`. Start each path component with a lowercase ASCII letter or digit. For pages the agent can write, use lowercase ASCII letters and digits, with single hyphens between words. Avoid underscores, repeated hyphens and trailing hyphens. Use Markdown with a lowercase `.md` extension. Titles and text can use your language.
+### Where it goes
 
-For example, after adding `Decision` to the type list, the API note could contain
+| Place | What is there |
+| --- | --- |
+| `~/connectome/<name>` | Everything of your agent, in one folder: its settings, memory, conversation, credentials and its own copy of its program |
+| `/opt/connectome` | The shared programs, which only an administrator can change |
+| `~/.local` | The `kitchen` command |
+| `~/Library` on a Mac, `~/.config/systemd` on Ubuntu | The entry that starts the agent in the background, and on a Mac its log |
 
-```markdown
----
-type: Decision
-title: Atlas API
-description: Why Atlas uses GraphQL for the dashboard
----
-The dashboard needs different fields on each screen. The project team chose GraphQL on 14 December 2026.
+## Use it
+
+For an agent called Mac:
+
+```sh
+~/.local/bin/kitchen chat mac
 ```
 
-The default is `Memory`. The list in [meta/extraction-plan.md](seed/meta/extraction-plan.md) also holds `timeline`, the type of the Host's timeline pages. To add a type, keep `Memory` and `timeline` in the YAML list, for example `types: [Memory, timeline, Decision, Runbook]`. Host can list up to 32 unique type names in Review guidance. Use names matching `[A-Za-z][A-Za-z0-9_-]{0,63}`. Direct updates preserve the existing type. A folder is enough if you only need to group related notes.
+```sh
+~/.local/bin/kitchen stop mac
+```
 
-The ordinary agent searches and reads under `notes/`. A page elsewhere can appear in the standalone OKFy index and remain invisible to the agent. Ordinary Memory Review prioritizes rules that change the next action. Keep the cue, action, completion check and exceptions together in the most specific `core/` file. No companion note is required. Reserve `notes/` for independently useful material. For example, an acknowledgment can leave a handoff pending until delivery is verified.
+```sh
+~/.local/bin/kitchen start mac
+```
 
-Aim for 8 KB or less per topic (`maxNoteBytes: 8192` in [recipe.json](recipe.json)). Split larger pages by subject and link them. Existing long notes can shrink gradually. Late Gap Review can preserve a longer note.
+In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
-### Timeline and Idle Review
+- **To change its settings, or turn Shell or Telegram on or off,** run the install command again.
+- **To update it,** run the install command of the newer release. It shows what would change and asks. Memory, conversation and settings stay.
+- **To delete it,** stop it and delete its folder.
 
-Each credited Review writes one timeline page for the stretch it reviewed, under `notes/timeline/`. The Host sets its path, type, period and tags. The model writes only the text: what was decided, what is still open and the last exchange. After the window moves, the agent starts from the timeline entry for the last confirmed window when available. Topic searches leave timeline pages out. The agent finds them by searching with type `timeline`.
+An agent from v0.1.0-rc.5 or earlier can be updated the same way. It stays where it was installed, with its settings in `~/bundle-memory`.
 
-Idle Review can run while nobody is waiting, early, before the prompt cache expires, and once a day after two quiet hours (`quietAfterMs` and `quietMinIntervalMs` in `nativeReview.v1IdleReview`). Review can mark unfinished lessons for later with `"idle_work": true`. Routine summaries can close immediately. Idle Review can turn open timeline entries into topic notes or rules, then mark the entries `folded: true`. It can split a page by subject, merge duplicates and move or delete ordinary topic notes. It cannot move or delete core rules, DNA or timeline records. Links in a timeline record can change when a linked note moves. When a pass outgrows its context, the Host compacts its earlier rounds instead of stopping it (`nativeReview.compaction`). A note over the size limit is split into linked pages.
+### Before you turn on Shell
 
-### How memory is written
+With Shell the agent can run commands with everything your account can do: read and change your files, start programs, use what you are signed in to. That is why it is off. If you want an agent with Shell kept apart from your own files, install it in a separate account on the computer. If that account cannot use `sudo`, run the install command in an administrator's account first, with `install --prepare` at its end.
 
-Each Review plan becomes one Git commit. OKFy prepares it in a temporary clone and switches the branch in one step, so an interrupted Review leaves either the whole plan or none of it (`gitPublication`). After an interruption the Host checks what happened and does not write the same plan twice. The agent reads notes from the committed branch. It does not see a manual edit until you commit it.
+Your model provider receives the conversation, and parts of the memory with it.
 
-If the conversation store is missing while the pack already holds published memory, the agent does not start an empty conversation. It stops and tells you to restore the store.
+## Build on it
 
-### Late review of missed conversations
+A template is a Git repository, and an agent made from it is a small file, `agent.yaml`, that points at one exact version of the template and adds only what is your own. This is what connectome-kitchen is for: one person gets an agent right, and others can start from it, without copying a machine or following a page of instructions.
 
-A late Gap Review covers a stretch that no Review could credit in time. The Host retries an open gap after 24 hours, again after 24 hours and then every 7 days, with at most four retries a day. It does not retry a gap once Git shows that its notes were already changed. A late Review adds to topic pages under `notes/` and writes its own timeline page. It never changes core rules: where the stretch shows a new or corrected rule, it quotes it in its timeline page under "For core:", with who said it and when, and a later Idle Review can check that against the current core. Review does not grant new permissions.
+To make your own version, copy this repository and change
 
-For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming. Use the Host owner adoption procedure for manual DNA or core changes. Editing those files alone cannot update the pinned state.
+| File | What it decides |
+| --- | --- |
+| [recipe.json](recipe.json) | How the agent works: its extensions, its limits, when it reviews its memory |
+| [seed/](seed/), as `seed.bundle` | What a new agent knows on its first day: who it is, its rules, its first notes |
+| [template.yaml](template.yaml) | The exact versions and checksums, the models on offer, the connectors, the settings |
+| [setup.json](setup.json) | What the installer asks, in which words, with which defaults |
 
-## Git-based installation
+Everything is pinned by commit and SHA-256, so that whoever installs your version gets what you tested. connectome-kitchen checks each part before it uses it, never overwrites an agent's memory, and keeps credentials out of the settings and the logs. [Making your own template](https://github.com/theaspirational/connectome-kitchen#make-your-own-template) has the steps.
 
-The files, checks and download table below describe the Git-based form of rc.4. It builds the same Host and stack with Cook instead of shipping a prebuilt Host. For the archive, see its `RELEASE.json` for component versions and digests.
+`template.yaml` and `sources.json` in this repository are the Git-based form, which builds the agent on your computer. The one-command release ships the same agent already built. [The Git-based form](docs/git-form.md) lists its sources and checksums.
 
-[template.yaml](template.yaml) pins the input hashes and [recipe.json](recipe.json) sets the Review behavior. [sources.json](sources.json) records the source revisions. Branch names identify publication targets. Only full commits identify source revisions. The npm packages are pinned by SHA-256 because their manifests omit `gitHead`. The three fork packages, Agent Framework, Context Manager and Membrane, must keep their changes: private Review rounds and their compaction, the compaction chain, and failed tool results on Responses.
+## What was tested, and what not
 
-For `codex` and `gate`, Idle Review uses an estimated cache lifetime of 30 minutes with a 5-minute margin. The cache-based trigger can fire from minute 25 up to, but excluding, minute 30. The estimate does not guarantee that the provider will retain the cache. Existing `settings.cache_ttl` values (`5m` or `1h`) still set `agent.cacheTtl`. For Claude, the default is `5m` with a 30-second margin, and `1h` keeps a 15-minute margin. Other Review triggers are unchanged.
+[The release notes](releases/v0.1.0-rc.6/RELEASE-NOTES.md) say what was tested, on which systems, and list the files with their checksums.
 
-Kitchen reads [seed.bundle](seed.bundle) as its Git seed. Its commit tree must match [seed/](seed/) exactly. This is the only Git bundle in this repository. The template contains no runtime binaries or installed agent data.
-
-In a clean clone, run `python3 check.py` with Git and Python 3.11+ to check the seed and pins. Place the four rc.4 release files in one directory and run `python3 check.py --assets-dir PATH` to compare the embedded release manifest with the source pins and verify the archive, bundled agent and Kitchen executables offline. After publication, use `python3 check.py --release` to download and hash the configured files and check that each pinned commit is on its public branch: `main` for Kitchen and its plugin, `release/v0.1.0-rc.4` for Host, Agent Framework, Context Manager and OKFy, and `bundle-memory` for Membrane. These Git fetches use anonymous access. This can transfer several hundred megabytes. These checks do not start an agent.
-
-Kitchen uses up to eight files from GitHub Releases. Three changed in [rc.4](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.4): Agent Framework, Context Manager and `okfy.gz`. The other five are the unchanged files of [rc.3](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/tag/v0.1.0-rc.3). The three model bindings share one plugin. Cook is distributed as a Git bundle. Kitchen fetches Host and its full history directly over HTTPS. It verifies the pinned commit and tree before handing the repository to Cook. The three fork npm packages keep their upstream version numbers, so use the hashes below to identify the builds.
-
-The three Kitchen packages are gzip streams in [connectome.kitchen-package/v1](https://github.com/theaspirational/connectome-kitchen/blob/a5f78a39a14dbae1f96e2e2d31acc24257a51d68/src/kitchen/store.ts) format. Use `kitchen-store pack` and verify both `sha256` and `tree_sha256` in the template. A GitHub source archive has a different layout. Even with the runtime installed, a Git template without a package URL must contain the corresponding file.
-
-### Source and input checks
-
-[Host](https://github.com/theaspirational/connectome-host) uses commit `fb614bfa2b4e8451c99eceee3891e1a10beaac09` and tree `09b035c78b26379fc9ccbb5c3d1c54680dc650eb`. The extension in `okfy.gz` is commit `0f77cdb7c3106c5afddb3d1f09d4fa21b867097a` of its own repository `extension.git`, with the same tree `1e448192f089f1819643e7bf0174f7566c8b788e` as the `extensions/bundle-memory` directory at that commit.
-
-The Agent Framework and Context Manager archives were built offline from the pinned source trees with `tsc` and `npm pack`. They match the input checksums for this release. Neither carries a `gitHead` field, and both keep the version numbers of rc.3 with different content, so compare digests rather than versions.
-
-The separate Git recipe needs Node.js for Cook. The prebuilt archive uses Bun throughout and omits the Node.js pin. OKFy uses a Python virtual environment built locally from the included wheels.
-
-The [source pins](sources.json) identify the revisions used for this candidate. The table lists the SHA-256 digests of the files. Host uses the Git object IDs in `pins.host` instead. Shell and Telegram use system Bun launchers. See the source pins for their hashes.
-
-| Source commit or upstream version | Kitchen input | SHA-256 | Source or download |
-|---|---|---|---|
-| Template | `recipe.json` | `3cb546568d295d29564dfbbb1445d4515afd9b0f7bf38b369864823b09f7902d` | Tracked in this repository |
-| `583de24ec71d8f3c0e32f7c3b5059b0cadf7858a` | `seed.bundle` | `3f2ed0e96edd3ef6026585afca8dcbe798049d9cb3c79fadd4aceaf2bb161378` | Tracked here, regenerated byte for byte from the neutral seed |
-| [`a5f78a39a14dbae1f96e2e2d31acc24257a51d68`](https://github.com/theaspirational/connectome-kitchen/commit/a5f78a39a14dbae1f96e2e2d31acc24257a51d68) | `bundle-memory.mjs` | `4f9eb5931e8155383bb269314cf1fadd41fbe1f06a90b72db0b630bf5d6c13ab` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/bundle-memory.mjs), built from the Kitchen commit in this row |
-| [`33ca46392867c7ca0841786cadb522b561f87ab6`](https://github.com/theaspirational/connectome-cook/commit/33ca46392867c7ca0841786cadb522b561f87ab6) | `cook.bundle` | `80fee7bb5fb5b1e399d1b5758bc784361c4aafb5c61d0ee1c514306beb815c51` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/cook.bundle), unchanged since rc.1 |
-| [`3e09d4015485a65becb76a5179c3a3cb2d5e7b71`](https://github.com/theaspirational/agent-framework/commit/3e09d4015485a65becb76a5179c3a3cb2d5e7b71) | `animalabs-agent-framework-0.37.2.tgz` | `b1f4b88629fc6779069113731a334da808de999a3a0feb9f30087204fa87cd6b` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/animalabs-agent-framework-0.37.2.tgz) |
-| [`160e29f4e8e7e9d919526c40bafd94e26bf965a2`](https://github.com/theaspirational/context-manager/commit/160e29f4e8e7e9d919526c40bafd94e26bf965a2) | `animalabs-context-manager-0.30.1.tgz` | `a9c932ae69aaf5b740d3f33fb065f344100113485f75aa391fe59b5d465fc4cf` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/animalabs-context-manager-0.30.1.tgz) |
-| [`d153242d4af798176102aa12de75ccc2ca8c43e9`](https://github.com/theaspirational/membrane/commit/d153242d4af798176102aa12de75ccc2ca8c43e9) | `animalabs-membrane-0.10.4.tgz` | `5036daef24fcbdcb67cedca0042ffc917ae5b9d1ba06b7fd527e71a291175e48` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/animalabs-membrane-0.10.4.tgz), unchanged since rc.1 |
-| `4e572fc5b07b37c4f1b3a219bd61c33c581caa7b` | `animalabs-chronicle-0.8.1.tgz` | `bfd66f4c9782bc28c10b4f023edc88cf52114bb619d099d39dd2d5905730a7b5` | [Upstream download](https://registry.npmjs.org/@animalabs/chronicle/-/chronicle-0.8.1.tgz) |
-| [`1b8362986bfc67f2277ab59cfc60e4df8793abbd`](https://github.com/theaspirational/okfy/commit/1b8362986bfc67f2277ab59cfc60e4df8793abbd) | `okfy.gz` | `e39f04a0cfe8a198b69e1edbb53c4aafbaece51fb67ddb7f48570f440cd40a89` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.4/okfy.gz) |
-| [`4d4f879ea9290bcf63ca488165f20abb9bedca6e`](https://github.com/theaspirational/terminal-sessions-mcp/commit/4d4f879ea9290bcf63ca488165f20abb9bedca6e) | `shell.gz` | `46a0f051a7af24bbfdc7a05fa4cba956f1b7f89185fbf065652cadbc45e992f0` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/shell.gz), with a system Bun launcher and trimmed runtime |
-| [`0cdbdd45daa9caaaab6c4dabf231a215f802e48f`](https://github.com/theaspirational/telegram-bot-mcpl/commit/0cdbdd45daa9caaaab6c4dabf231a215f802e48f) | `telegram.gz` | `edbf58aa2514186a225e019f177a4b7b1b2621e85ce7b12f92289ca953f829a5` | [Release asset](https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.3/telegram.gz), with a system Bun launcher |
-| [`a5f78a39a14dbae1f96e2e2d31acc24257a51d68`](https://github.com/theaspirational/connectome-kitchen/commit/a5f78a39a14dbae1f96e2e2d31acc24257a51d68) | `kitchen-0.1.0.mjs` | `d42ce719b84e28ebe3b2d440419a312d3dde948382ccac51e2ead87d2da7ba3e` | Kitchen CLI built locally (Node 24.14.0, `npm run build`), runs on the machine's own Bun |
-| [`a5f78a39a14dbae1f96e2e2d31acc24257a51d68`](https://github.com/theaspirational/connectome-kitchen/commit/a5f78a39a14dbae1f96e2e2d31acc24257a51d68) | `kitchen-store.mjs` | `05c6daa0ddff358a91eb8196709faa77a42d0c615b6695e281771a1eab6b7126` | Shared package helper from the same build, run with the machine's root-owned Bun; it builds OKFy's venv with the machine's root-owned Python |
+On a network that opens encrypted connections with a certificate of its own, as some companies' networks do, the installer works with the certificates of the system, but the agent's own requests to its model may fail.

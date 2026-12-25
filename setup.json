@@ -1,0 +1,99 @@
+{
+  "about": "What the one-command release adds to the template: the questions connectome-kitchen asks, and the name the person gives the agent. scripts/build-release.mjs of connectome-kitchen puts it into the archive's template.yaml. Labels and help that template.yaml has too are kept the same (check.py).",
+  "parameters": {
+    "display_name": {
+      "kind": "title",
+      "default": "Connectome agent"
+    }
+  },
+  "bindings": [
+    {
+      "at": "/name",
+      "value": "parameters.display_name"
+    }
+  ],
+  "first_note": {
+    "state": "pack",
+    "path": "core/identity/name.md",
+    "parameter": "display_name",
+    "lines": [
+      "---",
+      "type: Memory",
+      "title: Name",
+      "description: What this agent is called.",
+      "---",
+      "Your name is {}. The person who set you up chose it. They can give you another one at any time."
+    ]
+  },
+  "install": {
+    "remote": "pack",
+    "chat": true,
+    "launch": "stable",
+    "prompts": {
+      "settings.display_name": {
+        "label": "What is your agent called?",
+        "help": "Any name you like, in any language.",
+        "default": "My agent",
+        "required": true
+      },
+      "name": {
+        "label": "Name of its folder and service",
+        "help": "Lowercase Latin letters, digits and hyphens.",
+        "required": true,
+        "validation": {
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        }
+      },
+      "settings.shell": {
+        "label": "Shell",
+        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. Leave it off to try the agent first. To turn it on later, run the install command again.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.telegram_owner": {
+        "label": "Your Telegram user ID, a number",
+        "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID.",
+        "default": "off"
+      },
+      "settings.context_max": {
+        "label": "How much conversation to carry, in tokens",
+        "help": "This is the agent's own working room, not the model's limit. When half of it is full and you pause, the agent sorts the conversation into its memory; at 70% it does that before it answers. More room keeps more of the talk word for word and makes every message cost more, so stay well below the model's limit. 160000 is a good start.",
+        "default": "160000",
+        "validation": {
+          "min": 55000,
+          "max": 1000000
+        }
+      },
+      "settings.effort": {
+        "label": "Reasoning effort",
+        "help": "How long the model thinks before it answers. More is slower and costs more.",
+        "default": "high",
+        "choices": [
+          "default",
+          "none",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "git.name": {
+        "label": "Author name in the memory's history",
+        "help": "The agent keeps its memory as files with a Git history. This name stands on every change.",
+        "default": "Connectome agent",
+        "required": true
+      },
+      "git.email": {
+        "label": "Author email in the memory's history",
+        "help": "It stands on every change too. It does not have to be a real address.",
+        "default": "agent@connectome.invalid",
+        "required": true
+      }
+    }
+  }
+}
