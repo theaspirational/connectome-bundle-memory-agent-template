@@ -33,8 +33,7 @@
       "settings.display_name": {
         "label": "What is your agent called?",
         "help": "Any name you like, in any language.",
-        "default": "My agent",
-        "required": true
+        "default": "My agent"
       },
       "name": {
         "label": "Name of its folder and service",
