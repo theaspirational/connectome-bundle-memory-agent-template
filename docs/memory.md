@@ -2,7 +2,7 @@
 
 Bundle Memory is the working title of an experimental memory extension for Connectome. The strategy that Connectome uses by default, the autobiographical one, condenses a long conversation into summaries, then summaries of those, over several levels, and each level costs tokens to write. Bundle Memory tries to spend fewer: now and then the agent reviews a stretch of the conversation once and sorts what matters into short Markdown notes, which it can look up later. That is an aim and an experiment, not a measured result.
 
-The notes are a folder with a Git history: `memory/pack` in the agent's folder, for example `~/connectome/mac/memory/pack`.
+The notes are a folder with a Git history: `memory` in the agent's folder, for example `~/connectome/mac/memory`. Open it with any editor. An agent from v0.1.0-rc.5 or earlier has it in `~/.local/share/connectome-state/<name>/pack`.
 
 ## Organize your own notes
 

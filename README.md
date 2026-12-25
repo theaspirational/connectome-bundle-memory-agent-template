@@ -36,7 +36,7 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 
 | Place | What is there |
 | --- | --- |
-| `~/connectome/<name>` | Everything of your agent, in one folder: its settings, memory, conversation, credentials and its own copy of its program |
+| `~/connectome/<name>` | Everything of your agent, in one folder: `agent.yaml` with its settings, `memory`, `conversation`, `secrets` with the keys and sign-ins for its model, and `system` with its own copy of its program |
 | `/opt/connectome` | The shared programs, which only an administrator can change |
 | `~/.local` | The `kitchen` command |
 | `~/Library` on a Mac, `~/.config/systemd` on Ubuntu | The entry that starts the agent in the background, and on a Mac its log |
