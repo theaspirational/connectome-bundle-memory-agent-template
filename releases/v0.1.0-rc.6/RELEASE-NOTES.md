@@ -2,7 +2,7 @@
 
 > **Prerelease for testing, and not a release of Anima Labs.** Back up your agent before updating.
 
-The agent is the one of rc.5: the same Host, Agent Framework, Context Manager, OKFy and starting memory. This release is about the first time you meet it: what the install says, what it asks, where things go, and what you do next. Install it with one command, as in the [README](../../README.md#install).
+This release is about the first time you meet the agent: what the install says, what it asks, where things go, and what you do next. It also fixes two faults of the agent itself. Context Manager, OKFy and the starting memory are those of rc.5. Install it with one command, as in the [README](../../README.md#install).
 
 ## What is new
 
@@ -17,20 +17,26 @@ The agent is the one of rc.5: the same Host, Agent Framework, Context Manager, O
 
 A new agent's memory begins with one more note, `core/identity/name.md`, with the name you gave it, so that it knows what it is called.
 
+## What is fixed in the agent
+
+- **No red alert on the third message.** The Host asked a second model to name the session, and the memory extension refused that request with `bundle-request-dna-missing`. The session is now named from its own messages. Nothing was lost before, and routine alerts are now plain lines.
+- **A Memory Review starts after a reply that went to Telegram or another channel.** The framework's own delivery receipt was taken for a message the agent had not read, so the review before the model's cache runs out never began. A new message or a failed delivery still holds it, and the log says once why it waits.
+- **No false notice** to the agent that its reply in the terminal had no channel to go to.
+
 ## Files
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `connectome-agent-v0.1.0-rc.6-macos-arm64.tar.gz` | 32602968 | `74d38853719d1fb1c56cd11acfc55f84b74b2da746506e94de5a4523bb4c782b` |
-| `connectome-agent-v0.1.0-rc.6-ubuntu-24.04-x86_64.tar.gz` | 34404275 | `a102e9b41f1976a964aa9b6fdbea3510bc3d5e6c00aa6616f30f6dbb3aeb07a7` |
-| `install.sh` | 20344 | `9594cb33337a73db44756095cf360ed257f171abb454402b4cdceddab6216dca` |
+| `connectome-agent-v0.1.0-rc.6-macos-arm64.tar.gz` | 32603325 | `8d94cbe5415a786f627e34d7b151f0bcbec8d52731f90916f5a2166532143781` |
+| `connectome-agent-v0.1.0-rc.6-ubuntu-24.04-x86_64.tar.gz` | 34212721 | `d01bf12719cdef1e359c0a83bb4317b89603f75096974bb818ea3f9d775659c8` |
+| `install.sh` | 20344 | `73f04e6cd1f30c66d58bf9b97bba6746d1a8c507c1adca1b4396d6d5800bdd81` |
 
 | Verification | macOS | Ubuntu |
 |---|---|---|
-| Media commit (`COMMIT`, bundle:main) | `7a00a9dbe532f1e1ca78c3d8a5ee3821e9bcf281` | `42ed073a05def44dad1868d983bb0008387c4ab4` |
-| Embedded template.yaml SHA-256 | `e755271fc6e9539cf4195b90aa41d7de60690ac481d5c753db7fb8108ec514c2` | `d91519091f1fda0a0efd52388abf4df89abc33c13150733d34b82bc3069a8d03` |
+| Media commit (`COMMIT`, bundle:main) | `bdc14378427152123e97393873d4b1d4cd0c955b` | `10144fa9968aa74a2b73d0e3a04fc2a673763ba3` |
+| Embedded template.yaml SHA-256 | `0c6f242161be23dcd11472ba1a8770473c845bf027b9a279f5da16b3d7bae57e` | `9999c300e34d60b0f81d1ff9671e1b931cf6e1bb095c7de63ddb31fbee4a515a` |
 
-connectome-kitchen is commit `0e678ee8449dd79df5838790eeb3f8b6cfaf6a12` and Telegram `592ca2109eed6d2fc952c4d9541b89d7f6e71df5`, on both systems. Each archive's `RELEASE.json` names the rest.
+The Host is commit `8fc10cba4450ce48c4d0968fe16343669e2f595f` and Agent Framework `83cb4be3958384b2a0bf4f4e4f45fa38fca13746`, on both systems. connectome-kitchen is commit `494e529d7e89bbb362e3267b99fd617824cab95c` and Telegram `592ca2109eed6d2fc952c4d9541b89d7f6e71df5`, on both systems. Each archive's `RELEASE.json` names the rest.
 
 ## Update
 
@@ -40,6 +46,8 @@ On a Mac, macOS may ask once more for a permission you answered before, now unde
 
 ## Scope of verification
 
-A test installs the release with the one command on clean GitHub machines with macOS 26, macOS 15 and Ubuntu 24.04, once as a new person and once over the published rc.5, with a stand-in for the model. It covers the chat that the install offers, the one folder, the short commands, Shell turned on later, the macOS window when a command asks for the music library, a killed agent, a changed release that must not start, updates that are cut off or fail, the way back, an update from rc.5 with memory and conversation kept, and removal.
+A test installs the release with the one command on clean GitHub machines with macOS 26, macOS 15 and Ubuntu 24.04, once as a new person and once over the published rc.5, with a stand-in for the model. The test covers the chat that the install offers, the one folder, the short commands, Shell turned on later, the macOS window when a command asks for the music library, a killed agent, a changed release that must not start, updates that are cut off or fail, the way back, an update from rc.5 with memory and conversation kept, and removal.
 
-Not tested: signing in with a real ChatGPT account, a network whose proxy replaces certificates, a conversation through a real Telegram bot on a Mac, and a login after a restart of the Mac.
+The two fixes were tested in the Host's own tests, with a stand-in for the model and for the channel, and the alert also side by side in installed agents of both versions.
+
+Not tested: signing in with a real ChatGPT account, a network whose proxy replaces certificates, a conversation, or a review after it, through a real Telegram bot, and a login after a restart of the Mac.
