@@ -453,25 +453,25 @@
     "prompts": {
       "name": {
         "label": "Agent name",
-        "help": "A short lowercase name for this agent and its private memory.",
+        "help": "Lowercase Latin letters, digits and hyphens. Its folder and service get this name.",
         "required": true,
         "validation": {
           "pattern": "^[a-z][a-z0-9-]{0,30}$"
         }
       },
       "git.name": {
-        "label": "Name for the memory commits",
-        "help": "Shown as the author of the commits in the memory bundle.",
+        "label": "Author name in the memory's history",
+        "help": "The agent keeps its memory as files with a Git history. This name stands on every change.",
         "required": true
       },
       "git.email": {
-        "label": "Email for the memory commits",
-        "help": "This address appears in commits. Use a noreply address for privacy.",
+        "label": "Author email in the memory's history",
+        "help": "It stands on every change too. It does not have to be a real address.",
         "required": true
       },
       "settings.effort": {
         "label": "Reasoning effort",
-        "help": "Choose a level supported by your model and plan.",
+        "help": "How long the model thinks before it answers. More is slower and costs more.",
         "default": "high",
         "choices": [
           "default",
@@ -485,13 +485,13 @@
         ]
       },
       "settings.context_max": {
-        "label": "Maximum context tokens",
-        "help": "Enter the context limit for this model as a number of tokens.",
+        "label": "How much conversation to carry, in tokens",
+        "help": "This is the agent's own working room, not the model's limit. When half of it is full and you pause, the agent sorts the conversation into its memory; at 70% it does that before it answers. More room keeps more of the talk word for word and makes every message cost more, so stay well below the model's limit. 160000 is a good start. The smallest that works is 55000.",
         "default": "160000"
       },
       "settings.shell": {
-        "label": "Shell access",
-        "help": "Allow commands with ALL rights of this Linux user, including access to private files and credentials. Use a dedicated account.",
+        "label": "Shell",
+        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. Leave it off to try the agent first. To turn it on later, run the install command again.",
         "default": "off",
         "choices": [
           "off",
@@ -499,8 +499,8 @@
         ]
       },
       "settings.telegram_owner": {
-        "label": "Telegram owner user ID",
-        "help": "Optional private Telegram chat. Enter your positive numeric user ID or off. The bot token is requested privately later.",
+        "label": "Your Telegram user ID, a number",
+        "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID. Without Telegram, leave it at off.",
         "default": "off"
       }
     },

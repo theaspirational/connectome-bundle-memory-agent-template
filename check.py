@@ -68,6 +68,14 @@ def check_review_timing():
             check_slot(review + "cacheTtlMarginMs", map={"5m": 300000, "1h": 300000})
 
 
+def check_questions():
+    """The one-command release asks in setup.json's words; the Git form's own questions are to say the same."""
+    asked = json.loads((root / "setup.json").read_text())["install"]["prompts"]
+    for key, prompt in template["install"]["prompts"].items():
+        require(key == "name" or (prompt["label"] == asked[key]["label"] and prompt["help"].startswith(asked[key]["help"])),
+                "the words of " + key)
+
+
 def check_prerequisites():
     """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
@@ -221,6 +229,7 @@ def main():
     require(not git(root, "status", "--porcelain", "--untracked-files=no"), "tracked files")
     verify_seed()
     check_prerequisites()
+    check_questions()
     check_review_timing()
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
