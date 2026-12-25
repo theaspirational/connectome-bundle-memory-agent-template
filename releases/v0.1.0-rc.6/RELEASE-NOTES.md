@@ -21,16 +21,16 @@ A new agent's memory begins with one more note, `core/identity/name.md`, with th
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `connectome-agent-v0.1.0-rc.6-macos-arm64.tar.gz` | 32602889 | `289912a73849b9e817e43f589a004c8bd3363710f698a8bd20215bb4b0034843` |
-| `connectome-agent-v0.1.0-rc.6-ubuntu-24.04-x86_64.tar.gz` | 34404159 | `b076f906c0c69818bc45799ecb35d315ad2709829c16c1ad351065112c3e0847` |
-| `install.sh` | 20344 | `602cd7addd1def784b4a75b2d8996613dcf033152bb0c96eaf8c22f99a01b208` |
+| `connectome-agent-v0.1.0-rc.6-macos-arm64.tar.gz` | 32602968 | `74d38853719d1fb1c56cd11acfc55f84b74b2da746506e94de5a4523bb4c782b` |
+| `connectome-agent-v0.1.0-rc.6-ubuntu-24.04-x86_64.tar.gz` | 34404275 | `a102e9b41f1976a964aa9b6fdbea3510bc3d5e6c00aa6616f30f6dbb3aeb07a7` |
+| `install.sh` | 20344 | `9594cb33337a73db44756095cf360ed257f171abb454402b4cdceddab6216dca` |
 
 | Verification | macOS | Ubuntu |
 |---|---|---|
 | Media commit (`COMMIT`, bundle:main) | `7a00a9dbe532f1e1ca78c3d8a5ee3821e9bcf281` | `42ed073a05def44dad1868d983bb0008387c4ab4` |
 | Embedded template.yaml SHA-256 | `e755271fc6e9539cf4195b90aa41d7de60690ac481d5c753db7fb8108ec514c2` | `d91519091f1fda0a0efd52388abf4df89abc33c13150733d34b82bc3069a8d03` |
 
-connectome-kitchen is commit `93e76402a235d550e793452d30d8fc469296665d` and Telegram `592ca2109eed6d2fc952c4d9541b89d7f6e71df5`, on both systems. Each archive's `RELEASE.json` names the rest.
+connectome-kitchen is commit `0e678ee8449dd79df5838790eeb3f8b6cfaf6a12` and Telegram `592ca2109eed6d2fc952c4d9541b89d7f6e71df5`, on both systems. Each archive's `RELEASE.json` names the rest.
 
 ## Update
 
