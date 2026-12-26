@@ -15,7 +15,7 @@ This repository is one person's Connectome agent, captured as a template with [c
 On a Mac with Apple silicon (macOS 13 or newer), or on Ubuntu 24.04 x86-64:
 
 ```sh
-sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.6/install.sh)"
+sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.7/install.sh)"
 ```
 
 It first shows what it will put on your computer, where, and why. Nothing is installed until you say yes. Then you choose how the agent gets to its model, give it a name, any name in any language, and can start talking to it.
@@ -92,6 +92,6 @@ Everything is pinned by commit and SHA-256, so that whoever installs your versio
 
 ## What was tested, and what not
 
-[The release notes](releases/v0.1.0-rc.6/RELEASE-NOTES.md) say what was tested, on which systems, and list the files with their checksums.
+[The release notes](releases/v0.1.0-rc.7/RELEASE-NOTES.md) say what was tested, on which systems, and list the files with their checksums.
 
 On a network that opens encrypted connections with a certificate of its own, as some companies' networks do, the installer works with the certificates of the system, but the agent's own requests to its model may fail.

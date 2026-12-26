@@ -1,0 +1,33 @@
+# Connectome agent v0.1.0-rc.7 for macOS (Apple silicon) and Ubuntu 24.04 x86-64
+
+> **Prerelease for testing, and not a release of Anima Labs.** Back up your agent before updating.
+
+This release is about how the agent remembers: when it sorts a conversation into its memory, what it may read and change while it does that, and what it says if something goes wrong. The installation is that of rc.6. Install it with one command, as in the [README](../../README.md#install).
+
+## What is new
+
+- **You wait less for its memory.** When 60% of the conversation size you chose is used, the agent begins to sort the conversation into its memory in the background, and goes on answering. Only at 80% does a message wait for that. In rc.6 it waited at 70%, every time.
+- **The conversation goes on word for word** after such a review: the next window opens with the timeline entry and the last turns.
+- **A review reads as much as it needs.** It no longer has a fixed number of searches, pages or rounds. When its room runs out, it sums up what it concluded and goes on.
+- **It can change one line of a page** instead of writing the page anew, and a reply that cannot be used is answered with the exact page, field and reason.
+- **The timeline is in the agent's own words**, in the first person and only with what it knew then.
+- **Facts with an end date are checked.** A page whose `expires` date has passed is put before the agent when it is idle.
+- **Search finds more word forms**, in Ukrainian above all, and the agent and its reviews now search in the same way.
+- **The chat says when a message waits** for a Memory Review.
+
+## What changes for an agent you have
+
+- **Nothing to do for most.** Its memory, conversation, name and settings stay. The new instructions for its memory come with the release. Its own rules in `dna` are not touched.
+- **A small conversation size.** The smallest that works is now 82000 tokens, and was 55000. The update asks you for a new size if yours is smaller. The usual 160000 stays.
+- **Its next reviews start at other moments**: in the background from 60%, and before an answer only at 80%.
+- **New timeline pages** of such a review have `pressure` in their name, where they had `full`. Old pages keep their names and are read as before.
+- **Your own copy of the recipe.** `maxReadCalls`, `maxRounds` and `maxCompactions` are no longer read, and the log says so at the start. Compaction is on unless you turn it off. `maxTokens` must be below 20% of `contextBudgetTokens`.
+- **The way back.** Once rc.7 has written to the memory or the conversation, rc.6 may not be able to read them. Stop the agent and copy its folder first if you may want to go back.
+
+## Files
+
+The digests are added when the release is built.
+
+## Scope of verification
+
+Added when the release is built and tested.

@@ -76,6 +76,21 @@ def check_questions():
                 "the words of " + key)
 
 
+def check_context_size():
+    """The smallest conversation size that is offered is the first full thousand that the Host takes. It holds a message
+    for a Review at 80% of the size (v1OrdinaryAdmissionCap in the extension's review-room.ts), and what is left beside
+    that has to be more than the longest reply (refuseV1AdmissionCapOverOrdinaryRoom in recipe-checks.ts)."""
+    reply = int(template["parameters"]["max_output"]["default"])
+    fits = lambda size: size * 8 // 10 < size - reply
+    size = json.loads((root / "setup.json").read_text())["install"]["prompts"]["settings.context_max"]["validation"]
+    native = recipe["extensions"]["bundle-memory"]["config"]["nativeReview"]
+    require(fits(size["min"]) and not fits(size["min"] - 1000), "the smallest conversation size")
+    require(template["install"]["prompts"]["settings.context_max"]["help"].endswith(
+        f" The smallest that works is {size['min']}."), "the smallest conversation size in template.yaml")
+    require(size["max"] * 8 // 10 + native["suffixReserveTokens"] + reply + native["lookupReserveTokens"]
+            <= native["reviewCeilingTokens"], "a Review of the largest conversation size")
+
+
 def check_prerequisites():
     """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
@@ -230,6 +245,7 @@ def main():
     verify_seed()
     check_prerequisites()
     check_questions()
+    check_context_size()
     check_review_timing()
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
@@ -242,6 +258,9 @@ def main():
     native = extension["config"]["nativeReview"]
     require(native["v1GapReview"] and native["v1Timeline"] and native["v1TimelineFiles"]
             and native["v1IdleReview"]["fold"] is True, "late Review and timeline pages")
+    limits = {"maxReadCalls", "maxRounds", "maxCompactions"}
+    require(not any(limits & part.keys() for part in (extension["config"]["readBeforeWrite"], native,
+                    native["v1IdleReview"], native.get("compaction", {}))), "limits that the Host no longer reads")
     require('"idle_work": true' in extension["config"]["reviewInstructions"],
             "unfinished lessons stay open for Idle Review")
     require(native["maxNoteBytes"] == 8192 and native["v1LatestTimelineEntry"] is True,
