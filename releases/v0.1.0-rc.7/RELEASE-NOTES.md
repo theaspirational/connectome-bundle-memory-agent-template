@@ -10,6 +10,8 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **The conversation goes on word for word** after such a review: the next window opens with the timeline entry and the last turns.
 - **A review reads as much as it needs.** It no longer has a fixed number of searches, pages or rounds. When its room runs out, it sums up what it concluded and goes on.
 - **It can change one line of a page** instead of writing the page anew, and a reply that cannot be used is answered with the exact page, field and reason.
+- **One unusable page no longer costs the rest.** The other pages of a review are written, and that page's text waits on the timeline page for the next idle time.
+- **Idle time is used in two steps.** First the agent records the conversation, then it tidies its notes. If the tidying fails, the record stays, and the tidying is tried again.
 - **The timeline is in the agent's own words**, in the first person and only with what it knew then.
 - **Facts with an end date are checked.** A page whose `expires` date has passed is put before the agent when it is idle.
 - **Search finds more word forms**, in Ukrainian above all, and the agent and its reviews now search in the same way.
@@ -20,6 +22,8 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Nothing to do for most.** Its memory, conversation, name and settings stay. The new instructions for its memory come with the release. Its own rules in `dna` are not touched.
 - **A small conversation size.** The smallest that works is now 82000 tokens, and was 55000. The update asks you for a new size if yours is smaller. The usual 160000 stays.
 - **Its next reviews start at other moments**: in the background from 60%, and before an answer only at 80%.
+- **A review before a full window** writes the timeline and rules only. Facts for topic notes wait on its timeline page, and the agent files them when it is idle.
+- **Your own edits.** A `core/` page that you change and commit becomes the agent's in its next window. What you have staged in Git stays staged.
 - **New timeline pages** of such a review have `pressure` in their name, where they had `full`. Old pages keep their names and are read as before.
 - **Your own copy of the recipe.** `maxReadCalls`, `maxRounds` and `maxCompactions` are no longer read, and the log says so at the start. Compaction is on unless you turn it off. `maxTokens` must be below 20% of `contextBudgetTokens`.
 - **The way back.** Once rc.7 has written to the memory or the conversation, rc.6 may not be able to read them. Stop the agent and copy its folder first if you may want to go back.
