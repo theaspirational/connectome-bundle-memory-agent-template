@@ -53,6 +53,8 @@
           "cacheTtlMarginMs": null,
           "v1EarlyStartPercent": 50,
           "v1EarlyIdleMs": 60000,
+          "v1PressureStartPercent": 60,
+          "v1PressureHoldPercent": 80,
           "v1CarryTurnsPercent": 10,
           "v1Handoff": true,
           "v1HandoffWake": "hint",

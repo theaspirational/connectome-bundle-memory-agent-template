@@ -24,6 +24,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **A message that waited for a review is answered after a restart** too.
 - **A late review uses the agent's own model** if you named no other, or if the one you named cannot be used.
 - **With an OpenAI model the recipe says `cacheTtl: "30m"`**, which is how long OpenAI keeps a cached conversation by itself. Claude stays at `5m`, or `1h` if you chose it, and the value follows the model when you change it.
+- **The two thresholds are in the recipe:** `v1PressureStartPercent` (60) and `v1PressureHoldPercent` (80). The start is refused if they are out of order or leave too little room for a reply.
 - **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
 
 ## What changes for an agent you have

@@ -80,16 +80,21 @@ def check_questions():
 
 def check_context_size():
     """The smallest conversation size that is offered is the first full thousand that the Host takes. It holds a message
-    for a Review at 80% of the size (v1OrdinaryAdmissionCap in the extension's review-room.ts), and what is left beside
+    for a Review at v1PressureHoldPercent of the size (v1OrdinaryAdmissionCap in the extension's review-room.ts), and what is left beside
     that has to be more than the longest reply (refuseV1AdmissionCapOverOrdinaryRoom in recipe-checks.ts)."""
     reply = int(template["parameters"]["max_output"]["default"])
-    fits = lambda size: size * 8 // 10 < size - reply
-    size = json.loads((root / "setup.json").read_text())["install"]["prompts"]["settings.context_max"]["validation"]
     native = recipe["extensions"]["bundle-memory"]["config"]["nativeReview"]
+    early, start, hold = (native[key] for key in ("v1EarlyStartPercent", "v1PressureStartPercent", "v1PressureHoldPercent"))
+    require(early < start < hold, "the order of the Review thresholds")
+    for form in (template, json.loads((root / "setup.json").read_text())):
+        words = form["install"]["prompts"]["settings.context_max"]["help"]
+        require(f"At {start}%" in words and f"Only at {hold}%" in words, "the thresholds in the help of the conversation size")
+    fits = lambda size: size * hold // 100 < size - reply
+    size = json.loads((root / "setup.json").read_text())["install"]["prompts"]["settings.context_max"]["validation"]
     require(fits(size["min"]) and not fits(size["min"] - 1000), "the smallest conversation size")
     require(template["install"]["prompts"]["settings.context_max"]["help"].endswith(
         f" The smallest that works is {size['min']}."), "the smallest conversation size in template.yaml")
-    require(size["max"] * 8 // 10 + native["suffixReserveTokens"] + reply + native["lookupReserveTokens"]
+    require(size["max"] * hold // 100 + native["suffixReserveTokens"] + reply + native["lookupReserveTokens"]
             <= native["reviewCeilingTokens"], "a Review of the largest conversation size")
 
 

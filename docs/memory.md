@@ -39,7 +39,7 @@ Aim for 8 KB or less per topic (`maxNoteBytes: 8192` in [recipe.json](../recipe.
 
 Each credited Review writes one timeline page for the stretch it reviewed, under `notes/timeline/`. The Host sets its path, type, period and tags. The model writes only the text: what was decided, what is still open and the last exchange. After the window moves, the agent starts from the timeline entry for the last confirmed window when available. Topic searches leave timeline pages out. The agent finds them by searching with type `timeline`.
 
-The agent does not wait until its conversation is full. A Pressure Review starts in the background once 60% of the size that you chose is used, and you can go on talking. If the conversation reaches 80% first, a new message waits until the Review has ended. The next window opens with the timeline entry and the last turns word for word.
+The agent does not wait until its conversation is full. A Pressure Review starts in the background once 60% of the size that you chose is used, and you can go on talking. If the conversation reaches 80% first, a new message waits until the Review has ended. Both are in the recipe, as `v1PressureStartPercent` and `v1PressureHoldPercent`. The next window opens with the timeline entry and the last turns word for word.
 
 A Pressure Review changes core rules only. What belongs in topic notes goes on its timeline page under "For notes:", and Idle Review files it later.
 
