@@ -89,13 +89,17 @@
     "cache_ttl": {
       "kind": "word",
       "default": "5m"
+    },
+    "review_reasoning": {
+      "kind": "word",
+      "default": "off"
     }
   },
   "agent": {
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "7a4d50e126a9c68929d6df27330b8756204cba03d789c3ef6c673b2afbe92336"
+      "sha256": "3dd4ee9775ae1d14cee7ced52faf93583d681f09cfbe4d1cb0143884a7504425"
     },
     "model_bindings": {
       "codex": {
@@ -156,6 +160,14 @@
               "high": "high",
               "xhigh": "xhigh",
               "max": "max"
+            }
+          },
+          {
+            "at": "/agent/cacheTtl",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": "30m",
+              "1h": "30m"
             }
           },
           {
@@ -226,6 +238,14 @@
               "high": "high",
               "xhigh": "xhigh",
               "max": "max"
+            }
+          },
+          {
+            "at": "/agent/cacheTtl",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": "5m",
+              "1h": "1h"
             }
           },
           {
@@ -304,6 +324,14 @@
             }
           },
           {
+            "at": "/agent/cacheTtl",
+            "value": "parameters.cache_ttl",
+            "map": {
+              "5m": "30m",
+              "1h": "30m"
+            }
+          },
+          {
             "at": "/extensions/bundle-memory/config/nativeReview/cacheTtlMs",
             "value": "parameters.cache_ttl",
             "map": {
@@ -352,8 +380,12 @@
         "value": "parameters.max_stream"
       },
       {
-        "at": "/agent/cacheTtl",
-        "value": "parameters.cache_ttl"
+        "at": "/extensions/bundle-memory/config/nativeReview/carryReasoning",
+        "value": "parameters.review_reasoning",
+        "map": {
+          "off": false,
+          "on": true
+        }
       },
       {
         "at": "/mcpServers/shell/command",

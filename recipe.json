@@ -48,6 +48,7 @@
           "v1HoldTimeoutMs": 600000,
           "v1AutoStart": true,
           "v1PressureMaxAttempts": 2,
+          "carryReasoning": null,
           "cacheTtlMs": null,
           "cacheTtlMarginMs": null,
           "v1EarlyStartPercent": 50,

@@ -27,7 +27,7 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 | Part | What it is for |
 | --- | --- |
 | Connectome | The agent itself: Host, Agent Framework, Context Manager and Membrane, these four modified, and Chronicle, which keeps the conversation |
-| Bundle Memory with OKFy | An experimental memory extension. Bundle Memory is a working title. [How this agent remembers](docs/memory.md) |
+| Bundle Memory with OKFy | An experimental memory extension. Bundle Memory is a working title. [How this agent remembers](docs/memory.md), and [how an older agent moves here](docs/moving.md) |
 | Shell and Telegram | Connectors, off until you turn them on |
 | connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `kitchen` |
 | Bun 1.5 and Python 3.12 | What all of this runs on. On a Mac they come along and your own copies stay as they are. On Ubuntu they are added where they are missing |

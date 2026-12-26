@@ -46,7 +46,7 @@ def verify_seed():
 
 
 def check_review_timing():
-    """Keep the provider setting separate from Idle Review scheduling."""
+    """The cache lifetime of each route, and Idle Review scheduled by it."""
     agent = template["agent"]
     require(template["parameters"]["cache_ttl"]["default"] == "5m", "cache_ttl default")
     review = "/extensions/bundle-memory/config/nativeReview/"
@@ -59,11 +59,12 @@ def check_review_timing():
             require(matches == [{"at": pointer, "value": "parameters.cache_ttl", **options}],
                     name + " " + pointer)
 
-        check_slot("/agent/cacheTtl")
         if name == "claude":
+            check_slot("/agent/cacheTtl", map={"5m": "5m", "1h": "1h"})
             check_slot(review + "cacheTtlMs", map={"5m": 300000, "1h": 3600000})
             check_slot(review + "cacheTtlMarginMs", map={"5m": 30000, "1h": 900000})
         else:
+            check_slot("/agent/cacheTtl", map={"5m": "30m", "1h": "30m"})  # OpenAI's own lifetime, whatever the setting says
             check_slot(review + "cacheTtlMs", map={"5m": 1800000, "1h": 1800000})
             check_slot(review + "cacheTtlMarginMs", map={"5m": 300000, "1h": 300000})
 

@@ -16,6 +16,15 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Facts with an end date are checked.** A page whose `expires` date has passed is put before the agent when it is idle.
 - **Search finds more word forms**, in Ukrainian above all, and the agent and its reviews now search in the same way.
 - **The chat says when a message waits** for a Memory Review.
+- **A conversation too long for one request** is read in parts and then remembered, where it used to be left unreviewed.
+- **A review that was written counts.** What was reviewed is read from the memory's own history, so an interruption no longer costs a second review. If you put back an older copy of the memory, the agent reviews again what that copy lacks, and goes on.
+- **`/session new` starts with a clean memory of its own**, in a folder beside the first one. The old conversation and its memory stay, and `/session switch` brings them back. The new memory has no backup until you set one.
+- **An older agent can move here** with its conversation: [how](../../docs/moving.md).
+- **No separate process stands by for the memory's search.** It starts when it is needed, so a crash of it cannot leave the agent without its memory tools.
+- **A message that waited for a review is answered after a restart** too.
+- **A late review uses the agent's own model** if you named no other, or if the one you named cannot be used.
+- **With an OpenAI model the recipe says `cacheTtl: "30m"`**, which is how long OpenAI keeps a cached conversation by itself. Claude stays at `5m`, or `1h` if you chose it, and the value follows the model when you change it.
+- **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
 
 ## What changes for an agent you have
 
@@ -26,6 +35,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Your own edits.** A `core/` page that you change and commit becomes the agent's in its next window. What you have staged in Git stays staged.
 - **New timeline pages** of such a review have `pressure` in their name, where they had `full`. Old pages keep their names and are read as before.
 - **Your own copy of the recipe.** `maxReadCalls`, `maxRounds` and `maxCompactions` are no longer read, and the log says so at the start. Compaction is on unless you turn it off. `maxTokens` must be below 20% of `contextBudgetTokens`.
+- **The way back after `/session new`.** rc.6 does not start while a conversation with a memory of its own is selected. Switch to the first one before you go back.
 - **The way back.** Once rc.7 has written to the memory or the conversation, rc.6 may not be able to read them. Stop the agent and copy its folder first if you may want to go back.
 
 ## Files

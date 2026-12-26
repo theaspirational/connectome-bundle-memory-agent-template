@@ -4,12 +4,20 @@
     "display_name": {
       "kind": "title",
       "default": "Connectome agent"
+    },
+    "agent_name": {
+      "kind": "title",
+      "default": "Agent"
     }
   },
   "bindings": [
     {
       "at": "/name",
       "value": "parameters.display_name"
+    },
+    {
+      "at": "/agent/name",
+      "value": "parameters.agent_name"
     }
   ],
   "first_note": {
