@@ -18,7 +18,8 @@
       "intervalMinutes": 10
     },
     "strategy": {
-      "type": "bundle-memory"
+      "type": "bundle-memory",
+      "maxMessageTokens": 25000
     }
   },
   "extensions": {
@@ -31,18 +32,12 @@
         "dnaAlertKind": "bundle-dna-unavailable",
         "gitPublication": true,
         "readBeforeWrite": {
-          "enabled": true,
-          "maxQueryHits": 15,
-          "maxQueryTokens": 2000,
-          "maxShowChars": 32000
+          "enabled": true
         },
         "reviewInstructions": "- What must you know before you would think to search? Look for corrections, decisions, failures and successes worth repeating. For each, find the cue visible at the time, the next action and how to check it was done.\n- One incident can show a missing check. Add it only if the existing rule would still allow the mistake. Do not invent causes or turn one-off instructions into rules. A past approval grants no new authority.\n- Put a standing rule in the most specific core page now, in one or two lines: when to act, what to do, how to check, and any exception. Test it against the incident and a nearby case where it must not apply. Who said it, when and why goes into your timeline record. Set \"idle_work\": true, and Idle Review files that in a topic note.\n- A fact or decision goes to a topic page under notes/ where this pass writes one, and otherwise where the protocol above keeps it for Idle Review. A lesson you could not finish: name it and its source under Open in your timeline record and set \"idle_work\": true.\n- Start a topic page with the current answer in one or two sentences, then give the scope, how to check it and when it stops being true. Replace an outdated statement instead of keeping \"previously\" or a correction trail. End with a short source line: who said it and when, with a link to an existing record if known. Never guess its ID.\n- Routine events stay in history and in the timeline.\n- Never store secret values or private details memory does not need. Missing evidence means unknown.",
         "nativeReview": {
           "enabled": true,
           "reviewCeilingTokens": 1000000,
-          "lookupReserveTokens": 10000,
-          "suffixReserveTokens": 2048,
-          "startHeadroomTokens": 0,
           "idleDelayMs": 0,
           "v1Window": true,
           "v1HoldTimeoutMs": 600000,
@@ -54,7 +49,6 @@
           "v1EarlyStartPercent": 50,
           "v1EarlyIdleMs": 60000,
           "v1PressureStartPercent": 60,
-          "v1PressureHoldPercent": 80,
           "v1CarryTurnsPercent": 10,
           "v1Handoff": true,
           "v1HandoffWake": "hint",
