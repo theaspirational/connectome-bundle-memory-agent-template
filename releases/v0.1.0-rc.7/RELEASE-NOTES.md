@@ -6,7 +6,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 
 ## What is new
 
-- **You wait less for its memory.** When 60% of the conversation size you chose is used, the agent begins to sort the conversation into its memory in the background, and goes on answering. A message waits for that only when little more than one long reply still fits: from 135616 of the usual 160000 tokens. In rc.6 it waited at 70%, every time.
+- **You wait less for its memory.** When 60% of the conversation size you chose is used, the agent begins to sort the conversation into its memory in the background, and goes on answering. A message waits for that only when little more than one long reply still fits: from 135616 of the usual 160000 tokens. In rc.6 it waited at 70%, every time. With a small size, below about 65000, the two points lie close together, and a message can wait a little earlier than in rc.6.
 - **The conversation goes on word for word** after such a review: the next window opens with the timeline entry and the last turns.
 - **A review reads as much as it needs.** It no longer has a fixed number of searches, pages or rounds. When its room runs out, it sums up what it concluded and goes on.
 - **It can change one line of a page** instead of writing the page anew, and a reply that cannot be used is answered with the exact page, field and reason.
@@ -28,7 +28,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Long results of tools are bounded together.** One result was cut at 24000 characters. Now all results of one round take at most about 100000 characters (`maxMessageTokens: 25000`), so one round cannot fill the conversation.
 - **What is cut from a long result is no longer lost** when the agent has the shell. The whole result stays in a file that only your account can read, under `conversation/tool-results/` in the agent's folder. The agent can read the rest with a command. Past 200 MB the oldest files go.
 - **A long review keeps more of what it concluded** when it sums itself up: up to 16000 tokens, where it was 2000.
-- **The workspace module can be turned on** in your own copy of the recipe. The Host refuses a folder that reaches the agent's memory or its conversations. The recipe of the release leaves it off.
+- **The workspace module can be turned on** in your own copy of the recipe, with `true`: the agent then has file tools over two folders of its own, `workspace/input` and `workspace/output`. Kitchen takes no other folders there. The recipe of the release leaves it off.
 - **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
 
 ## What changes for an agent you have
@@ -39,7 +39,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Your own edits.** A `core/` page that you change and commit becomes the agent's in its next window. What you have staged in Git stays staged.
 - **New timeline pages** of such a review have `pressure` in their name, where they had `full`. Old pages keep their names and are read as before.
 - **Your own copy of the recipe.** `maxReadCalls`, `maxRounds`, `maxCompactions` and `v1IdleReview.maxShowChars` are no longer read, and the log says so at the start. Compaction is on unless you turn it off. A larger `maxTokens` makes a message wait earlier. With 60% as the start it must stay below 35% of `contextBudgetTokens`.
-- **The way back after `/session new`.** rc.6 does not start while a conversation with a memory of its own is selected. Switch to the first one before you go back.
+- **The way back after `/session new`.** rc.6 does not start while a conversation with a memory of its own is selected. Switch to the first one before you go back, and do not switch to a newer one there: rc.6 would open it over the first memory.
 - **The way back.** Once rc.7 has written to the memory or the conversation, rc.6 may not be able to read them. Stop the agent and copy its folder first if you may want to go back.
 
 ## Files
