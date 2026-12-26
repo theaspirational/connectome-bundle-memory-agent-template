@@ -59,7 +59,7 @@
       },
       "settings.context_max": {
         "label": "How much conversation to carry, in tokens",
-        "help": "This is the agent's own working room, not the model's limit. When 60% of it is full, or half of it and you pause, the agent sorts the conversation into its memory in the background, and you can go on talking. Only when 80% is full does your message wait for that. More room keeps more of the talk word for word and makes every message cost more, so stay well below the model's limit. 160000 is a good start.",
+        "help": "This is the agent's own working room, not the model's limit. At 60%, or at half when you pause, it sorts the conversation into its memory while you go on talking. Only at 80% does your message wait for that. More room keeps more word for word and makes each message cost more, so stay well below the model's limit. 160000 is a good start.",
         "default": "160000",
         "required": true,
         "validation": {

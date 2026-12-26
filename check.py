@@ -72,6 +72,7 @@ def check_questions():
     """The one-command release asks in setup.json's words; the Git form's own questions are to say the same."""
     asked = json.loads((root / "setup.json").read_text())["install"]["prompts"]
     for key, prompt in template["install"]["prompts"].items():
+        require(all(len(each["help"]) <= 400 for each in (prompt, asked[key])), "the length of the help of " + key)  # connectome-kitchen takes no more
         require(key == "name" or (prompt["label"] == asked[key]["label"] and prompt["help"].startswith(asked[key]["help"])),
                 "the words of " + key)
 
