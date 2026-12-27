@@ -504,7 +504,7 @@
       "settings.effort": {
         "label": "Reasoning effort",
         "help": "How long the model thinks before it answers. More is slower and costs more.",
-        "default": "high",
+        "default": "medium",
         "choices": [
           "default",
           "none",

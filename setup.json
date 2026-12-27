@@ -78,7 +78,7 @@
       "settings.effort": {
         "label": "Reasoning effort",
         "help": "How long the model thinks before it answers. More is slower and costs more.",
-        "default": "high",
+        "default": "medium",
         "choices": [
           "default",
           "none",
@@ -93,13 +93,13 @@
       "git.name": {
         "label": "Author name in the memory's history",
         "help": "The agent keeps its memory as files with a Git history. This name stands on every change.",
-        "default": "Connectome agent",
+        "default": "{title} agent",
         "required": true
       },
       "git.email": {
         "label": "Author email in the memory's history",
         "help": "It stands on every change too. It does not have to be a real address.",
-        "default": "agent@connectome.invalid",
+        "default": "{name}@agent.noreply",
         "required": true
       }
     }
