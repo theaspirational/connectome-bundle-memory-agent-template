@@ -61,7 +61,10 @@ In the chat, `/detach` leaves and the agent keeps running. If the chat closes ri
 
 - **To change its settings, or turn Shell or Telegram on or off,** run the install command again.
 - **To update it,** run the install command of the newer release. It shows what would change and asks. Memory, conversation and settings stay.
-- **To delete it,** stop it and delete its folder.
+- **To delete it** with its memory, conversation and keys: `~/.local/bin/kitchen delete mac`.
+- **To remove everything,** every agent of your account, kitchen and Connectome: `~/.local/bin/kitchen uninstall`.
+
+Both show first what would go and what of a memory is in no backup, and delete nothing before you type the name. A copy of the memory in a Git repository on a server stays there.
 
 An agent from v0.1.0-rc.5 or earlier can be updated the same way. It stays where it was installed, with its settings in `~/bundle-memory`.
 

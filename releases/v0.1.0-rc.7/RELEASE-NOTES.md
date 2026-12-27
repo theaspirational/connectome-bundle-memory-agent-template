@@ -30,6 +30,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **A long review keeps more of what it concluded** when it sums itself up: up to 16000 tokens, where it was 2000.
 - **The workspace module can be turned on** in your own copy of the recipe, with `true`: the agent then has file tools over two folders of its own, `workspace/input` and `workspace/output`. Kitchen takes no other folders there. The recipe of the release leaves it off.
 - **An update that was cut off can be finished.** If the terminal closed while the new release was starting, the agent ran but could stay down after the next reboot. Running the installer again, or `kitchen start`, sets that right.
+- **An agent can be deleted without a trace.** `kitchen delete NAME` deletes one agent with its memory, conversation, keys and background service. `kitchen uninstall` deletes every agent of your account, kitchen and Connectome. Both show first what would go, what stays, and what of a memory is in no backup, and ask you to type the name. A copy of the memory on a server is not touched. Until now you had to stop the agent and delete its folder yourself.
 - **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
 
 ## What changes for an agent you have
