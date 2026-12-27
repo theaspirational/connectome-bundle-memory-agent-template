@@ -29,6 +29,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **What is cut from a long result is no longer lost** when the agent has the shell. The whole result stays in a file that only your account can read, under `conversation/tool-results/` in the agent's folder. The agent can read the rest with a command. Past 200 MB the oldest files go.
 - **A long review keeps more of what it concluded** when it sums itself up: up to 16000 tokens, where it was 2000.
 - **The workspace module can be turned on** in your own copy of the recipe, with `true`: the agent then has file tools over two folders of its own, `workspace/input` and `workspace/output`. Kitchen takes no other folders there. The recipe of the release leaves it off.
+- **An update that was cut off can be finished.** If the terminal closed while the new release was starting, the agent ran but could stay down after the next reboot. Running the installer again, or `kitchen start`, sets that right.
 - **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
 
 ## What changes for an agent you have

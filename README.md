@@ -88,7 +88,7 @@ To make your own version, copy this repository and change
 
 Everything is pinned by commit and SHA-256, so that whoever installs your version gets what you tested. connectome-kitchen checks each part before it uses it, never overwrites an agent's memory, and keeps credentials out of the settings and the logs. [Making your own template](https://github.com/theaspirational/connectome-kitchen#make-your-own-template) has the steps.
 
-`template.yaml` and `sources.json` in this repository are the Git-based form, which builds the agent on your computer. The one-command release ships the same agent already built. [The Git-based form](docs/git-form.md) lists its sources and checksums.
+`template.yaml` and `sources.json` in this repository are the Git-based form, which builds the agent on your computer. It does not build at this commit: its pins are still those of rc.4, and move when rc.7 is released. The one-command release ships the same agent already built. [The Git-based form](docs/git-form.md) lists its sources and checksums.
 
 ## What was tested, and what not
 

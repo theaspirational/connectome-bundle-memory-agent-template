@@ -96,6 +96,17 @@ def check_context_size():
     require(size["max"] <= native["reviewCeilingTokens"], "a Review of the largest conversation size")
 
 
+def check_docs():
+    """The digests that docs/git-form.md lists, and that it and the README say so while the pins are of an older release than the recipe."""
+    text = (root / "docs/git-form.md").read_text()
+    for pin in inputs():
+        require(f"| `{pin['input']}` | `{pin['sha256']}` |" in text, "docs/git-form.md: " + pin["input"])
+    behind = VERSION != max((d.name for d in (root / "releases").iterdir()), key=lambda name: int(name.rsplit(".", 1)[1]))
+    for name, words in (("docs/git-form.md", text), ("README.md", (root / "README.md").read_text())):
+        require(("does not build at this commit" in words) == behind, name + ": whether the Git form builds")
+    return behind
+
+
 def check_prerequisites():
     """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
@@ -252,6 +263,7 @@ def main():
     check_questions()
     check_context_size()
     check_review_timing()
+    behind = check_docs()
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
     extension = recipe["extensions"]["bundle-memory"]
@@ -330,6 +342,8 @@ def main():
     if args.release:
         check_download(archive, release_base + VERSION + "/" + archive, expected[archive], failed)
     print("Seed, recipe, Host Git pin, release file list and system prerequisites verified.")
+    if behind:
+        print("The Git form does not build at this commit: its pins are of", VERSION + ", and recipe.json is newer.")
     for name in sorted(missing):
         print("Missing HTTPS input", name)
     for problem in failed:
@@ -337,7 +351,7 @@ def main():
     unavailable = check_public_sources() if args.release else []
     for name in unavailable:
         print("Public source unavailable", name)
-    return 1 if missing or failed or unavailable else 0
+    return 1 if missing or failed or unavailable or (behind and args.release) else 0
 
 
 if __name__ == "__main__":
