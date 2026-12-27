@@ -133,12 +133,6 @@
           "gpt-*"
         ],
         "secrets": [],
-        "agent_clis": {
-          "codex": {
-            "source": "system",
-            "min_version": "0.177.4"
-          }
-        },
         "params": {
           "codex": {
             "fastMode": false

@@ -107,13 +107,6 @@
     "install": "https://bun.com",
     "basis": "The offline service and its connectors use the system Bun runtime."
   },
-  "codex": {
-    "prerequisite": "system, local Codex subscription route only",
-    "min_version": "0.177.4",
-    "install": "https://github.com/openai/codex",
-    "npm": "@openai/codex",
-    "basis": "the Codex CLI rc.1 and rc.2 shipped; the Host starts `codex app-server --listen stdio://` and names no version"
-  },
   "python": {
     "prerequisite": "system",
     "min_version": "3.12.0",

@@ -108,7 +108,7 @@ def check_docs():
 
 
 def check_prerequisites():
-    """Node, Bun, Python and the Codex CLI are the machine's own: minimum versions, not shipped inputs."""
+    """Node, Bun and Python are the machine's own: minimum versions, not shipped inputs."""
     pins = template["pins"]
     for name in ("node", "bun"):
         require(pins[name] == {"min_version": sources[name]["min_version"]}, "system " + name)
@@ -126,13 +126,8 @@ def check_prerequisites():
         base = "/opt/connectome/store/sha256/" + ext["package"]["tree_sha256"] + "/"
         require(ext["command"] == base + sources[name]["launcher"]["path"], name + " launcher")
         require(ext["script"].startswith(base), name + " script")
-    for binding in template["agent"]["model_bindings"].values():
-        clis = binding.get("agent_clis", {})
-        require(all(cli == {"source": "system", "min_version": sources[name]["min_version"]}
-                    for name, cli in clis.items()), "system Codex CLI")
-        # Only the local Codex subscription route runs a Codex CLI; Claude and the Gate need none.
-        local_codex = binding["provider"] == "openai-codex" and "CODEX_GATE_TOKEN" not in binding["secrets"]
-        require(local_codex == ("codex" in clis), "Codex CLI only for the local Codex route")
+    # The Host signs in to a ChatGPT subscription itself.
+    require(not any("agent_clis" in binding for binding in template["agent"]["model_bindings"].values()), "no Codex CLI")
 
 
 def inputs():
