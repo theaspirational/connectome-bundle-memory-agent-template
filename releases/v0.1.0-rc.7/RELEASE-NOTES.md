@@ -16,6 +16,9 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Facts with an end date are checked.** A page whose `expires` date has passed is put before the agent when it is idle.
 - **Search finds more word forms**, in Ukrainian above all, and the agent and its reviews now search in the same way.
 - **Search results can be read.** Each has the note's title and its text around the match, in whole words, with `…` where the note goes on. Until now it could hold nothing but the page's technical fields, cut in the middle of a word: the search read its budget of tokens as a number of characters.
+- **Search results say how fresh they are**: when the note was last checked, and until when it holds, where the note says so.
+- **It can open one section of a long note** instead of the whole of it.
+- **A late review can bring a note up to date.** When a missed stretch of conversation says otherwise than a note, the agent compares when each became so. If the stretch is later, it adds what changed right after the older statement, with the date. It used to leave the note as it was, sometimes for good. Nothing is taken away then: the next idle time makes one statement of the two.
 - **The agent knows which search to use when.** Its timeline tool is called `memory--timeline`, beside its other memory tools, and serves what happened between two dates. Its text filter is called `contains`, since it looks for exactly that text. `okfy_query` with type `timeline` serves what happened at a time it does not know. Each says when to use the other, and a search that finds nothing says to try the language the notes are written in.
 - **The chat says when a message waits** for a Memory Review.
 - **A conversation too long for one request** is read in parts and then remembered, where it used to be left unreviewed.
