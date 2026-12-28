@@ -78,10 +78,11 @@ On a Mac, windows may then ask whether Connectome may read your music, photos or
 
 A new agent looks after itself: it can change its own settings and connectors, for example Telegram's, add connectors, take them away, and restart itself. The installer shows this as one ticked line, "Its own settings and connectors". A connector is a program, so with this on the agent can start programs on this computer with everything your account can do, also when Shell is off. Shell off then means only that it has no terminal ready to use.
 
-- **What it changes stays** after a restart and an update. Your own settings in `agent.yaml` are not touched, and are what it goes back to.
-- **A change that does not work does not cost you the agent.** A connector that does not come up with new settings goes back to those that worked, and an entry that cannot be used is left out at the start.
-- **Its memory keeps its own way.** The agent cannot replace the memory's own connector, or set up a connector on its memory's folder or on the record of the conversation. A program that it starts runs as you, though, so like a command in Shell it could still touch those files.
-- **Text that it reads can try to talk it into something.** A web page or a message can ask it to add a connector. Nothing technical stops an agent that is persuaded. If it reads much that others wrote, turn this and Shell off, or give it an account of its own on the computer.
+- **What it changes stays** after a restart and an update, and wins over your own settings in `agent.yaml` until the agent takes it back or you turn this off. So if a setting that you change seems to do nothing, ask the agent whether it has set its own.
+- **You are not told of each change.** Ask the agent, or look into two files in its folder: `conversation/own-connectors.json` and `conversation/own-settings/own.json`.
+- **A connector that does not start or connect with new settings goes back** to those that worked, and an entry that cannot be used is left out at the start. A change that connects but is wrong in another way, such as another user ID for Telegram, stays. The chat on this computer goes on in any case, and with the tick taken away your own settings are back.
+- **Its memory keeps its own way.** The agent cannot replace the memory's own connector, and a connector that names the memory's folder or the record of the conversation is refused. That keeps it from a mistake, no more: a program that it starts runs as you, so like a command in Shell it can reach those files.
+- **Text that it reads can try to talk it into something.** A web page or a message can ask it to add a connector. The agent is told not to take orders from what it reads, but nothing technical stops it when it is persuaded, and nobody is asked. If it reads much that others wrote, turn this and Shell off, or give it an account of its own on the computer.
 
 To turn it off, run the install command again and take the tick away. What the agent had set and added stays in its folder, and is used again if you turn it on. An agent you have is asked about once, when it is updated.
 
