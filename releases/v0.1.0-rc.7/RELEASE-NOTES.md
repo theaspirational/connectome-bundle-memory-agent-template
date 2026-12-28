@@ -15,6 +15,8 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **The timeline is in the agent's own words**, in the first person and only with what it knew then.
 - **Facts with an end date are checked.** A page whose `expires` date has passed is put before the agent when it is idle.
 - **Search finds more word forms**, in Ukrainian above all, and the agent and its reviews now search in the same way.
+- **Search results can be read.** Each has the note's title and its text around the match, in whole words, with `…` where the note goes on. Until now it could hold nothing but the page's technical fields, cut in the middle of a word: the search read its budget of tokens as a number of characters.
+- **The agent knows which search to use when.** Its timeline tool is called `memory--timeline`, beside its other memory tools, and serves what happened between two dates. Its text filter is called `contains`, since it looks for exactly that text. `okfy_query` with type `timeline` serves what happened at a time it does not know. Each says when to use the other, and a search that finds nothing says to try the language the notes are written in.
 - **The chat says when a message waits** for a Memory Review.
 - **A conversation too long for one request** is read in parts and then remembered, where it used to be left unreviewed.
 - **A review that was written counts.** What was reviewed is read from the memory's own history, so an interruption no longer costs a second review. If you put back an older copy of the memory, the agent reviews again what that copy lacks, and goes on.
@@ -41,6 +43,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Nothing to do for most.** Its memory, conversation, name and settings stay. The new instructions for its memory come with the release. Its own rules in `dna` are not touched.
 - **Its next reviews start at other moments**: in the background from 60%, and before an answer only when little more than one long reply still fits.
 - **A review before a full window** writes the timeline and rules only. Facts for topic notes wait on its timeline page, and the agent files them when it is idle.
+- **Its rule about searching stays as it was.** An update never writes into the memory of an agent you have, so its `core/memory/recall.md` still says to search the timeline with type `timeline` for what happened in a period. The new descriptions of the tools say what serves what. To have the rule right as well, ask the agent to change it, or copy the text of [the new page](../../seed/core/memory/recall.md) into its own and commit it.
 - **Your own edits.** A `core/` page that you change and commit becomes the agent's in its next window. What you have staged in Git stays staged.
 - **New timeline pages** of such a review have `pressure` in their name, where they had `full`. Old pages keep their names and are read as before.
 - **Your own copy of the recipe.** `maxReadCalls`, `maxRounds`, `maxCompactions` and `v1IdleReview.maxShowChars` are no longer read, and the log says so at the start. Compaction is on unless you turn it off. A larger `maxTokens` makes a message wait earlier. With 60% as the start it must stay below 35% of `contextBudgetTokens`.
