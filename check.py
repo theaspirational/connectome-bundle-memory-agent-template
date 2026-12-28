@@ -78,6 +78,17 @@ def check_questions():
                 "the words of " + key)
 
 
+def check_self_manage():
+    """A new agent may change its own settings and connectors. One from before the setting may not until its person says so."""
+    require(template["parameters"]["self_manage"] == {"kind": "toggle", "default": "off"}, "self_manage of an agent without it")
+    for form in (template, json.loads((root / "setup.json").read_text())):
+        prompt = form["install"]["prompts"]["settings.self_manage"]
+        require(prompt["default"] == "on" and "required" not in prompt and "also when Shell is off" in prompt["help"], "the question about self_manage")
+    slots = {slot["at"]: slot.get("map") for slot in template["agent"]["bindings"] if slot["value"] == "parameters.self_manage"}
+    require(slots == {"/modules/mcplAdmin": {"off": False, "on": True}, "/modules/selfRestart": {"off": False, "on": True},
+                      "/ownSettings": {"off": "read", "on": "all"}}, "what self_manage turns on")
+
+
 def check_context_size():
     """The Host has to take every conversation size that is offered. A message waits for a Review where the size leaves only
     the longest reply and 5% (v1OrdinaryAdmissionCap in the extension's review-room.ts), and both starts of a Review have to
@@ -256,6 +267,7 @@ def main():
     verify_seed()
     check_prerequisites()
     check_questions()
+    check_self_manage()
     check_context_size()
     check_review_timing()
     behind = check_docs()

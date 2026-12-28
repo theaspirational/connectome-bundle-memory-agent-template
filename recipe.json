@@ -85,6 +85,7 @@
       }
     }
   },
+  "ownSettings": null,
   "modules": {
     "workspace": false,
     "history": true,
@@ -98,12 +99,12 @@
     "subagents": false,
     "lessons": false,
     "retrieval": false,
-    "mcplAdmin": false,
+    "mcplAdmin": null,
     "identity": false,
     "fleet": false,
     "webui": false,
     "ttsRelay": false,
-    "selfRestart": false
+    "selfRestart": null
   },
   "mcpServers": {
     "memory": {
@@ -156,13 +157,17 @@
       "enabledFeatureSets": [
         "telegram.messaging",
         "telegram.streaming",
-        "telegram.media"
+        "telegram.media",
+        "telegram.typing",
+        "telegram.reactions",
+        "telegram.uploads"
       ],
       "env": {
         "TELEGRAM_BOT_TOKEN_FILE": "${TELEGRAM_BOT_TOKEN_FILE}",
         "TELEGRAM_ALLOWED_CHAT_IDS": null,
         "TELEGRAM_ALLOWED_USER_IDS": null,
-        "TELEGRAM_STATE_FILE": null
+        "TELEGRAM_STATE_FILE": null,
+        "TELEGRAM_UPLOAD_ROOT": null
       }
     }
   }

@@ -59,7 +59,7 @@ For an agent called Mac:
 
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
-- **To change its settings, or turn Shell or Telegram on or off,** run the install command again.
+- **To change its settings, or turn on or off Shell, Telegram or what the agent may change by itself,** run the install command again.
 - **To update it,** run the install command of the newer release. It shows what would change and asks. Memory, conversation and settings stay.
 - **To delete it** with its memory, conversation and keys: `~/.local/bin/kitchen delete mac`.
 - **To remove everything,** every agent of your account, kitchen and Connectome: `~/.local/bin/kitchen uninstall`.
@@ -70,9 +70,20 @@ An agent from v0.1.0-rc.5 or earlier can be updated the same way. It stays where
 
 ### Before you turn on Shell
 
-With Shell the agent can run commands with everything your account can do: read and change your files, start programs, use what you are signed in to. That is why it is off. If you want an agent with Shell kept apart from your own files, install it in a separate account on the computer. If that account cannot use `sudo`, run the install command in an administrator's account first, with `install --prepare` at its end.
+With Shell the agent can run commands with everything your account can do: read and change your files, start programs, use what you are signed in to. It is off until you turn it on. If you want an agent kept apart from your own files, install it in a separate account on the computer. If that account cannot use `sudo`, run the install command in an administrator's account first, with `install --prepare` at its end.
 
 On a Mac, windows may then ask whether Connectome may read your music, photos or other folders, because a command that the agent ran touched them. Don't Allow is fine: the agent works without them. If you never want to be asked, leave Shell off.
+
+### What the agent may change by itself
+
+A new agent looks after itself: it can change its own settings and connectors, for example Telegram's, add connectors, take them away, and restart itself. The installer shows this as one ticked line, "Its own settings and connectors". A connector is a program, so with this on the agent can start programs on this computer with everything your account can do, also when Shell is off. Shell off then means only that it has no terminal ready to use.
+
+- **What it changes stays** after a restart and an update. Your own settings in `agent.yaml` are not touched, and are what it goes back to.
+- **A change that does not work does not cost you the agent.** A connector that does not come up with new settings goes back to those that worked, and an entry that cannot be used is left out at the start.
+- **Its memory keeps its own way.** The agent cannot replace the memory's own connector, or set up a connector on its memory's folder or on the record of the conversation. A program that it starts runs as you, though, so like a command in Shell it could still touch those files.
+- **Text that it reads can try to talk it into something.** A web page or a message can ask it to add a connector. Nothing technical stops an agent that is persuaded. If it reads much that others wrote, turn this and Shell off, or give it an account of its own on the computer.
+
+To turn it off, run the install command again and take the tick away. What the agent had set and added stays in its folder, and is used again if you turn it on. An agent you have is asked about once, when it is updated.
 
 Your model provider receives the conversation, and parts of the memory with it.
 

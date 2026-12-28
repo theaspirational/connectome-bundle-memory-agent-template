@@ -53,7 +53,7 @@
       },
       "settings.shell": {
         "label": "Shell",
-        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Leave Shell off to try the agent first. To turn it on later, run the install command again.",
+        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on later, run the install command again.",
         "default": "off",
         "choices": [
           "off",
@@ -64,6 +64,15 @@
         "label": "Your Telegram user ID, a number",
         "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID.",
         "default": "off"
+      },
+      "settings.self_manage": {
+        "label": "Its own settings and connectors",
+        "help": "Lets the agent change its own settings and connectors, add new ones and restart itself, so that it can help itself. A connector is a program, so the agent can then start programs on this computer with everything your account can do, also when Shell is off. To turn it off later, run the install command again.",
+        "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
       },
       "settings.context_max": {
         "label": "How much conversation to carry, in tokens",
