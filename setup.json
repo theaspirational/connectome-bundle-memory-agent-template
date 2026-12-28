@@ -67,7 +67,7 @@
       },
       "settings.self_manage": {
         "label": "Its own settings and connectors",
-        "help": "Lets the agent change its own settings and connectors, add new ones and restart itself, so that it can help itself. A connector is a program, so the agent can then start programs on this computer with everything your account can do, also when Shell is off, and text that it reads could try to talk it into that. To turn it off later, run the install command again.",
+        "help": "Lets the agent change its own settings and connectors, add new ones and restart itself. A connector is a program, so the agent can then start programs on this computer with everything your account can do, also when Shell is off, and text that it reads could try to talk it into that. To turn it off later, run the install command again.",
         "default": "on",
         "choices": [
           "off",
