@@ -89,6 +89,20 @@ def check_self_manage():
                       "/ownSettings": {"off": "read", "on": "all"}}, "what self_manage turns on")
 
 
+def check_web():
+    """The Web UI: off until its person turns it on, on this computer only, and with the password by its name."""
+    parameters = template["parameters"]
+    require(parameters["web"] == {"kind": "toggle", "module": "webui", "default": "off"}, "web")
+    require(parameters["web_host"] == {"kind": "word", "default": "127.0.0.1"} and parameters["web_port"]["kind"] == "port", "web_host and web_port")
+    for form in (template, json.loads((root / "setup.json").read_text())):
+        require(form["install"]["prompts"]["settings.web"]["default"] == "off", "the question about web")
+    secret = template["module_secrets"]["webui"]
+    require(recipe["modules"]["webui"] == {"host": None, "port": None, "basicAuth": {
+        "username": secret["username"], "password": "${" + secret["password"] + "}"}}, "the recipe's Web UI")
+    require({slot["at"]: slot["value"] for slot in template["agent"]["bindings"] if slot["at"].startswith("/modules/webui")} ==
+            {"/modules/webui/host": "parameters.web_host", "/modules/webui/port": "parameters.web_port"}, "what binds the Web UI")
+
+
 def check_context_size():
     """The Host has to take every conversation size that is offered. A message waits for a Review where the size leaves only
     the longest reply and 5% (v1OrdinaryAdmissionCap in the extension's review-room.ts), and both starts of a Review have to
@@ -268,6 +282,7 @@ def main():
     check_prerequisites()
     check_questions()
     check_self_manage()
+    check_web()
     check_context_size()
     check_review_timing()
     behind = check_docs()
