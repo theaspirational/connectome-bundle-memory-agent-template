@@ -39,7 +39,7 @@ They are in `agent.yaml` in the agent's folder. After a change, run the install 
 The password is beside the agent's other keys in the file under `secrets`, as `WEBUI_PASSWORD`. To have one of your own, for an agent called Mac:
 
 1. Stop the agent: `~/.local/bin/kitchen stop mac`
-2. Write the password there. It has 8 characters or more and is no word from the agent's settings, like its name.
+2. Write the password there. It has 8 characters or more, only letters, digits, spaces and hyphens, and is no word from the agent's settings, like its name.
 3. Delete the copies of the old one: `rm ~/connectome/mac/system/program/mac/builds/*/secrets.env`
 4. Start the agent, which makes that file anew: `~/.local/bin/kitchen start mac`
 
