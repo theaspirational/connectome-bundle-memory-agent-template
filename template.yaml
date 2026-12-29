@@ -97,13 +97,17 @@
     "review_reasoning": {
       "kind": "word",
       "default": "off"
+    },
+    "facts": {
+      "kind": "word",
+      "default": "off"
     }
   },
   "agent": {
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "752f3eee3023b015dcdddc3f3af5fbc80ccd01f235bc267744b8979cf99386a1"
+      "sha256": "c3fe1f21118091f7ee6b6ab0edc34db494326a7a5a0300d7bb044c47e1b89cbb"
     },
     "model_bindings": {
       "codex": {
@@ -380,6 +384,14 @@
       {
         "at": "/extensions/bundle-memory/config/nativeReview/carryReasoning",
         "value": "parameters.review_reasoning",
+        "map": {
+          "off": false,
+          "on": true
+        }
+      },
+      {
+        "at": "/extensions/bundle-memory/config/facts",
+        "value": "parameters.facts",
         "map": {
           "off": false,
           "on": true
