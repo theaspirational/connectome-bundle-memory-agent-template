@@ -476,8 +476,8 @@
       ],
       "seed": {
         "input": "seed.bundle",
-        "sha256": "1db90b6ebc7e436b9009570c5862cc396ef151c2a07858e8fd1845e27d36cf61",
-        "commit": "251588ab7d8cb5e520d563dbc9365852f8ee4200"
+        "sha256": "75b328b46800d789b5cdae024587b5cf119371fce14bb780fd3203a14f69424c",
+        "commit": "560f1e995d88fc027b5f2c0962b5a132e2d159d6"
       },
       "init": {
         "okfy": {
