@@ -74,6 +74,15 @@
           "on"
         ]
       },
+      "settings.web": {
+        "label": "Web UI",
+        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
       "settings.context_max": {
         "label": "How much conversation to carry, in tokens",
         "help": "This is the agent's own working room, not the model's limit. At 60%, or at half when you pause, it sorts the conversation into its memory while you go on talking. Your message waits for that only when little more than one long reply still fits. More room keeps more word for word and makes each message cost more, so stay well below the model's limit. 160000 is a good start.",

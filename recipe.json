@@ -102,7 +102,14 @@
     "mcplAdmin": null,
     "identity": false,
     "fleet": false,
-    "webui": false,
+    "webui": {
+      "host": null,
+      "port": null,
+      "basicAuth": {
+        "username": "admin",
+        "password": "${WEBUI_PASSWORD}"
+      }
+    },
     "ttsRelay": false,
     "selfRestart": null
   },

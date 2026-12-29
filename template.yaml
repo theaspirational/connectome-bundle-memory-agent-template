@@ -78,6 +78,19 @@
       "kind": "toggle",
       "default": "off"
     },
+    "web": {
+      "kind": "toggle",
+      "module": "webui",
+      "default": "off"
+    },
+    "web_host": {
+      "kind": "word",
+      "default": "127.0.0.1"
+    },
+    "web_port": {
+      "kind": "port",
+      "default": "7340"
+    },
     "context_max": {
       "kind": "integer",
       "default": "160000"
@@ -103,7 +116,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "752f3eee3023b015dcdddc3f3af5fbc80ccd01f235bc267744b8979cf99386a1"
+      "sha256": "48fa2d52e79093fbf64b460dc3eb9332ea28b0301414a5a8564ac44418fbd510"
     },
     "model_bindings": {
       "codex": {
@@ -442,6 +455,14 @@
         "at": "/mcpServers/telegram/env/TELEGRAM_UPLOAD_ROOT",
         "value": "paths.data_dir",
         "folder": "telegram-files"
+      },
+      {
+        "at": "/modules/webui/host",
+        "value": "parameters.web_host"
+      },
+      {
+        "at": "/modules/webui/port",
+        "value": "parameters.web_port"
       }
     ]
   },
@@ -571,6 +592,15 @@
           "off",
           "on"
         ]
+      },
+      "settings.web": {
+        "label": "Web UI",
+        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
       }
     },
     "chat": true
@@ -583,6 +613,12 @@
           "env": "TELEGRAM_BOT_TOKEN_FILE"
         }
       ]
+    }
+  },
+  "module_secrets": {
+    "webui": {
+      "username": "admin",
+      "password": "WEBUI_PASSWORD"
     }
   }
 }
