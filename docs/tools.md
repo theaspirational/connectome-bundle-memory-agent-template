@@ -33,7 +33,7 @@ The memory belongs to one agent. Only its conversation is reviewed and only its 
 - **A fork** (`subagent--fork`) is a copy of the agent at that moment, with the same rules and the same conversation. It goes its own way, reports and ends.
 - **A reader** (Quiet chats) is a fork as well, for one look into a chat that the agent does not want to be disturbed by. It has only the tools for its report.
 
-None of them stops at the end of its room. Old results of tools are left out first, then the older messages become one summary, and the task stays word for word. That begins at 80% of the room that the agent has for its conversation, about 115,000 tokens with the settings of the installer. A fork starts with the agent's conversation, so where that is nearly as long already, it goes on until just under the whole room. Until then its requests begin exactly like the agent's, and the provider can take that part from its cache.
+None of them stops at the end of its room. Old results of tools are left out first, then the older messages become one summary, and the task stays word for word. That begins at the agent's own soft limit (`context_soft_limit`, see [memory.md](memory.md)), and no request goes past its hard limit. A fork starts with the agent's conversation, so where that is nearly as long already, it goes on until just under the hard limit. Until then its requests begin exactly like the agent's, and the provider can take that part from its cache.
 
 ## What is not on the list
 

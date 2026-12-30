@@ -859,7 +859,10 @@
           "no",
           "yes"
         ],
-        "alone": true
+        "alone": true,
+        "validation": {
+          "model": true
+        }
       },
       "settings.shell": {
         "label": "Shell: commands on this computer",
