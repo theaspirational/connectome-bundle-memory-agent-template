@@ -864,24 +864,45 @@
           "model": true
         }
       },
-      "settings.shell": {
-        "label": "Shell: commands on this computer",
-        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on later, run the install command again.",
+      "settings.telegram_owner": {
+        "label": "Your Telegram user ID, a number",
+        "menu": "connectors",
+        "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID. Without Telegram, leave it at off.",
+        "default": "off"
+      },
+      "settings.web": {
+        "label": "Web UI: a page in your browser",
+        "menu": "connectors",
+        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
+        "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.identity": {
+        "label": "Identity: signs in at servers that know Connectome agents",
+        "menu": "connectors",
+        "help": "Gives the agent a key of its own, kept in its folder. With an invitation from whoever runs the identity server (id.animalabs.ai) it can prove who it is to services there. Without an invitation it does nothing.",
         "default": "off",
         "choices": [
           "off",
           "on"
         ]
       },
-      "settings.telegram_owner": {
-        "label": "Your Telegram user ID, a number",
-        "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID. Without Telegram, leave it at off.",
-        "default": "off"
+      "settings.shell": {
+        "label": "Shell: commands on this computer",
+        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on or off later, run the install command again.",
+        "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
       },
       "settings.files": {
         "label": "Files: a folder of its own",
         "help": "Lets the agent keep files in one folder, conversation/files in its own folder, and read, write and search them there. With these tools it reaches nothing else, but for its own settings where you let it change those. You can put files there for it, and take what it made.",
-        "default": "off",
+        "default": "on",
         "choices": [
           "off",
           "on"
@@ -890,7 +911,7 @@
       "settings.web_pages": {
         "label": "Web pages: reads a page by its address",
         "help": "Lets the agent open an address and read the page as text, or ask the model a question about a page. It has no search engine. What a page says could try to talk the agent into something.",
-        "default": "off",
+        "default": "on",
         "choices": [
           "off",
           "on"
@@ -899,7 +920,7 @@
       "settings.code": {
         "label": "Code: small scripts that call its other tools",
         "help": "Lets the agent write a short script that calls its tools many times in one step, which is faster and cheaper for long chores. The script runs in a closed box: no files, no network and no programs, only the tools that the agent has anyway. This is not Shell.",
-        "default": "off",
+        "default": "on",
         "choices": [
           "off",
           "on"
@@ -908,7 +929,7 @@
       "settings.subagents": {
         "label": "Subagents: helpers for one task each",
         "help": "Lets the agent send off helpers, each with a task and a conversation of its own, and go on meanwhile. A helper has the agent's tools. It can search and read the memory and never changes it. Each one uses your model's limits beside the agent.",
-        "default": "off",
+        "default": "on",
         "choices": [
           "off",
           "on"
@@ -977,15 +998,6 @@
           "on"
         ]
       },
-      "settings.identity": {
-        "label": "Identity: signs in at servers that know Connectome agents",
-        "help": "Gives the agent a key of its own, kept in its folder. With an invitation from whoever runs the identity server (id.animalabs.ai) it can prove who it is to services there. Without an invitation it does nothing.",
-        "default": "off",
-        "choices": [
-          "off",
-          "on"
-        ]
-      },
       "settings.reminders": {
         "label": "Reminders: wakes by itself",
         "help": "Lets the agent set reminders for itself and for you, and look every four hours whether something is due. The agent can change how often. Without this it only answers when somebody writes.",
@@ -1011,16 +1023,8 @@
         "choices": [
           "off",
           "on"
-        ]
-      },
-      "settings.web": {
-        "label": "Web UI: a page in your browser",
-        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
-        "default": "off",
-        "choices": [
-          "off",
-          "on"
-        ]
+        ],
+        "askOnUpdate": true
       }
     },
     "chat": true

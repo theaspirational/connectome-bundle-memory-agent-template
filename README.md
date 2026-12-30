@@ -28,8 +28,8 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 | --- | --- |
 | Connectome | The agent itself: Host, Agent Framework, Context Manager and Membrane, these four modified, and Chronicle, which keeps the conversation |
 | Bundle Memory with OKFy | An experimental memory extension. Bundle Memory is a working title. [How this agent remembers](docs/memory.md), and [how an older agent moves here](docs/moving.md) |
-| Shell and Telegram | Connectors, off until you turn them on |
-| Web UI | A page for your browser with everything of the agent, off until you turn it on. [What it does](docs/web-ui.md) |
+| Shell and Telegram | Commands on this computer, ticked in the installer until you take the tick away, and chats with the agent in Telegram, off until you turn them on |
+| Web UI | A page for your browser with everything of the agent, ticked in the installer. [What it does](docs/web-ui.md) |
 | connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `connectome` |
 | Bun 1.5 and Python 3.12 | What all of this runs on. On a Mac they come along and your own copies stay as they are. On Ubuntu they are added where they are missing |
 
@@ -60,8 +60,8 @@ For an agent called Mac:
 
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
-- **To use it in your browser,** turn on its Web UI. `~/.local/bin/connectome web mac` opens the page and shows its login and password. [More about it](docs/web-ui.md).
-- **To change its settings, or what it may use,** run the install command again. Shell, Telegram, files, web pages, subagents and the rest are one list of boxes. [What each one gives the agent](docs/tools.md).
+- **To use it in your browser:** `~/.local/bin/connectome web mac` opens its Web UI and shows the login and password. [More about it](docs/web-ui.md).
+- **To change its settings, or what it may use,** run the install command again. Its connectors (Telegram, Web UI and Identity) are one list of boxes, and its tools, such as Shell, files, web pages and subagents, another. [What each one gives the agent](docs/tools.md).
 - **To update it:** `~/.local/bin/connectome update mac`. It looks for a newer release, shows what would change and asks. The install command of that release does the same. Memory, conversation and settings stay.
 - **To delete it** with its memory, conversation and keys: `~/.local/bin/connectome delete mac`.
 - **To remove everything,** every agent of your account, connectome-kitchen and Connectome: `~/.local/bin/connectome uninstall`.
@@ -70,11 +70,11 @@ Both show first what would go and what of a memory is in no backup, and delete n
 
 An agent from v0.1.0-rc.5 or earlier can be updated the same way. It stays where it was installed, with its settings in `~/bundle-memory`.
 
-### Before you turn on Shell
+### Before you leave Shell on
 
-With Shell the agent can run commands with everything your account can do: read and change your files, start programs, use what you are signed in to. Child agents give it the same in another way. Both are off until you turn them on. If you want an agent kept apart from your own files, install it in a separate account on the computer. If that account cannot use `sudo`, run the install command in an administrator's account first, with `install --prepare` at its end.
+With Shell the agent can run commands with everything your account can do: read and change your files, start programs, use what you are signed in to. For a new agent the installer shows it ticked: take the tick away if you do not want that. Child agents give it the same in another way, and are off until you turn them on. If you want an agent kept apart from your own files, install it in a separate account on the computer. If that account cannot use `sudo`, run the install command in an administrator's account first, with `install --prepare` at its end.
 
-On a Mac, windows may then ask whether Connectome may read your music, photos or other folders, because a command that the agent ran touched them. Don't Allow is fine: the agent works without them. If you never want to be asked, leave Shell off.
+On a Mac, windows may then ask whether Connectome may read your music, photos or other folders, because a command that the agent ran touched them. Don't Allow is fine: the agent works without them. If you never want to be asked, take the tick at Shell away.
 
 ### What the agent may change by itself
 

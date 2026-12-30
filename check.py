@@ -124,6 +124,17 @@ def check_tools():
     for slot in template["agent"]["bindings"]:
         bound.setdefault(slot["value"], []).append(slot["at"])
     boxes = [name for name, spec in parameters.items() if spec["kind"] == "toggle"]
+    # What the installer shows ticked for a new agent, and on which of its two lists each box is.
+    ticked = {"shell", "files", "web_pages", "code", "subagents", "reminders", "history_search", "self_manage", "web"}
+    for form in (template, json.loads((root / "setup.json").read_text())):
+        asked = form["install"]["prompts"]
+        of = {name: asked["settings." + name] for name in boxes + ["telegram_owner"]}
+        require({name for name, each in of.items() if each["default"] != "off"} == ticked, "the boxes of a new agent")
+        order = [key.removeprefix("settings.") for key in asked if key.removeprefix("settings.") in of]
+        require([name for name in order if of[name].get("menu") == "connectors"] == order[:3] == ["telegram_owner", "web", "identity"], "the connectors, before the tools")
+        # An update asks about this one alone. Every other new box is named there and stays off.
+        require([name for name, each in of.items() if each.get("askOnUpdate")] == ["self_manage"], "what an update asks about")
+        require(all(parameters[name]["needs"] not in ticked or name not in ticked for name in boxes if "needs" in parameters[name]), "a ticked box that waits for another")
     for name in boxes:
         spec = parameters[name]
         require(spec["default"] == ("on" if name in had else "off"), "an agent without an answer to " + name)
@@ -141,12 +152,12 @@ def check_tools():
 
 
 def check_web():
-    """The Web UI: off until its person turns it on, on this computer only, and with the password by its name."""
+    """The Web UI: ticked for a new agent, off for one that has no answer, on this computer only, and with the password by its name."""
     parameters = template["parameters"]
     require(parameters["web"] == {"kind": "toggle", "module": "webui", "default": "off"}, "web")
     require(parameters["web_host"] == {"kind": "word", "default": "127.0.0.1"} and parameters["web_port"]["kind"] == "port", "web_host and web_port")
     for form in (template, json.loads((root / "setup.json").read_text())):
-        require(form["install"]["prompts"]["settings.web"]["default"] == "off", "the question about web")
+        require(form["install"]["prompts"]["settings.web"]["default"] == "on", "the question about web")
     secret = template["module_secrets"]["webui"]
     require(recipe["modules"]["webui"] == {"host": None, "port": None, "basicAuth": {
         "username": secret["username"], "password": "${" + secret["password"] + "}"}}, "the recipe's Web UI")

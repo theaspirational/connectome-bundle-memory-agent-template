@@ -1,10 +1,10 @@
 # The Web UI
 
-The agent has a page for your browser, off until you turn it on. It is the Host's own Web UI, whole: the conversation, what the agent is doing, its context, its memory's work, its connectors, its cost and its settings. Whoever has its password can do everything with the agent that you can, and through its connectors run programs as you on this computer, so it is for people who know what its buttons do.
+The agent has a page for your browser. The installer shows it ticked for a new agent, and an agent you have stays without it until you turn it on. It is the Host's own Web UI, whole: the conversation, what the agent is doing, its context, its memory's work, its connectors, its cost and its settings. Whoever has its password can do everything with the agent that you can, and through its connectors run programs as you on this computer, so it is for people who know what its buttons do.
 
 ## Turn it on and open it
 
-Tick **Web UI** in the installer. For an agent you have, run the install command again, say yes to going through the questions, and tick it there. The installer makes a password, waits until the page answers, shows the way in and offers to open it:
+Leave **Web UI** ticked in the installer. For an agent you have, run the install command again, say yes to going through the questions, and tick it there. The installer makes a password, waits until the page answers, shows the way in and offers to open it:
 
 ```
 Web UI:    http://127.0.0.1:7340

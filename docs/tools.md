@@ -1,15 +1,26 @@
 # What the agent may use
 
-The installer shows one list with a box for each of these. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. To change it later, run the install command again: it starts from what the agent has now. An update keeps what you chose, and names what is new.
+The installer asks with two lists of boxes, first the connectors and then the tools. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. A tool that works only with another one is dim until you tick that one, and goes off with it.
+
+For a new agent the boxes marked "on" are ticked already, and Enter alone takes them. An installation that nobody answers, with `--answers`, takes only what its file names, and beside that reminders and the search of its history. To change a choice later, run the install command again: it starts from what the agent has now. An update keeps what you chose, turns nothing on by itself, and names what is new.
+
+## Connectors
 
 | Box | What the agent gets | New agent | Good to know |
 | --- | --- | --- | --- |
-| Shell | Commands on this computer | off | [Before you turn on Shell](../README.md#before-you-turn-on-shell) |
 | Telegram | A private chat with you through your own bot | off | Needs a bot token and your numeric ID |
-| Files | One folder, `conversation/files` in its own folder, to keep files in, read, change and search | off | With these tools it reaches nothing else, but for its own settings where you let it change those. Pictures there can be looked at |
-| Web pages | Opens an address and reads the page as text | off | Not a search engine. A page can hold words that try to steer the agent |
-| Code | A short script that calls its other tools many times in one step | off | No files, network or programs: only the tools that it has anyway |
-| Subagents | Helpers with a task and a conversation of their own | off | They search and read the memory and never write it. Each uses your model's limits |
+| Web UI | A page in your browser | on | [What it does](web-ui.md) |
+| Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
+
+## Tools
+
+| Box | What the agent gets | New agent | Good to know |
+| --- | --- | --- | --- |
+| Shell | Commands on this computer | on | [Before you leave Shell on](../README.md#before-you-leave-shell-on) |
+| Files | One folder, `conversation/files` in its own folder, to keep files in, read, change and search | on | With these tools it reaches nothing else, but for its own settings where you let it change those. Pictures there can be looked at |
+| Web pages | Opens an address and reads the page as text | on | Not a search engine. A page can hold words that try to steer the agent |
+| Code | A short script that calls its other tools many times in one step | on | No files, network or programs: only the tools that it has anyway |
+| Subagents | Helpers with a task and a conversation of their own | on | They search and read the memory and never write it. Each uses your model's limits |
 | Quiet chats | Stops listening to a chat for a while. A copy of the agent reads what comes in there and reports | off | The copy posts nothing. Each look costs about one message |
 | Chat rules | Which messages of a chat wake it, sleep, and the sign that it is writing | off | Without it every message that a connector brings wakes it |
 | Outage notes | One line in the chat when it cannot answer | off | |
@@ -17,11 +28,9 @@ The installer shows one list with a box for each of these. Up and down move, Spa
 | Lesson recall | Fitting lessons before each answer | off | Up to two more requests to the model for every message. Needs Lessons |
 | Instructions file | The text of `conversation/files/AGENTS.md` with every message | off | There is no such file at first: write it, or tell the agent to. Not part of the memory. Needs Files |
 | Child agents | Starts and stops other agents from recipes, its own or from a web address | off | The same as Shell: a recipe can start any program with everything your account can do, and a child can reach the files of the memory. Text that the agent reads could talk it into that |
-| Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
 | Reminders | Reminders, and a look every four hours | on | |
 | History search | Old messages word for word | on | |
 | Its own settings and connectors | Changes both and restarts itself | on | [What the agent may change by itself](../README.md#what-the-agent-may-change-by-itself) |
-| Web UI | A page in your browser | off | [What it does](web-ui.md) |
 
 Always there: this chat, the memory with its search, a clock, a place to think and to write a private note, and the choice to say nothing.
 
