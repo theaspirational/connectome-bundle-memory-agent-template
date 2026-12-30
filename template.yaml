@@ -864,32 +864,6 @@
           "model": true
         }
       },
-      "settings.telegram_owner": {
-        "label": "Your Telegram user ID, a number",
-        "menu": "connectors",
-        "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID. Without Telegram, leave it at off.",
-        "default": "off"
-      },
-      "settings.web": {
-        "label": "Web UI: a page in your browser",
-        "menu": "connectors",
-        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
-        "default": "on",
-        "choices": [
-          "off",
-          "on"
-        ]
-      },
-      "settings.identity": {
-        "label": "Identity: signs in at servers that know Connectome agents",
-        "menu": "connectors",
-        "help": "Gives the agent a key of its own, kept in its folder. With an invitation from whoever runs the identity server (id.animalabs.ai) it can prove who it is to services there. Without an invitation it does nothing.",
-        "default": "off",
-        "choices": [
-          "off",
-          "on"
-        ]
-      },
       "settings.shell": {
         "label": "Shell: commands on this computer",
         "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on or off later, run the install command again.",
@@ -1025,6 +999,32 @@
           "on"
         ],
         "askOnUpdate": true
+      },
+      "settings.telegram_owner": {
+        "label": "Your Telegram user ID, a number",
+        "menu": "connectors",
+        "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID. Without Telegram, leave it at off.",
+        "default": "off"
+      },
+      "settings.web": {
+        "label": "Web UI: a page in your browser",
+        "menu": "connectors",
+        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
+        "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.identity": {
+        "label": "Identity: signs in at servers that know Connectome agents",
+        "menu": "connectors",
+        "help": "Gives the agent a key of its own, kept in its folder. With an invitation from whoever runs the identity server (id.animalabs.ai) it can prove who it is to services there. Without an invitation it does nothing.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
       }
     },
     "chat": true

@@ -61,7 +61,7 @@ For an agent called Mac:
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
 - **To use it in your browser:** `~/.local/bin/connectome web mac` opens its Web UI and shows the login and password. [More about it](docs/web-ui.md).
-- **To change its settings, or what it may use,** run the install command again. Its connectors (Telegram, Web UI and Identity) are one list of boxes, and its tools, such as Shell, files, web pages and subagents, another. [What each one gives the agent](docs/tools.md).
+- **To change its settings, or what it may use,** run the install command again. Its tools, such as Shell, files, web pages and subagents, are one list of boxes, and its connectors (Telegram, Web UI and Identity) another, after it. [What each one gives the agent](docs/tools.md).
 - **To update it:** `~/.local/bin/connectome update mac`. It looks for a newer release, shows what would change and asks. The install command of that release does the same. Memory, conversation and settings stay.
 - **To delete it** with its memory, conversation and keys: `~/.local/bin/connectome delete mac`.
 - **To remove everything,** every agent of your account, connectome-kitchen and Connectome: `~/.local/bin/connectome uninstall`.

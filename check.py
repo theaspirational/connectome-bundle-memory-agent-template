@@ -131,7 +131,7 @@ def check_tools():
         of = {name: asked["settings." + name] for name in boxes + ["telegram_owner"]}
         require({name for name, each in of.items() if each["default"] != "off"} == ticked, "the boxes of a new agent")
         order = [key.removeprefix("settings.") for key in asked if key.removeprefix("settings.") in of]
-        require([name for name in order if of[name].get("menu") == "connectors"] == order[:3] == ["telegram_owner", "web", "identity"], "the connectors, before the tools")
+        require([name for name in order if of[name].get("menu") == "connectors"] == order[-3:] == ["telegram_owner", "web", "identity"], "the connectors, after the tools")
         # An update asks about this one alone. Every other new box is named there and stays off.
         require([name for name, each in of.items() if each.get("askOnUpdate")] == ["self_manage"], "what an update asks about")
         require(all(parameters[name]["needs"] not in ticked or name not in ticked for name in boxes if "needs" in parameters[name]), "a ticked box that waits for another")

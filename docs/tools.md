@@ -1,16 +1,8 @@
 # What the agent may use
 
-The installer asks with two lists of boxes, first the connectors and then the tools. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. A tool that works only with another one is dim until you tick that one, and goes off with it.
+The installer asks with two lists of boxes, first the tools and then the connectors. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. A tool that works only with another one is dim until you tick that one, and goes off with it.
 
 For a new agent the boxes marked "on" are ticked already, and Enter alone takes them. An installation that nobody answers, with `--answers`, takes only what its file names, and beside that reminders and the search of its history. To change a choice later, run the install command again: it starts from what the agent has now. An update keeps what you chose, turns nothing on by itself, and names what is new. Only about "Its own settings and connectors" it asks, once, an agent that never had that choice.
-
-## Connectors
-
-| Box | What the agent gets | New agent | Good to know |
-| --- | --- | --- | --- |
-| Telegram | A private chat with you through your own bot | off | Needs a bot token and your numeric ID |
-| Web UI | A page in your browser | on | [What it does](web-ui.md) |
-| Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
 
 ## Tools
 
@@ -31,6 +23,14 @@ For a new agent the boxes marked "on" are ticked already, and Enter alone takes 
 | Reminders | Reminders, and a look every four hours | on | |
 | History search | Old messages word for word | on | |
 | Its own settings and connectors | Changes both and restarts itself | on | [What the agent may change by itself](../README.md#what-the-agent-may-change-by-itself) |
+
+## Connectors
+
+| Box | What the agent gets | New agent | Good to know |
+| --- | --- | --- | --- |
+| Telegram | A private chat with you through your own bot | off | Needs a bot token and your numeric ID |
+| Web UI | A page in your browser | on | [What it does](web-ui.md) |
+| Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
 
 Always there: this chat, the memory with its search, a clock, a place to think and to write a private note, and the choice to say nothing.
 
