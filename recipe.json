@@ -31,6 +31,7 @@
         "dnaSha256": null,
         "dnaAlertKind": "bundle-dna-unavailable",
         "gitPublication": true,
+        "facts": null,
         "readBeforeWrite": {
           "enabled": true
         },

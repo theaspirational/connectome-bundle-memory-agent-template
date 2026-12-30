@@ -44,6 +44,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **Telegram: files, reactions and "typing".** The agent can send you a file, up to 20 MB, and react to a message, and Telegram shows that it is typing while it works on an answer. The files that it sends from a command lie in `conversation/telegram-files/` in the agent's folder.
 - **A page for your browser.** Tick Web UI in the installer, and it shows the address, a login and a password, and opens the page. `kitchen web NAME` shows them again. The page is the Host's whole Web UI, listens on this computer only and is off until you turn it on, also for an agent you have. Its buttons can hide or take back messages and change settings: [what that does to the memory](../../docs/web-ui.md).
 - **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
+- **For trying out:** the setting `facts` keeps values that change, such as a contact, a plan or a deadline, as dated rows, one page for each subject. The search then says which value holds now, and `memory--facts` answers what held on a day. It is off, and then nothing changes for the agent. Turning it on takes [a few commands](../../docs/memory.md#facts-for-trying-out). No live model has worked with it yet.
 
 ## What changes for an agent you have
 
@@ -56,7 +57,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **New timeline pages** of such a review have `pressure` in their name, where they had `full`. Old pages keep their names and are read as before.
 - **Your own copy of the recipe.** `maxReadCalls`, `maxRounds`, `maxCompactions` and `v1IdleReview.maxShowChars` are no longer read, and the log says so at the start. Compaction is on unless you turn it off. A larger `maxTokens` makes a message wait earlier. With 60% as the start it must stay below 35% of `contextBudgetTokens`.
 - **The way back after `/session new`.** rc.6 does not start while a conversation with a memory of its own is selected. Switch to the first one before you go back, and do not switch to a newer one there: rc.6 would open it over the first memory.
-- **The way back.** Once rc.7 has written to the memory or the conversation, rc.6 may not be able to read them. Stop the agent and copy its folder first if you may want to go back.
+- **The way back.** Once rc.7 has written to the memory or the conversation, rc.6 may not be able to read them. Stop the agent and copy its folder first if you may want to go back. If you turned `facts` on, turn it off and let one Review end before that.
 
 ## Files
 
