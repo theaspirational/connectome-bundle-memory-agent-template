@@ -30,7 +30,7 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 | Bundle Memory with OKFy | An experimental memory extension. Bundle Memory is a working title. [How this agent remembers](docs/memory.md), and [how an older agent moves here](docs/moving.md) |
 | Shell and Telegram | Connectors, off until you turn them on |
 | Web UI | A page for your browser with everything of the agent, off until you turn it on. [What it does](docs/web-ui.md) |
-| connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `kitchen` |
+| connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `connectome` |
 | Bun 1.5 and Python 3.12 | What all of this runs on. On a Mac they come along and your own copies stay as they are. On Ubuntu they are added where they are missing |
 
 ### Where it goes
@@ -39,7 +39,7 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 | --- | --- |
 | `~/connectome/<name>` | Everything of your agent, in one folder: `agent.yaml` with its settings, `memory`, `conversation`, `secrets` with the keys and sign-ins for its model, and `system` with its own copy of its program |
 | `/opt/connectome` | The shared programs, which only an administrator can change |
-| `~/.local` | The `kitchen` command |
+| `~/.local` | The `connectome` command |
 | `~/Library` on a Mac, `~/.config/systemd` on Ubuntu | The entry that starts the agent in the background, and on a Mac its log |
 
 ## Use it
@@ -47,24 +47,24 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 For an agent called Mac:
 
 ```sh
-~/.local/bin/kitchen chat mac
+~/.local/bin/connectome chat mac
 ```
 
 ```sh
-~/.local/bin/kitchen stop mac
+~/.local/bin/connectome stop mac
 ```
 
 ```sh
-~/.local/bin/kitchen start mac
+~/.local/bin/connectome start mac
 ```
 
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
-- **To use it in your browser,** turn on its Web UI. `~/.local/bin/kitchen web mac` opens the page and shows its login and password. [More about it](docs/web-ui.md).
+- **To use it in your browser,** turn on its Web UI. `~/.local/bin/connectome web mac` opens the page and shows its login and password. [More about it](docs/web-ui.md).
 - **To change its settings, or what it may use,** run the install command again. Shell, Telegram, files, web pages, subagents and the rest are one list of boxes. [What each one gives the agent](docs/tools.md).
-- **To update it,** run the install command of the newer release. It shows what would change and asks. Memory, conversation and settings stay.
-- **To delete it** with its memory, conversation and keys: `~/.local/bin/kitchen delete mac`.
-- **To remove everything,** every agent of your account, kitchen and Connectome: `~/.local/bin/kitchen uninstall`.
+- **To update it:** `~/.local/bin/connectome update mac`. It looks for a newer release, shows what would change and asks. The install command of that release does the same. Memory, conversation and settings stay.
+- **To delete it** with its memory, conversation and keys: `~/.local/bin/connectome delete mac`.
+- **To remove everything,** every agent of your account, connectome-kitchen and Connectome: `~/.local/bin/connectome uninstall`.
 
 Both show first what would go and what of a memory is in no backup, and delete nothing before you type the name. A copy of the memory in a Git repository on a server stays there.
 

@@ -75,7 +75,7 @@ A fact here is a value that changes: who is the contact, which plan is paid, whe
 It is off, and then nothing of it is asked, written or offered. No live model has worked with it yet. To turn it on for an agent (here `NAME`):
 
 ```sh
-kitchen stop NAME
+connectome stop NAME
 script=$(find ~/connectome/NAME/system -path '*bundle-memory/scripts/facts-by-subject.ts' | head -1)
 for memory in ~/connectome/NAME/memory*; do
   bun "$script" "$memory" --write && git -C "$memory" commit -am 'Declare the type facts'
@@ -85,17 +85,17 @@ done
 Then add `"facts": "on",` under `"settings"` in `~/connectome/NAME/agent.yaml` and run:
 
 ```sh
-kitchen prepare NAME
-kitchen start NAME
+connectome prepare NAME
+connectome start NAME
 ```
 
-The script declares the type of these pages in `meta/extraction-plan.md`. Each conversation begun with `/session new` has a memory of its own beside the first, so it is done for all of them. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `kitchen stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
+The script declares the type of these pages in `meta/extraction-plan.md`. Each conversation begun with `/session new` has a memory of its own beside the first, so it is done for all of them. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `connectome stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
 
-To turn it off, set it to `"off"` with the agent stopped, then `kitchen prepare` and `kitchen start` again. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
+To turn it off, set it to `"off"` with the agent stopped, then `connectome prepare` and `connectome start` again. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
 
 ## A new conversation
 
-`/session new` starts a new conversation with a clean memory of its own: a folder `memory-<session>` beside the first one, filled from the same start set. The old conversation and its memory stay as they are, and `/session switch` brings both back. The new memory has no remote and no backup until you give it one with `kitchen remote`. Leave the first memory folder where it is, also when you no longer use it.
+`/session new` starts a new conversation with a clean memory of its own: a folder `memory-<session>` beside the first one, filled from the same start set. The old conversation and its memory stay as they are, and `/session switch` brings both back. The new memory has no remote and no backup until you give it one with `connectome remote`. Leave the first memory folder where it is, also when you no longer use it.
 
 ## Late review of missed conversations
 

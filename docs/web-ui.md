@@ -15,7 +15,7 @@ Password:  xxxxx-xxxxx-xxxxx-xxxxx
 To see this again, for an agent called Mac:
 
 ```sh
-~/.local/bin/kitchen web mac
+~/.local/bin/connectome web mac
 ```
 
 If you are at that computer over SSH, the page opens on yours after this command, which the installer shows with its address filled in. Leave it open while you use the page:
@@ -38,21 +38,21 @@ They are in `agent.yaml` in the agent's folder. After a change, run the install 
 
 The password is beside the agent's other keys in the file under `secrets`, as `WEBUI_PASSWORD`. To have one of your own, for an agent called Mac:
 
-1. Stop the agent: `~/.local/bin/kitchen stop mac`
+1. Stop the agent: `~/.local/bin/connectome stop mac`
 2. Write the password there. Make it long, 15 characters or more, because nothing limits how often somebody may guess. It holds only letters, digits, spaces and hyphens, and is no word from the agent's settings, like its name.
 3. Delete the copies of the old one: `rm ~/connectome/mac/system/program/mac/builds/*/secrets.env`
-4. Start the agent, which makes that file anew: `~/.local/bin/kitchen start mac`
+4. Start the agent, which makes that file anew: `~/.local/bin/connectome start mac`
 
 An update keeps it. If you give the keys by `--secrets-fd`, add a `WEBUI_PASSWORD` to them yourself.
 
-If another program has the port when the agent starts, the agent runs without its page, and `kitchen web` says so. Once the port is free, the page comes up within half a minute.
+If another program has the port when the agent starts, the agent runs without its page, and `connectome web` says so. Once the port is free, the page comes up within half a minute.
 
 ## What its buttons do to the memory
 
 - **Suppress** hides messages from the agent. If its memory has not taken them in yet, it never will.
 - **Rollback** takes the conversation back. The memory stays as it is, with what it learned from the messages that are gone.
 - **Settings** can make the conversation larger, and the agent then sorts it into its memory that much later, or not before you run out of the model's room. What you set on the page stays after a restart and wins over `agent.yaml`, unless the model or the waiting messages have no room for it.
-- **`/quit`** stops the agent until you run `kitchen start`.
+- **`/quit`** stops the agent until you run `connectome start`.
 - **Connectors.** What you add or change there under the name of a connector that the agent has replaces that one whole, with its keys and settings. One called `memory` keeps the agent from its next start, and another can. Take it out of `conversation/mcpl-servers.json` then.
 
 The agent's own tool for giving out read-only keys to its page is closed, so that nothing it reads can easily talk it into that. An agent with Shell, or with connectors that it added itself, runs programs as you, and so can still reach the password and the page.
@@ -60,5 +60,5 @@ The agent's own tool for giving out read-only keys to its page is closed, so tha
 ## Who can reach it
 
 - **The network.** With `web_host: 0.0.0.0` everyone who can reach the computer can reach the page. The password and the conversation then travel unencrypted. For access from elsewhere use the `ssh` command above, or put a proxy with HTTPS in front of the page.
-- **Other accounts of the same computer** can reach the page too, and need the password. While the agent is stopped or runs without its page, one of them could listen on its port and be given the password by your browser. `kitchen web` sends the password only to the agent itself. If it says that another program has the port and you have signed in there since, turn the Web UI off and on again for a new password.
+- **Other accounts of the same computer** can reach the page too, and need the password. While the agent is stopped or runs without its page, one of them could listen on its port and be given the password by your browser. `connectome web` sends the password only to the agent itself. If it says that another program has the port and you have signed in there since, turn the Web UI off and on again for a new password.
 - **Other web pages** that you have open cannot connect to it. But the browser loads pictures that messages link to from where they are, so their owner can see that you looked.

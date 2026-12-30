@@ -1,10 +1,10 @@
 # Moving an older agent here
 
-An agent of the same Host that keeps its memory as summaries (the autobiographical strategy) can go on here with its own conversation. `kitchen adopt` makes the move, and the steps are in connectome-kitchen's [CLI guide](https://github.com/theaspirational/connectome-kitchen/blob/main/docs/kitchen-cli.md), under "Going on with an older agent's conversation". In short:
+An agent of the same Host that keeps its memory as summaries (the autobiographical strategy) can go on here with its own conversation. `connectome adopt` makes the move, and the steps are in connectome-kitchen's [CLI guide](https://github.com/theaspirational/connectome-kitchen/blob/main/docs/kitchen-cli.md), under "Going on with an older agent's conversation". In short:
 
 1. Install a new agent, with the older one's name in the setting `agent_name`. This is the name its messages are kept under, not the one it is called by.
 2. Clone the new agent's memory and give the clone to the older agent, together with the text below. It fills the memory while it goes on working.
-3. Stop the older agent, keep it from starting by itself, and run `kitchen adopt`. The older folder is only read, so it stays the way back.
+3. Stop the older agent, keep it from starting by itself, and run `connectome adopt`. The older folder is only read, so it stays the way back.
 
 The older agent's summaries, lessons, reminders and workspace files do not come along. The release has connectors for a terminal and Telegram only.
 
