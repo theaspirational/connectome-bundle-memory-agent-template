@@ -153,17 +153,33 @@
       "kind": "port",
       "default": "7340"
     },
-    "context_max": {
+    "context_soft_limit": {
       "kind": "integer",
-      "default": "160000"
+      "default": "160000",
+      "from": {
+        "setting": "context_max",
+        "percent": 60
+      }
+    },
+    "context_hard_limit": {
+      "kind": "integer",
+      "default": "272000",
+      "from": {
+        "setting": "context_max",
+        "percent": 100
+      }
+    },
+    "pass_hard_limit": {
+      "kind": "word",
+      "default": "no",
+      "from": {
+        "setting": "context_max",
+        "answer": "yes"
+      }
     },
     "max_output": {
       "kind": "integer",
       "default": "16384"
-    },
-    "max_stream": {
-      "kind": "integer",
-      "default": "150000"
     },
     "cache_ttl": {
       "kind": "word",
@@ -182,7 +198,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "fed23c8bb2ca2c1b0f6334dafa6004052224081164c4d3da653838f76a4a2946"
+      "sha256": "9ea7f6df3f9dc6cfe7f262054812566c9ae1e15da0d0566381b9dc64f5222403"
     },
     "model_bindings": {
       "codex": {
@@ -215,6 +231,22 @@
           "gpt-5.4",
           "gpt-*"
         ],
+        "limits": {
+          "gpt-6.3-astra": 872000,
+          "gpt-6.2-sol": 872000,
+          "gpt-6.2-astra": 872000,
+          "gpt-6.1-sol": 872000,
+          "gpt-6.1-terra": 872000,
+          "gpt-6-astra": 872000,
+          "gpt-6-sol": 872000,
+          "gpt-6-luna": 872000,
+          "gpt-5.6-sol": 872000,
+          "gpt-5.6-terra": 872000,
+          "gpt-5.6-luna": 872000,
+          "gpt-5.5": 272000,
+          "gpt-5.4": 1000000,
+          "gpt-5.4-mini": 272000
+        },
         "secrets": [],
         "params": {
           "codex": {
@@ -294,6 +326,20 @@
           "claude-sonnet-4-6",
           "claude-*"
         ],
+        "limits": {
+          "claude-fable-5*": 1000000,
+          "claude-mythos-5*": 1000000,
+          "claude-opus-5*": 1000000,
+          "claude-sonnet-5*": 1000000,
+          "claude-haiku-5*": 1000000,
+          "claude-opus-4-8*": 1000000,
+          "claude-opus-4-7*": 1000000,
+          "claude-opus-4-6*": 1000000,
+          "claude-sonnet-4-6*": 1000000,
+          "claude-opus-4-5*": 200000,
+          "claude-sonnet-4-5*": 200000,
+          "claude-haiku-4-5*": 200000
+        },
         "secrets": [
           "ANTHROPIC_AUTH_TOKEN"
         ],
@@ -373,6 +419,22 @@
           "gpt-5.4",
           "gpt-*"
         ],
+        "limits": {
+          "gpt-6.3-astra": 872000,
+          "gpt-6.2-sol": 872000,
+          "gpt-6.2-astra": 872000,
+          "gpt-6.1-sol": 872000,
+          "gpt-6.1-terra": 872000,
+          "gpt-6-astra": 872000,
+          "gpt-6-sol": 872000,
+          "gpt-6-luna": 872000,
+          "gpt-5.6-sol": 872000,
+          "gpt-5.6-terra": 872000,
+          "gpt-5.6-luna": 872000,
+          "gpt-5.5": 272000,
+          "gpt-5.4": 1000000,
+          "gpt-5.4-mini": 272000
+        },
         "secrets": [
           "CODEX_GATE_TOKEN",
           "CODEX_BASE_URL"
@@ -445,16 +507,28 @@
         "value": "state.pack"
       },
       {
-        "at": "/agent/contextBudgetTokens",
-        "value": "parameters.context_max"
+        "at": "/agent/contextSoftLimit",
+        "value": "parameters.context_soft_limit"
+      },
+      {
+        "at": "/agent/contextHardLimit",
+        "value": "parameters.context_hard_limit"
+      },
+      {
+        "at": "/agent/providerModelLimit",
+        "value": "agent.model_limit"
+      },
+      {
+        "at": "/agent/mayPassHardLimit",
+        "value": "parameters.pass_hard_limit",
+        "map": {
+          "no": false,
+          "yes": true
+        }
       },
       {
         "at": "/agent/maxTokens",
         "value": "parameters.max_output"
-      },
-      {
-        "at": "/agent/maxStreamTokens",
-        "value": "parameters.max_stream"
       },
       {
         "at": "/extensions/bundle-memory/config/nativeReview/carryReasoning",
@@ -751,11 +825,39 @@
           "max"
         ]
       },
-      "settings.context_max": {
-        "label": "How much conversation to carry, in tokens",
-        "help": "This is the agent's own working room, not the model's limit. At 60%, or at half when you pause, it sorts the conversation into its memory while you go on talking. Your message waits for that only when little more than one long reply still fits. More room keeps more word for word and makes each message cost more, so stay well below the model's limit. 160000 is a good start. The smallest is 55000.",
+      "settings.context_hard_limit": {
+        "label": "Hard limit: the most it carries at once, in tokens",
+        "help": "No request to the model goes past this, its reply included. OpenAI counts a request over 272000 tokens at a higher price, so 272000 is a good limit there. Lower makes a long conversation cheaper.",
+        "default": "272000",
+        "validation": {
+          "min": 55000,
+          "max": 1000000,
+          "model": true
+        }
+      },
+      "settings.context_soft_limit": {
+        "label": "Soft limit: where it starts sorting the conversation into its memory, in tokens",
+        "help": "From this size on it sorts the conversation into its memory in the background while you go on talking, and a little earlier when you pause. Lower keeps each message cheaper. Higher keeps more of the conversation word for word.",
         "default": "160000",
-        "required": true
+        "validation": {
+          "min": 10000,
+          "max": 500000,
+          "below": {
+            "setting": "context_hard_limit",
+            "by": 45000,
+            "start": 60
+          }
+        }
+      },
+      "settings.pass_hard_limit": {
+        "label": "May it pass the hard limit in an emergency?",
+        "help": "Only where it would otherwise have to stop in the middle of a task, or could not finish sorting a stretch of the conversation into its memory. Then that one task may go up to what the model takes, which costs more. With no, a task that does not fit under the hard limit ends there, and what a review could not take in stays in the history alone.",
+        "default": "no",
+        "choices": [
+          "no",
+          "yes"
+        ],
+        "alone": true
       },
       "settings.shell": {
         "label": "Shell: commands on this computer",

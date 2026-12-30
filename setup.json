@@ -209,15 +209,39 @@
           "on"
         ]
       },
-      "settings.context_max": {
-        "label": "How much conversation to carry, in tokens",
-        "help": "This is the agent's own working room, not the model's limit. At 60%, or at half when you pause, it sorts the conversation into its memory while you go on talking. Your message waits for that only when little more than one long reply still fits. More room keeps more word for word and makes each message cost more, so stay well below the model's limit. 160000 is a good start.",
-        "default": "160000",
-        "required": true,
+      "settings.context_hard_limit": {
+        "label": "Hard limit: the most it carries at once, in tokens",
+        "help": "No request to the model goes past this, its reply included. OpenAI counts a request over 272000 tokens at a higher price, so 272000 is a good limit there. Lower makes a long conversation cheaper.",
+        "default": "272000",
         "validation": {
           "min": 55000,
-          "max": 1000000
+          "max": 1000000,
+          "model": true
         }
+      },
+      "settings.context_soft_limit": {
+        "label": "Soft limit: where it starts sorting the conversation into its memory, in tokens",
+        "help": "From this size on it sorts the conversation into its memory in the background while you go on talking, and a little earlier when you pause. Lower keeps each message cheaper. Higher keeps more of the conversation word for word.",
+        "default": "160000",
+        "validation": {
+          "min": 10000,
+          "max": 500000,
+          "below": {
+            "setting": "context_hard_limit",
+            "by": 45000,
+            "start": 60
+          }
+        }
+      },
+      "settings.pass_hard_limit": {
+        "label": "May it pass the hard limit in an emergency?",
+        "help": "Only where it would otherwise have to stop in the middle of a task, or could not finish sorting a stretch of the conversation into its memory. Then that one task may go up to what the model takes, which costs more. With no, a task that does not fit under the hard limit ends there, and what a review could not take in stays in the history alone.",
+        "default": "no",
+        "choices": [
+          "no",
+          "yes"
+        ],
+        "alone": true
       },
       "settings.effort": {
         "label": "Reasoning effort",

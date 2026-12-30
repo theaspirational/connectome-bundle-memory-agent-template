@@ -128,21 +128,37 @@ def check_web():
 
 
 def check_context_size():
-    """The Host has to take every conversation size that is offered. A message waits for a Review where the size leaves only
-    the longest reply and 5% (v1OrdinaryAdmissionCap in the extension's review-room.ts), and both starts of a Review have to
-    lie below that (refuseV1StartsOverHold in recipe-checks.ts)."""
-    reply = int(template["parameters"]["max_output"]["default"])
+    """The Host has to take every pair of limits that is offered: a message waits for a Review where the hard limit leaves only the
+    longest reply and what a Review needs beside it (v1OrdinaryAdmissionCap in the extension's review-room.ts), and the soft limit,
+    where a Review starts, has to lie below that (refuseV1StartsOverHold in recipe-checks.ts)."""
+    parameters, prompts = template["parameters"], template["install"]["prompts"]
+    reply, beside_review = int(parameters["max_output"]["default"]), 25072
+    asked = json.loads((root / "setup.json").read_text())["install"]["prompts"]
+    keys = ["settings.context_hard_limit", "settings.context_soft_limit", "settings.pass_hard_limit"]
+    for key in keys:
+        require(prompts[key] == asked[key], "the question about " + key)
+        require(parameters[key.removeprefix("settings.")]["default"] == prompts[key]["default"], "the default of " + key)
+    hard, soft = (prompts[key]["validation"] for key in keys[:2])
+    room = lambda size: size - reply - max(beside_review, size // 20)
+    require(hard["model"] is True and soft["below"]["setting"] == "context_hard_limit", "what bounds the limits")
+    for size in (soft["min"] + soft["below"]["by"], int(prompts[keys[0]]["default"]), soft["max"] + soft["below"]["by"], hard["max"]):
+        require(min(soft["max"], size - soft["below"]["by"]) < room(size), f"the largest soft limit under {size}")
+    require(hard["min"] >= soft["min"] + soft["below"]["by"], "a soft limit for the smallest hard one")
+    require(int(prompts[keys[1]]["default"]) <= int(prompts[keys[0]]["default"]) * soft["below"]["start"] // 100, "the two defaults")
+    # An agent from before them goes on as it was: 60% and all of its size, and past it where nothing else helps, as its Reviews went.
+    require([parameters[key.removeprefix("settings.")]["from"] for key in keys] == [
+        {"setting": "context_max", "percent": 100}, {"setting": "context_max", "percent": 60}, {"setting": "context_max", "answer": "yes"}], "an agent from before the limits")
+    require(prompts[keys[2]]["default"] == "no" and prompts[keys[2]].get("alone") is True, "the permission is asked for by itself, and not given")
+    slots = {slot["at"]: slot["value"] for slot in template["agent"]["bindings"]}
+    require([slots.get("/agent/" + name) for name in ("contextSoftLimit", "contextHardLimit", "providerModelLimit", "mayPassHardLimit")] ==
+            ["parameters.context_soft_limit", "parameters.context_hard_limit", "agent.model_limit", "parameters.pass_hard_limit"], "what binds the limits")
+    routes = template["agent"]["model_bindings"]
+    require(routes["codex"]["limits"] == routes["gate"]["limits"], "one list of ChatGPT models")
+    for name, route in routes.items():
+        require(all(model.endswith("*") or any(model == each or (each.endswith("*") and model.startswith(each[:-1])) for each in route["limits"])
+                    for model in route["models"]), "the limits of the models of " + name)
     native = recipe["extensions"]["bundle-memory"]["config"]["nativeReview"]
-    early, start = native["v1EarlyStartPercent"], native["v1PressureStartPercent"]
-    require(early < start, "the order of the Review thresholds")
-    for form in (template, json.loads((root / "setup.json").read_text())):
-        words = form["install"]["prompts"]["settings.context_max"]["help"]
-        require(f"At {start}%" in words, "the threshold in the help of the conversation size")
-    size = json.loads((root / "setup.json").read_text())["install"]["prompts"]["settings.context_max"]["validation"]
-    require(size["min"] * start // 100 < size["min"] - reply - size["min"] // 20, "the smallest conversation size")
-    require(template["install"]["prompts"]["settings.context_max"]["help"].endswith(
-        f" The smallest is {size['min']}."), "the smallest conversation size in template.yaml")
-    require(size["max"] <= native["reviewCeilingTokens"], "a Review of the largest conversation size")
+    require(not {"v1PressureStartPercent", "v1EarlyStartPercent", "reviewCeilingTokens"} & native.keys(), "figures that follow from the limits")
 
 
 def check_docs():
