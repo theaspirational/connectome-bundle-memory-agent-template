@@ -2,7 +2,7 @@
 
 The installer asks with two lists of boxes, first the connectors and then the tools. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. A tool that works only with another one is dim until you tick that one, and goes off with it.
 
-For a new agent the boxes marked "on" are ticked already, and Enter alone takes them. An installation that nobody answers, with `--answers`, takes only what its file names, and beside that reminders and the search of its history. To change a choice later, run the install command again: it starts from what the agent has now. An update keeps what you chose, turns nothing on by itself, and names what is new.
+For a new agent the boxes marked "on" are ticked already, and Enter alone takes them. An installation that nobody answers, with `--answers`, takes only what its file names, and beside that reminders and the search of its history. To change a choice later, run the install command again: it starts from what the agent has now. An update keeps what you chose, turns nothing on by itself, and names what is new. Only about "Its own settings and connectors" it asks, once, an agent that never had that choice.
 
 ## Connectors
 
