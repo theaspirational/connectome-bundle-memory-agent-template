@@ -53,6 +53,29 @@ Each Review plan becomes one Git commit. OKFy prepares it in a temporary clone a
 
 If the conversation store is missing while the pack already holds published memory, the agent does not start an empty conversation. It stops and tells you to restore the store.
 
+## Facts, for trying out
+
+A fact here is a value that changes: who is the contact, which plan is paid, when something is due. On a topic page an old value can stay beside the new one, and the agent may take the wrong one. With the setting `facts` on, the Reviews give such values as dated rows, and the Host keeps them in tables, one page for each subject under `notes/facts/`. The agent's search says which value holds now, and `memory--facts` answers what held on a day and shows the whole history. You can read and edit the pages like any other.
+
+It is off, and then nothing of it is asked, written or offered. No live model has worked with it yet. To turn it on for an agent (here `NAME`):
+
+```sh
+kitchen stop NAME
+bun "$(find ~/connectome/NAME/system -path '*bundle-memory/scripts/facts-by-subject.ts' | head -1)" ~/connectome/NAME/memory --write
+git -C ~/connectome/NAME/memory commit -am 'Declare the type facts'
+```
+
+Then add `"facts": "on",` under `"settings"` in `~/connectome/NAME/agent.yaml` and run:
+
+```sh
+kitchen prepare NAME
+kitchen start NAME
+```
+
+The script declares the type of these pages in `meta/extraction-plan.md`. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `kitchen stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
+
+To turn it off, set it to `"off"` with the agent stopped, then `kitchen prepare` and `kitchen start` again. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
+
 ## A new conversation
 
 `/session new` starts a new conversation with a clean memory of its own: a folder `memory-<session>` beside the first one, filled from the same start set. The old conversation and its memory stay as they are, and `/session switch` brings both back. The new memory has no remote and no backup until you give it one with `kitchen remote`. Leave the first memory folder where it is, also when you no longer use it.
