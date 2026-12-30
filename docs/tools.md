@@ -1,0 +1,41 @@
+# What the agent may use
+
+The installer shows one list with a box for each of these. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. To change it later, run the install command again: it starts from what the agent has now. An update keeps what you chose, and names what is new.
+
+| Box | What the agent gets | New agent | Good to know |
+| --- | --- | --- | --- |
+| Shell | Commands on this computer | off | [Before you turn on Shell](../README.md#before-you-turn-on-shell) |
+| Telegram | A private chat with you through your own bot | off | Needs a bot token and your numeric ID |
+| Files | One folder, `conversation/files` in its own folder, to keep files in, read, change and search | off | Nothing outside that folder. Pictures there can be looked at |
+| Web pages | Opens an address and reads the page as text | off | Not a search engine. A page can hold words that try to steer the agent |
+| Code | A short script that calls its other tools many times in one step | off | No files, network or programs: only the tools that it has anyway |
+| Subagents | Helpers with a task and a conversation of their own | off | They search and read the memory and never write it. Each uses your model's limits |
+| Quiet chats | Stops listening to a chat for a while. A copy of the agent reads what comes in there and reports | off | The copy posts nothing. Each look costs about one message |
+| Chat rules | Which messages of a chat wake it, sleep, and the sign that it is writing | off | Without it every message that a connector brings wakes it |
+| Outage notes | One line in the chat when it cannot answer | off | |
+| Lessons | A second list of short rules with tags and a score | off | Not reviewed, and apart from its memory, which does the same work |
+| Lesson recall | Fitting lessons before each answer | off | Up to two more requests to the model for every message. Needs Lessons |
+| Instructions file | The text of `conversation/files/AGENTS.md` with every message | off | Not part of the memory. Needs Files |
+| Child agents | Starts and stops other agents from recipe files | off | A child has what its recipe gives it, also a shell |
+| Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
+| Reminders | Reminders, and a look every four hours | on | |
+| History search | Old messages word for word | on | |
+| Its own settings and connectors | Changes both and restarts itself | on | [What the agent may change by itself](../README.md#what-the-agent-may-change-by-itself) |
+| Web UI | A page in your browser | off | [What it does](web-ui.md) |
+
+Always there: this chat, the memory with its search, a clock, a place to think and to write a private note, and the choice to say nothing.
+
+## Subagents and copies beside the memory
+
+The memory belongs to one agent. Only its conversation is reviewed and only its Reviews write notes. What a helper found gets into the memory through what it reports to the agent, not from the helper's own conversation.
+
+- **A helper** (`subagent--spawn`) starts with the prompt and the task that the agent gives it, and with nothing of the conversation.
+- **A fork** (`subagent--fork`) is a copy of the agent at that moment, with the same rules and the same conversation. It goes its own way, reports and ends.
+- **A reader** (Quiet chats) is a fork as well, for one look into a chat that the agent does not want to be disturbed by. It has only the tools for its report.
+
+## What is not on the list
+
+- **A conversation of its own for each channel** (`conversations` in a recipe). The Host can give every channel a copy of the agent that forgets the others and ends when the channel is quiet for some hours. What is said to such a copy would never reach the memory, and Agent Framework is to drop this way of working. Here all channels are one conversation, and the agent knows where each message came from.
+- **A voice** (`ttsRelay`) needs a speech server of your own and its key. A recipe of your own can have it.
+- **Leaving idle channels** (`subscriptionGc`) is made for Discord, which has no connector here. A recipe of your own can have it.
+- **Updating itself** (`selfUpdate`): connectome-kitchen updates the agent, with its memory and a way back.

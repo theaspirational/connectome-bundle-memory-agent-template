@@ -61,7 +61,7 @@ For an agent called Mac:
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
 - **To use it in your browser,** turn on its Web UI. `~/.local/bin/kitchen web mac` opens the page and shows its login and password. [More about it](docs/web-ui.md).
-- **To change its settings, or turn on or off Shell, Telegram, the Web UI or what the agent may change by itself,** run the install command again.
+- **To change its settings, or what it may use,** run the install command again. Shell, Telegram, files, web pages, subagents and the rest are one list of boxes. [What each one gives the agent](docs/tools.md).
 - **To update it,** run the install command of the newer release. It shows what would change and asks. Memory, conversation and settings stay.
 - **To delete it** with its memory, conversation and keys: `~/.local/bin/kitchen delete mac`.
 - **To remove everything,** every agent of your account, kitchen and Connectome: `~/.local/bin/kitchen uninstall`.

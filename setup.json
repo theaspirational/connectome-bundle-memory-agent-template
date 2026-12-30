@@ -52,7 +52,7 @@
         }
       },
       "settings.shell": {
-        "label": "Shell",
+        "label": "Shell: commands on this computer",
         "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on later, run the install command again.",
         "default": "off",
         "choices": [
@@ -65,6 +65,132 @@
         "help": "Lets you write to the agent in Telegram, in a private chat that only you can use. You need a bot of your own (its token comes from @BotFather) and your numeric Telegram user ID.",
         "default": "off"
       },
+      "settings.files": {
+        "label": "Files: a folder of its own",
+        "help": "Lets the agent keep files in one folder, conversation/files in its own folder, and read, write and search them there. It reaches nothing outside that folder with these tools. You can put files there for it, and take what it made.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.web_pages": {
+        "label": "Web pages: reads a page by its address",
+        "help": "Lets the agent open an address and read the page as text, or ask the model a question about a page. It has no search engine. What a page says could try to talk the agent into something.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.code": {
+        "label": "Code: small scripts that call its other tools",
+        "help": "Lets the agent write a short script that calls its tools many times in one step, which is faster and cheaper for long chores. The script runs in a closed box: no files, no network and no programs, only the tools that the agent has anyway. This is not Shell.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.subagents": {
+        "label": "Subagents: helpers for one task each",
+        "help": "Lets the agent send off helpers, each with a task and a conversation of its own, and go on meanwhile. A helper has the agent's tools. It can search and read the memory and never changes it. Each one uses your model's limits beside the agent.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.quiet_chats": {
+        "label": "Quiet chats: a copy of it reads a noisy chat for a while",
+        "help": "Lets the agent stop listening to a chat for some time, as when it has work to finish. Whoever writes to it there meanwhile is read by a short-lived copy of the agent, which posts nothing, cannot change the memory and reports to the agent. Useful with several chats. Each look costs about as much as one message.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.chat_rules": {
+        "label": "Chat rules: which messages wake it",
+        "help": "Lets the agent set for each chat whether every message wakes it, only the ones that name it, or several together, go to sleep for a while, and show in a chat that it is writing. Without this, every message that a connector brings wakes it.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.outage_notes": {
+        "label": "Outage notes: says in the chat that it cannot answer",
+        "help": "When the model or the sign-in fails, or its limits are used up, whoever writes to the agent in a chat such as Telegram gets one short line that it cannot answer now. Without this, the message waits in silence.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.lessons": {
+        "label": "Lessons: a list of short rules beside its memory",
+        "help": "A second, simpler store: short lessons with tags and a score that the agent adds, finds and grades itself. Its memory does this work already, with a review and a history. The lessons have neither, and the two do not know of each other. For people who want both.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.lesson_recall": {
+        "label": "Lesson recall: brings fitting lessons before each answer",
+        "help": "Before each answer the model is asked up to two times more, which lessons fit the conversation, and those are put in front of the agent. It makes every message slower and cost more. Works with Lessons only.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.instructions": {
+        "label": "Instructions file: read at every message",
+        "help": "The agent is given the text of the file AGENTS.md in its folder of files with every message, so a change in it counts at once. You or the agent can write it. It is not part of the memory and nobody reviews it. Keep it short: it is paid for each time. Works with Files only.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.fleet": {
+        "label": "Child agents: whole agents that it starts",
+        "help": "Lets the agent start, watch, message and stop other agents, each a program of its own from a recipe file on this computer. A recipe says what its agent may do, so with one that has Shell the agent gets Shell through it. For people who write recipes.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.identity": {
+        "label": "Identity: signs in at servers that know Connectome agents",
+        "help": "Gives the agent a key of its own, kept in its folder. With an invitation from whoever runs the identity server (id.animalabs.ai) it can prove who it is to services there. Without an invitation it does nothing.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.reminders": {
+        "label": "Reminders: wakes by itself",
+        "help": "Lets the agent set reminders for itself and for you, and look every four hours whether something is due. The agent can change how often. Without this it only answers when somebody writes.",
+        "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.history_search": {
+        "label": "History search: finds old messages word for word",
+        "help": "Lets the agent search and read everything that was ever said in its conversation, also what no longer fits into its working room. Without this it has only its memory of it.",
+        "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
       "settings.self_manage": {
         "label": "Its own settings and connectors",
         "help": "Lets the agent change its own settings and connectors, add new ones and restart itself. A connector is a program, so the agent can then start programs on this computer with everything your account can do, also when Shell is off, and text that it reads could try to talk it into that. To turn it off later, run the install command again.",
@@ -75,7 +201,7 @@
         ]
       },
       "settings.web": {
-        "label": "Web UI",
+        "label": "Web UI: a page in your browser",
         "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
         "default": "off",
         "choices": [

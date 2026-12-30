@@ -89,6 +89,30 @@ def check_self_manage():
                       "/ownSettings": {"off": "read", "on": "all"}}, "what self_manage turns on")
 
 
+def check_tools():
+    """What the agent may use: off for an agent from before the box, except what every agent had, and each on a slot of its own."""
+    parameters, prompts = template["parameters"], template["install"]["prompts"]
+    had = {"reminders": "/modules/heartbeat", "history_search": "/modules/history"}
+    bound = {}
+    for slot in template["agent"]["bindings"]:
+        bound.setdefault(slot["value"], []).append(slot["at"])
+    boxes = [name for name, spec in parameters.items() if spec["kind"] == "toggle"]
+    for name in boxes:
+        spec = parameters[name]
+        require(spec["default"] == ("on" if name in had else "off"), "an agent without an answer to " + name)
+        require(prompts["settings." + name]["choices"] == ["off", "on"], "the answers of " + name)
+        require(f"| {prompts['settings.' + name]['label'].split(': ')[0]} |" in (root / "docs/tools.md").read_text(), "docs/tools.md: " + name)
+        require("connector" in spec or "module" in spec or "parameters." + name in bound, "what turns " + name + " on")
+        if "module" in spec:
+            require(isinstance(recipe["modules"][spec["module"]], dict), "the settings of the module of " + name)
+    for name, at in had.items():
+        require(bound["parameters." + name] == [at], name)
+    # What asks the model beside the conversation asks the agent's own.
+    require(sorted(bound["agent.model"]) == ["/modules/fetch/model", "/modules/retrieval/model", "/subconscious/model"], "the model of the tools")
+    require(recipe["modules"]["instructions"]["position"] == "afterUser", "instructions outside the memory's own text")
+    require("conversations" not in recipe, "one conversation")
+
+
 def check_web():
     """The Web UI: off until its person turns it on, on this computer only, and with the password by its name."""
     parameters = template["parameters"]
@@ -282,6 +306,7 @@ def main():
     check_prerequisites()
     check_questions()
     check_self_manage()
+    check_tools()
     check_web()
     check_context_size()
     check_review_timing()
