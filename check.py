@@ -4,6 +4,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -76,6 +77,32 @@ def check_questions():
         require(all(len(each["help"]) <= 400 for each in (prompt, asked[key])), "the length of the help of " + key)  # connectome-kitchen takes no more
         require(key == "name" or (prompt["label"] == asked[key]["label"] and prompt["help"].startswith(asked[key]["help"])),
                 "the words of " + key)
+
+
+def check_defaults():
+    """Enter alone answers every question: its default passes its own validation, for a model of any window that the template names too."""
+    asked = json.loads((root / "setup.json").read_text())["install"]["prompts"]
+    windows = sorted({size for route in template["agent"]["model_bindings"].values() for size in route["limits"].values()})
+    require(windows[0] == 200000, "the smallest window of a model")
+    for form in (template["install"]["prompts"], asked):
+        for key, prompt in form.items():
+            default, rules = prompt.get("default"), prompt.get("validation", {})
+            if default is None:
+                continue
+            require("choices" not in prompt or default in prompt["choices"], "the default of " + key + " is one of its answers")
+            require("pattern" not in rules or re.search(rules["pattern"], default), "the default of " + key + " passes its pattern")
+            if "min" not in rules:
+                continue
+            require(rules["min"] <= int(default) <= rules["max"], "the default of " + key + " is within its bounds")
+            for window in windows if rules.get("model") is True else ():
+                size = min(int(default), window)  # connectome-kitchen offers no more than the model takes
+                require(rules["min"] <= size, f"the default of {key} for a model of {window}")
+                for other, below in form.items():
+                    bound = below.get("validation", {}).get("below", {})
+                    if "settings." + bound.get("setting", "") == key:
+                        most, start = size - bound["by"], size * bound["start"] // 100
+                        offered = int(below["default"]) if int(below["default"]) <= most else min(start, most)
+                        require(below["validation"]["min"] <= offered <= most, f"the default of {other} for a model of {window}")
 
 
 def check_self_manage():
@@ -321,6 +348,7 @@ def main():
     verify_seed()
     check_prerequisites()
     check_questions()
+    check_defaults()
     check_self_manage()
     check_tools()
     check_web()

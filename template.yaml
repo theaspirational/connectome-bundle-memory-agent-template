@@ -832,7 +832,7 @@
         "help": "No request to the model goes past this, its reply included. OpenAI counts a request over 272000 tokens at a higher price, so 272000 is a good limit there. Lower makes a long conversation cheaper.",
         "default": "272000",
         "validation": {
-          "min": 400000,
+          "min": 100000,
           "max": 1000000,
           "model": true
         }
