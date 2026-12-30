@@ -241,7 +241,10 @@
           "no",
           "yes"
         ],
-        "alone": true
+        "alone": true,
+        "validation": {
+          "model": true
+        }
       },
       "settings.effort": {
         "label": "Reasoning effort",

@@ -46,13 +46,15 @@ What the model itself takes comes with the template, beside its models (`limits`
 
 With `pass_hard_limit: yes` a request may go past the hard limit, up to what the model takes, but only where the agent would otherwise have to stop in the middle of a task, or a Review could not be finished. The log and the agent's notices say each time that it did. A new agent does not, unless you say yes when you install it.
 
-An agent from before these settings has 60% and 100% of its old size (`context_max`) as its two limits, and may pass the hard one, as its Reviews did. An update at a terminal asks whether that stays so.
+An agent from before these settings has 60% and 100% of its old size (`context_max`) as its two limits, and may pass the hard one. Before, only its Reviews could. Now a long task may too, where it would otherwise have to stop. An update at a terminal asks whether you want that, and says so where nobody can be asked.
+
+A soft limit so close to the hard one that a Review could not end in time counts as a lower one. That is so from about 45000 tokens between them. With a hard limit of about 100000 or less a Review of a full conversation needs more room than that limit has. With the permission it takes that room past the limit, and without it Reviews start much earlier.
 
 ## Timeline and Idle Review
 
 Each credited Review writes one timeline page for the stretch it reviewed, under `notes/timeline/`. The Host sets its path, type, period and tags. The model writes only the text: what was decided, what is still open and the last exchange. After the window moves, the agent starts from the timeline entry for the last confirmed window when available. Topic searches leave timeline pages out. The agent finds them by searching with type `timeline`, among the records of some dates only if it gives `from` and `to`, and reads what happened between two dates with `memory--timeline`, which also lists what no Review went through.
 
-The agent does not wait until its conversation is full. A Pressure Review starts in the background once the conversation reaches the soft limit, and you can go on talking. If the conversation grows so far that under the hard limit there is only room for one long reply and the Review itself, a new message waits until the Review has ended: at 230544 of 272000. The next window opens with the timeline entry and the last turns word for word.
+The agent does not wait until its conversation is full. A Pressure Review starts in the background once the conversation reaches the soft limit, and you can go on talking. If the conversation grows so far that under the hard limit there is only room for one long reply and the Review itself, a new message waits until the Review has ended. With 272000 and a reply of 16384 tokens that is at 230544. The next window opens with the timeline entry and the last turns word for word.
 
 One result of a tool stays in the conversation up to 24000 characters, and the results of one round up to about 100000 together (`maxMessageTokens: 25000`). The agent is told what was cut. With the shell on, the whole result stays in a file that only your account can read, under `conversation/tool-results/` in the agent's folder, and the agent can read the rest with a command. Past 200 MB the oldest files go. With the shell off, what was cut is not kept.
 
