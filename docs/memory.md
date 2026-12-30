@@ -61,8 +61,10 @@ It is off, and then nothing of it is asked, written or offered. No live model ha
 
 ```sh
 kitchen stop NAME
-bun "$(find ~/connectome/NAME/system -path '*bundle-memory/scripts/facts-by-subject.ts' | head -1)" ~/connectome/NAME/memory --write
-git -C ~/connectome/NAME/memory commit -am 'Declare the type facts'
+script=$(find ~/connectome/NAME/system -path '*bundle-memory/scripts/facts-by-subject.ts' | head -1)
+for memory in ~/connectome/NAME/memory*; do
+  bun "$script" "$memory" --write && git -C "$memory" commit -am 'Declare the type facts'
+done
 ```
 
 Then add `"facts": "on",` under `"settings"` in `~/connectome/NAME/agent.yaml` and run:
@@ -72,7 +74,7 @@ kitchen prepare NAME
 kitchen start NAME
 ```
 
-The script declares the type of these pages in `meta/extraction-plan.md`. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `kitchen stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
+The script declares the type of these pages in `meta/extraction-plan.md`. Each conversation begun with `/session new` has a memory of its own beside the first, so it is done for all of them. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `kitchen stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
 
 To turn it off, set it to `"off"` with the agent stopped, then `kitchen prepare` and `kitchen start` again. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
 
