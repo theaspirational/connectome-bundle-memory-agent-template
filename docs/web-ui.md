@@ -39,7 +39,7 @@ They are in `agent.yaml` in the agent's folder. After a change, run the install 
 The password is beside the agent's other keys in the file under `secrets`, as `WEBUI_PASSWORD`. To have one of your own, for an agent called Mac:
 
 1. Stop the agent: `~/.local/bin/kitchen stop mac`
-2. Write the password there. It has 8 characters or more, only letters, digits, spaces and hyphens, and is no word from the agent's settings, like its name.
+2. Write the password there. Make it long, 15 characters or more, because nothing limits how often somebody may guess. It holds only letters, digits, spaces and hyphens, and is no word from the agent's settings, like its name.
 3. Delete the copies of the old one: `rm ~/connectome/mac/system/program/mac/builds/*/secrets.env`
 4. Start the agent, which makes that file anew: `~/.local/bin/kitchen start mac`
 
@@ -62,4 +62,3 @@ The agent's own tool for giving out read-only keys to its page is closed, so tha
 - **The network.** With `web_host: 0.0.0.0` everyone who can reach the computer can reach the page. The password and the conversation then travel unencrypted. For access from elsewhere use the `ssh` command above, or put a proxy with HTTPS in front of the page.
 - **Other accounts of the same computer** can reach the page too, and need the password. While the agent is stopped or runs without its page, one of them could listen on its port and be given the password by your browser. `kitchen web` sends the password only to the agent itself. If it says that another program has the port and you have signed in there since, turn the Web UI off and on again for a new password.
 - **Other web pages** that you have open cannot connect to it. But the browser loads pictures that messages link to from where they are, so their owner can see that you looked.
-- **Two agents in one browser** share the browser's cookies, since these do not tell ports apart. If one asks you to sign in again after you opened the other, do that, or open the second in another browser profile.
