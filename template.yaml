@@ -773,7 +773,7 @@
       },
       "settings.files": {
         "label": "Files: a folder of its own",
-        "help": "Lets the agent keep files in one folder, conversation/files in its own folder, and read, write and search them there. It reaches nothing outside that folder with these tools. You can put files there for it, and take what it made.",
+        "help": "Lets the agent keep files in one folder, conversation/files in its own folder, and read, write and search them there. With these tools it reaches nothing else, but for its own settings where you let it change those. You can put files there for it, and take what it made.",
         "default": "off",
         "choices": [
           "off",
@@ -854,7 +854,7 @@
       },
       "settings.instructions": {
         "label": "Instructions file: read at every message",
-        "help": "The agent is given the text of the file AGENTS.md in its folder of files with every message, so a change in it counts at once. You or the agent can write it. It is not part of the memory and nobody reviews it. Keep it short: it is paid for each time. Works with Files only.",
+        "help": "The agent is given the text of the file AGENTS.md in its folder of files with every message, so a change in it counts at once. There is none at first: write it, or tell the agent to write files/AGENTS.md. It is not part of the memory and nobody reviews it. Keep it short: it is paid for each time. Works with Files only.",
         "default": "off",
         "choices": [
           "off",
@@ -863,7 +863,7 @@
       },
       "settings.fleet": {
         "label": "Child agents: whole agents that it starts",
-        "help": "Lets the agent start, watch, message and stop other agents, each a program of its own from a recipe file on this computer. A recipe says what its agent may do, so with one that has Shell the agent gets Shell through it. For people who write recipes.",
+        "help": "Lets the agent start, watch, message and stop other agents, each a program of its own from a recipe. It can write a recipe itself or take one from a web address, and a recipe can start any program. So this gives what Shell gives, everything your account can do, also when Shell is off, and text that it reads could talk it into that.",
         "default": "off",
         "choices": [
           "off",

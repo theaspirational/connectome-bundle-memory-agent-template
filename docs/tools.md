@@ -6,7 +6,7 @@ The installer shows one list with a box for each of these. Up and down move, Spa
 | --- | --- | --- | --- |
 | Shell | Commands on this computer | off | [Before you turn on Shell](../README.md#before-you-turn-on-shell) |
 | Telegram | A private chat with you through your own bot | off | Needs a bot token and your numeric ID |
-| Files | One folder, `conversation/files` in its own folder, to keep files in, read, change and search | off | Nothing outside that folder. Pictures there can be looked at |
+| Files | One folder, `conversation/files` in its own folder, to keep files in, read, change and search | off | With these tools it reaches nothing else, but for its own settings where you let it change those. Pictures there can be looked at |
 | Web pages | Opens an address and reads the page as text | off | Not a search engine. A page can hold words that try to steer the agent |
 | Code | A short script that calls its other tools many times in one step | off | No files, network or programs: only the tools that it has anyway |
 | Subagents | Helpers with a task and a conversation of their own | off | They search and read the memory and never write it. Each uses your model's limits |
@@ -15,8 +15,8 @@ The installer shows one list with a box for each of these. Up and down move, Spa
 | Outage notes | One line in the chat when it cannot answer | off | |
 | Lessons | A second list of short rules with tags and a score | off | Not reviewed, and apart from its memory, which does the same work |
 | Lesson recall | Fitting lessons before each answer | off | Up to two more requests to the model for every message. Needs Lessons |
-| Instructions file | The text of `conversation/files/AGENTS.md` with every message | off | Not part of the memory. Needs Files |
-| Child agents | Starts and stops other agents from recipe files | off | A child has what its recipe gives it, also a shell |
+| Instructions file | The text of `conversation/files/AGENTS.md` with every message | off | There is no such file at first: write it, or tell the agent to. Not part of the memory. Needs Files |
+| Child agents | Starts and stops other agents from recipes, its own or from a web address | off | The same as Shell: a recipe can start any program with everything your account can do, and a child can reach the files of the memory. Text that the agent reads could talk it into that |
 | Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
 | Reminders | Reminders, and a look every four hours | on | |
 | History search | Old messages word for word | on | |
@@ -32,6 +32,8 @@ The memory belongs to one agent. Only its conversation is reviewed and only its 
 - **A helper** (`subagent--spawn`) starts with the prompt and the task that the agent gives it, and with nothing of the conversation.
 - **A fork** (`subagent--fork`) is a copy of the agent at that moment, with the same rules and the same conversation. It goes its own way, reports and ends.
 - **A reader** (Quiet chats) is a fork as well, for one look into a chat that the agent does not want to be disturbed by. It has only the tools for its report.
+
+None of them stops at the end of its room. Old results of tools are left out first, then the older messages become one summary, and the task stays word for word. A helper does that from 80% of the room that the agent has for its conversation, 115,000 tokens with the settings of the installer. A fork starts with the agent's conversation, so it waits until it has added 40,000 tokens of its own. Until then its requests begin exactly like the agent's, and the provider can take that part from its cache.
 
 ## What is not on the list
 
