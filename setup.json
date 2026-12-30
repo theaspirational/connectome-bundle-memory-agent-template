@@ -214,7 +214,7 @@
         "help": "No request to the model goes past this, its reply included. OpenAI counts a request over 272000 tokens at a higher price, so 272000 is a good limit there. Lower makes a long conversation cheaper.",
         "default": "272000",
         "validation": {
-          "min": 55000,
+          "min": 400000,
           "max": 1000000,
           "model": true
         }
@@ -224,7 +224,7 @@
         "help": "From this size on it sorts the conversation into its memory in the background while you go on talking, and a little earlier when you pause. Lower keeps each message cheaper. Higher keeps more of the conversation word for word.",
         "default": "160000",
         "validation": {
-          "min": 10000,
+          "min": 40000,
           "max": 500000,
           "below": {
             "setting": "context_hard_limit",

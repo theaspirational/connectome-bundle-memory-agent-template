@@ -48,7 +48,7 @@ With `pass_hard_limit: yes` a request may go past the hard limit, up to what the
 
 An agent from before these settings has 60% and 100% of its old size (`context_max`) as its two limits, and may pass the hard one. Before, only its Reviews could. Now a long task may too, where it would otherwise have to stop. An update at a terminal asks whether you want that, and says so where nobody can be asked.
 
-A soft limit so close to the hard one that a Review could not end in time counts as a lower one. That is so from about 45000 tokens between them. With a hard limit of about 100000 or less a Review of a full conversation needs more room than that limit has. With the permission it takes that room past the limit, and without it Reviews start much earlier.
+A soft limit so close to the hard one that a Review could not end in time counts as a lower one. That is so from about 45000 tokens between them. With a hard limit of about 100000 or less a Review of a full conversation needs more room than that limit has. With the permission it takes that room past the limit, and without it Reviews start much earlier. So the installer takes a hard limit from 100000 and a soft one from 40000. Smaller ones that an agent has already stay.
 
 ## Timeline and Idle Review
 
