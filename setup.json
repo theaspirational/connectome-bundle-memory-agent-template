@@ -69,8 +69,7 @@
           "Bundle Memory: notes by subject, and a timeline of what happened",
           "Bundle Memory with Autobiographical: the same notes, and summaries in place of the timeline",
           "Autobiographical alone: summaries, no notes"
-        ],
-        "required": true
+        ]
       },
       "settings.shell": {
         "label": "Shell: commands on this computer",

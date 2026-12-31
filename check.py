@@ -229,7 +229,7 @@ def check_kinds():
     setup = json.loads((root / "setup.json").read_text())
     for form in (template, setup):
         prompt = form["install"]["prompts"]["settings.memory"]
-        require(prompt["default"] == "bundle-memory" and prompt["choices"] == ["bundle-memory", *kinds] and len(prompt["labels"]) == 3, "the question about memory")
+        require("required" not in prompt and prompt["default"] == "bundle-memory" and prompt["choices"] == ["bundle-memory", *kinds] and len(prompt["labels"]) == 3, "the question about memory")
         require(all(key in form["install"]["prompts"] for each in kinds.values() for key in [*each["without"].get("prompts", []), *each["prompts"]]), "the questions of the other kinds")
     require(all(len(prompt.get("help", "")) <= 400 for each in kinds.values() for prompt in each["prompts"].values()), "the length of a help")
     require(len({"bundle-memory", *(each["profile"] for each in kinds.values())}) == 3, "a profile of its own for each kind")
@@ -241,15 +241,15 @@ def check_kinds():
                                           native + "/v1IdleReview/fold", *(native + "/" + key for key in timeline)}, "the recipe with summaries")
     require(both["agent"]["strategy"]["type"] == "bundle-memory-autobiographical", "the strategy with summaries")
     words = both["extensions"]["bundle-memory"]["config"]
-    require(not re.search("timeline|idle_work|open record", words["reviewInstructions"] + words["nativeReview"]["v1IdleReview"]["instructions"]), "no timeline in the instructions with summaries")
-    require(differences(recipe, alone) == {"/name", "/extensions", "/mcpServers/memory", "/subconscious/voice", "/agent/systemPrompt", "/agent/contextBudgetTokens", "/agent/strategy/type",
-                                           "/agent/strategy/maxMessageTokens", *("/agent/" + key for key in ("contextSoftLimit", "contextHardLimit", "providerModelLimit", "mayPassHardLimit"))}, "the recipe of summaries alone")
+    require(not re.search("timeline|idle_work|open record|host's list|host lists", words["reviewInstructions"] + words["nativeReview"]["v1IdleReview"]["instructions"]), "no timeline in the instructions with summaries")
+    require(differences(recipe, alone) == {"/name", "/extensions", "/mcpServers/memory", "/subconscious/voice", "/agent/systemPrompt", "/agent/strategy/type",
+                                           "/agent/strategy/maxMessageTokens", "/agent/contextSoftLimit", "/agent/mayPassHardLimit"}, "the recipe of summaries alone")
     require(alone["agent"]["strategy"] == {"type": "autobiographical"} and "emory" not in json.dumps(alone), "summaries alone")
     named = setup["name_in_prompt"]
     require(named["variant"] == "summaries" and named["parameter"] == "display_name" and named["text"] == setup["first_note"]["lines"][-1], "the name of an agent without notes")
     # Enter alone answers their questions too.
-    size = kinds["summaries"]["prompts"]["settings.context_soft_limit"]["validation"]
-    require(size["min"] <= int(template["install"]["prompts"]["settings.context_soft_limit"]["default"]) <= size["max"] and "below" not in size, "the size of a conversation without notes")
+    asked = kinds["summaries"]["prompts"]["settings.context_hard_limit"]
+    require(asked["validation"]["min"] <= int(asked["default"]) <= asked["validation"]["max"] and asked["validation"]["model"] is True, "the size of a conversation without notes")
 
 
 def check_docs():

@@ -801,7 +801,7 @@
       "bundle-memory-with-summaries": {
         "recipe": {
           "input": "recipe-with-summaries.json",
-          "sha256": "3171d538f131dffd601f09574de0eb12b83a0a4d89d5cebec392d93a0f2387c9"
+          "sha256": "ee33578674f36bf7838f839637fefa1fa086ffe7a58b270047f5c87538d78d09"
         },
         "profile": "bundle-memory-with-summaries",
         "without": {
@@ -825,7 +825,7 @@
       "summaries": {
         "recipe": {
           "input": "recipe-summaries.json",
-          "sha256": "da0522672cb0323617ac9c723fe1f4183106ba2859e7b3070533a1baf2f171a8"
+          "sha256": "2fdb7647ae875a5374a59ac8c861fe5e0733e1021965d47c7891f2b676e52ca5"
         },
         "profile": "summaries",
         "plugin": {
@@ -841,8 +841,6 @@
             "/extensions/bundle-memory",
             "/mcpServers/memory",
             "/agent/contextSoftLimit",
-            "/agent/contextHardLimit",
-            "/agent/providerModelLimit",
             "/agent/mayPassHardLimit"
           ],
           "state": [
@@ -854,23 +852,18 @@
           "prompts": [
             "git.name",
             "git.email",
-            "settings.context_hard_limit",
+            "settings.context_soft_limit",
             "settings.pass_hard_limit"
           ]
         },
-        "bindings": [
-          {
-            "at": "/agent/contextBudgetTokens",
-            "value": "parameters.context_soft_limit"
-          }
-        ],
         "prompts": {
-          "settings.context_soft_limit": {
+          "settings.context_hard_limit": {
             "label": "How much conversation it carries at once, in tokens",
             "help": "No request to the model goes past this, its reply included. As it fills, older conversation is folded into summaries, and the newest stays word for word. More keeps more word for word and makes each message cost more.",
+            "default": "160000",
             "validation": {
               "min": 55000,
-              "max": 900000,
+              "max": 1000000,
               "model": true
             }
           },
@@ -881,6 +874,7 @@
             "help": "Lets the agent stop listening to a chat for some time, as when it has work to finish. Whoever writes to it there meanwhile is read by a short-lived copy of the agent, which posts nothing and reports to the agent. Useful with several chats. Each look costs about as much as one message."
           },
           "settings.lessons": {
+            "label": "Lessons: a list of short rules",
             "help": "A list of short rules with tags and a score that the agent adds, finds and grades itself, and that stays when the conversation it came from is long folded away. Nobody reviews it."
           },
           "settings.instructions": {
@@ -920,8 +914,7 @@
           "Bundle Memory: notes by subject, and a timeline of what happened",
           "Bundle Memory with Autobiographical: the same notes, and summaries in place of the timeline",
           "Autobiographical alone: summaries, no notes"
-        ],
-        "required": true
+        ]
       },
       "git.name": {
         "label": "Author name in the memory's history",
