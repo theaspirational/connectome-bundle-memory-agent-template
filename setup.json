@@ -58,7 +58,8 @@
       },
       "settings.memory": {
         "label": "How should the agent remember?",
-        "help": "Notes are files with a Git history that the agent sorts by subject and looks up later. Summaries stay in the conversation, and older ones are folded into shorter ones. Bundle Memory alone costs the least of the two that keep notes. You choose this once: an agent stays as it was installed, and for another way you install another agent.",
+        "help": "Notes are files with a Git history that the agent sorts by subject and looks up later. Summaries stay in the conversation, and older ones are folded into shorter ones. You choose this once: an agent stays as it was installed, and for another way you install another agent.",
+        "warning": "Turning on both memories together (answer 2) is NOT RECOMMENDED. It uses a very large number of tokens, because each memory writes its own record of the same conversation. In a test with a stand-in model it used about 2.6 times as many as Bundle Memory alone. With a real model it can be more or less.",
         "default": "bundle-memory",
         "choices": [
           "bundle-memory",
@@ -67,7 +68,7 @@
         ],
         "labels": [
           "Bundle Memory: notes by subject, and a timeline of what happened",
-          "Bundle Memory with Autobiographical: the same notes, and summaries",
+          "Bundle Memory with Autobiographical: NOT RECOMMENDED, very many tokens",
           "Autobiographical alone: summaries, no notes"
         ]
       },

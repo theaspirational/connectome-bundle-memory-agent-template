@@ -229,7 +229,7 @@ def check_kinds():
     setup = json.loads((root / "setup.json").read_text())
     for form in (template, setup):
         prompt = form["install"]["prompts"]["settings.memory"]
-        require("required" not in prompt and prompt["default"] == "bundle-memory" and prompt["choices"] == ["bundle-memory", *kinds] and len(prompt["labels"]) == 3, "the question about memory")
+        require("required" not in prompt and "NOT RECOMMENDED" in prompt["warning"] and "NOT RECOMMENDED" in prompt["labels"][1] and prompt["default"] == "bundle-memory" and prompt["choices"] == ["bundle-memory", *kinds] and len(prompt["labels"]) == 3, "the question about memory")
         require(all(key in form["install"]["prompts"] for each in kinds.values() for key in [*each["without"].get("prompts", []), *each["prompts"]]), "the questions of the other kinds")
     require(all(len(prompt.get("help", "")) <= 400 for each in kinds.values() for prompt in each["prompts"].values()), "the length of a help")
     require(len({"bundle-memory", *(each["profile"] for each in kinds.values())}) == 3, "a profile of its own for each kind")
