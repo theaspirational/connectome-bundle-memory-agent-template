@@ -4,6 +4,21 @@ Bundle Memory is the working title of an experimental memory extension for Conne
 
 The notes are a folder with a Git history: `memory` in the agent's folder, for example `~/connectome/mac/memory`. Open it with any editor. An agent from v0.1.0-rc.5 or earlier has it in `~/.local/share/connectome-state/<name>/pack`.
 
+## Three ways to remember
+
+The installer asks first how the agent is to remember. Enter takes Bundle Memory. The rest of this page is about that, and says where the second way differs.
+
+| Answer | What the agent keeps | What the model gets, in this order |
+| --- | --- | --- |
+| Bundle Memory | Notes by subject, and a timeline page for each stretch of conversation | `dna/`, `core/`, the last timeline entry, the newest conversation |
+| Bundle Memory with Autobiographical | The same notes. What happened is kept in summaries, and no timeline is written | `dna/`, `core/`, the summaries, the newest conversation |
+| Autobiographical alone | Summaries, in the conversation. No notes, no memory folder | A short system prompt, the summaries, the newest conversation |
+
+- **You choose once.** An agent stays as it was installed, and an update never asks. An agent from before the question has Bundle Memory. For another way, install another agent beside it.
+- **What it costs.** A stand-in for a model was given the same conversation three times, 16 long answers with small limits, and the tokens sent to the model were counted at the price of an uncached one: 192000 for Bundle Memory, 341000 for Autobiographical alone, 496000 for both together. A real model and larger limits will give other figures. Summaries are requests of their own, and with both ways together a change of a core rule makes the next request pay for the summaries anew.
+- **With both together** the soft limit is where the agent sorts the conversation into notes and folds the older part into summaries. The search of the timeline, `memory--timeline`, the handoff between windows and the setting `facts` are not there. What was said word for word is found with the search of its history. There is no list of pages for Idle Review: the agent looks for what needs tidying itself.
+- **With Autobiographical alone** there is one number for the size of the conversation, 160000 tokens unless you change it. There is nothing to back up with `connectome remote`. The agent's name and its first rules are in its system prompt, in the recipe.
+
 ## Organize your own notes
 
 Edit the pack of your installed agent. The [starter tree](../seed/) is a reference. connectome-kitchen gives each new pack its own identity.

@@ -18,7 +18,7 @@ On a Mac with Apple silicon (macOS 13 or newer), or on Ubuntu 24.04 x86-64:
 sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-agent-template/releases/download/v0.1.0-rc.7/install.sh)"
 ```
 
-It first shows what it will put on your computer, where, and why. Nothing is installed until you say yes. Then you choose how the agent gets to its model, give it a name, any name in any language, and can start talking to it.
+It first shows what it will put on your computer, where, and why. Nothing is installed until you say yes. Then you choose how the agent is to remember and how it gets to its model, give it a name, any name in any language, and can start talking to it.
 
 You need an account with a model provider: a ChatGPT subscription, a Claude API key or subscription token, or a Codex gateway. You need an administrator password once. On a Mac, Git comes with Apple's Command Line Tools (`xcode-select --install`).
 
@@ -27,7 +27,7 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 | Part | What it is for |
 | --- | --- |
 | Connectome | The agent itself: Host, Agent Framework, Context Manager and Membrane, these four modified, and Chronicle, which keeps the conversation |
-| Bundle Memory with OKFy | An experimental memory extension. Bundle Memory is a working title. [How this agent remembers](docs/memory.md), and [how an older agent moves here](docs/moving.md) |
+| Bundle Memory with OKFy | An experimental memory extension, and the first of [three ways to remember](docs/memory.md#three-ways-to-remember) that the installer offers. Bundle Memory is a working title. [How this agent remembers](docs/memory.md), and [how an older agent moves here](docs/moving.md) |
 | Shell and Telegram | Commands on this computer, ticked in the installer until you take the tick away, and chats with the agent in Telegram, off until you turn them on |
 | Web UI | A page for your browser with everything of the agent, ticked in the installer. [What it does](docs/web-ui.md) |
 | connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `connectome` |
@@ -98,7 +98,7 @@ To make your own version, copy this repository and change
 
 | File | What it decides |
 | --- | --- |
-| [recipe.json](recipe.json) | How the agent works: its extensions, its limits, when it reviews its memory |
+| [recipe.json](recipe.json) | How the agent works: its extensions, its limits, when it reviews its memory. `recipe-with-summaries.json` and `recipe-summaries.json` are those of the other two ways to remember |
 | [seed/](seed/), as `seed.bundle` | What a new agent knows on its first day: who it is, its rules, its first notes |
 | [template.yaml](template.yaml) | The exact versions and checksums, the models on offer, the connectors, the settings |
 | [setup.json](setup.json) | What the installer asks, in which words, with which defaults |
