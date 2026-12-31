@@ -60,6 +60,10 @@
       "kind": "sha256",
       "default": "d0d178f147c3ff680b216ce22b9fd8302f0e5246519a134143395b04220251d4"
     },
+    "memory": {
+      "kind": "word",
+      "default": "bundle-memory"
+    },
     "effort": {
       "kind": "word",
       "default": "high"
@@ -791,6 +795,107 @@
       "commit": "0cdbdd45daa9caaaab6c4dabf231a215f802e48f"
     }
   },
+  "variants": {
+    "setting": "memory",
+    "of": {
+      "bundle-memory-with-summaries": {
+        "recipe": {
+          "input": "recipe-with-summaries.json",
+          "sha256": "3171d538f131dffd601f09574de0eb12b83a0a4d89d5cebec392d93a0f2387c9"
+        },
+        "profile": "bundle-memory-with-summaries",
+        "without": {
+          "bindings": [
+            "/extensions/bundle-memory/config/facts"
+          ]
+        },
+        "seeds": {
+          "pack": {
+            "input": "seed-with-summaries.bundle",
+            "sha256": "ff824e9666ff7834c79fe5be4489be93c5c5be1de1bb6af60dc6f8f796aa1549",
+            "commit": "744eae6d560023188ffa3dea3a3ec863d0525a30"
+          }
+        },
+        "prompts": {
+          "settings.context_soft_limit": {
+            "help": "From this size on it sorts the conversation into its notes and folds the older part into summaries, in the background while you go on talking. Lower keeps each message cheaper. Higher keeps more of the conversation word for word."
+          }
+        }
+      },
+      "summaries": {
+        "recipe": {
+          "input": "recipe-summaries.json",
+          "sha256": "da0522672cb0323617ac9c723fe1f4183106ba2859e7b3070533a1baf2f171a8"
+        },
+        "profile": "summaries",
+        "plugin": {
+          "config": {
+            "pack": false
+          },
+          "readback": [
+            "data_dir"
+          ]
+        },
+        "without": {
+          "bindings": [
+            "/extensions/bundle-memory",
+            "/mcpServers/memory",
+            "/agent/contextSoftLimit",
+            "/agent/contextHardLimit",
+            "/agent/providerModelLimit",
+            "/agent/mayPassHardLimit"
+          ],
+          "state": [
+            "pack"
+          ],
+          "externals": [
+            "memory"
+          ],
+          "prompts": [
+            "git.name",
+            "git.email",
+            "settings.context_hard_limit",
+            "settings.pass_hard_limit"
+          ]
+        },
+        "bindings": [
+          {
+            "at": "/agent/contextBudgetTokens",
+            "value": "parameters.context_soft_limit"
+          }
+        ],
+        "prompts": {
+          "settings.context_soft_limit": {
+            "label": "How much conversation it carries at once, in tokens",
+            "help": "No request to the model goes past this, its reply included. As it fills, older conversation is folded into summaries, and the newest stays word for word. More keeps more word for word and makes each message cost more.",
+            "validation": {
+              "min": 55000,
+              "max": 900000,
+              "model": true
+            }
+          },
+          "settings.subagents": {
+            "help": "Lets the agent send off helpers, each with a task and a conversation of its own, and go on meanwhile. A helper has the agent's tools. Each one uses your model's limits beside the agent."
+          },
+          "settings.quiet_chats": {
+            "help": "Lets the agent stop listening to a chat for some time, as when it has work to finish. Whoever writes to it there meanwhile is read by a short-lived copy of the agent, which posts nothing and reports to the agent. Useful with several chats. Each look costs about as much as one message."
+          },
+          "settings.lessons": {
+            "help": "A list of short rules with tags and a score that the agent adds, finds and grades itself, and that stays when the conversation it came from is long folded away. Nobody reviews it."
+          },
+          "settings.instructions": {
+            "help": "The agent is given the text of the file AGENTS.md in its folder of files with every message, so a change in it counts at once. There is none at first: write it, or tell the agent to write files/AGENTS.md. Keep it short: it is paid for each time. Works with Files only."
+          },
+          "settings.history_search": {
+            "help": "Lets the agent search and read everything that was ever said in its conversation, also what no longer fits into its working room. Without this it has only its summaries of it."
+          },
+          "settings.web": {
+            "help": "A page in your browser with everything of the agent: its conversation, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again."
+          }
+        }
+      }
+    }
+  },
   "install": {
     "remote": "pack",
     "prompts": {
@@ -801,6 +906,22 @@
         "validation": {
           "pattern": "^[a-z][a-z0-9-]{0,30}$"
         }
+      },
+      "settings.memory": {
+        "label": "How should the agent remember?",
+        "help": "Notes are files with a Git history that the agent sorts by subject and looks up later. Summaries stay in the conversation, and older ones are folded into shorter ones. Bundle Memory alone costs the least of the two that keep notes. You choose this once: an agent stays as it was installed, and for another way you install another agent.",
+        "default": "bundle-memory",
+        "choices": [
+          "bundle-memory",
+          "bundle-memory-with-summaries",
+          "summaries"
+        ],
+        "labels": [
+          "Bundle Memory: notes by subject, and a timeline of what happened",
+          "Bundle Memory with Autobiographical: the same notes, and summaries in place of the timeline",
+          "Autobiographical alone: summaries, no notes"
+        ],
+        "required": true
       },
       "git.name": {
         "label": "Author name in the memory's history",

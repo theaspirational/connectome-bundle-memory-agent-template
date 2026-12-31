@@ -22,6 +22,7 @@ VERSION = "v0.1.0-rc.4"
 # This release publishes only the inputs that changed. The others keep their rc.3 URLs and digests.
 REUSED = "v0.1.0-rc.3"
 CHANGED = {"okfy.gz", *(template["pins"]["packages"][name]["input"] for name in ("agent-framework", "context-manager"))}
+TRACKED = {"recipe.json", "recipe-with-summaries.json", "recipe-summaries.json", "seed.bundle", "seed-with-summaries.bundle"}
 PUBLIC_BRANCHES = {"kitchen": "main", "kitchen plugin": "main", "membrane": "bundle-memory",
                    **dict.fromkeys(("memory", "host", "agent-framework", "context-manager"), "release/" + VERSION)}
 
@@ -42,6 +43,19 @@ def verify_seed():
         require(git(tmp, "rev-parse", "refs/heads/main") == pin["commit"], "seed commit")
         require(git(tmp, "rev-parse", pin["commit"] + "^{tree}") ==
                 git(root, "rev-parse", "HEAD:seed"), "seed tree")
+        head = {path: git(root, "rev-parse", "HEAD:seed/" + path) for path in git(root, "ls-tree", "-r", "--name-only", "HEAD:seed").splitlines()}
+    # The seed of the agent that keeps summaries too: the same but for the pages in seed-with-summaries/.
+    changed = git(root, "ls-tree", "-r", "--name-only", "HEAD:seed-with-summaries").splitlines()
+    require(set(changed) <= head.keys(), "the pages of seed-with-summaries")
+    pin = template["variants"]["of"]["bundle-memory-with-summaries"]["seeds"]["pack"]
+    with tempfile.TemporaryDirectory() as tmp:
+        git(root, "clone", "--quiet", "--bare", "--", str(root / pin["input"]), tmp)
+        require(git(tmp, "rev-parse", "refs/heads/main") == pin["commit"], "seed commit with summaries")
+        have = {path: git(tmp, "rev-parse", pin["commit"] + ":" + path) for path in git(tmp, "ls-tree", "-r", "--name-only", pin["commit"]).splitlines()}
+        require(have == {**head, **{path: git(root, "rev-parse", "HEAD:seed-with-summaries/" + path) for path in changed}}, "seed tree with summaries")
+        for path in have:
+            text = git(tmp, "show", pin["commit"] + ":" + path)
+            require(path == "protocols/memory.md" or "timeline" not in text, "no timeline in the seed with summaries: " + path)
     require("bundle_uid:" not in (root / "seed/meta/purpose.md").read_text(), "fresh UID")
     require("ownerAdoption" not in recipe["extensions"]["bundle-memory"]["config"], "fresh pack")
 
@@ -199,6 +213,45 @@ def check_context_size():
     require(not {"v1PressureStartPercent", "v1EarlyStartPercent", "reviewCeilingTokens"} & native.keys(), "figures that follow from the limits")
 
 
+def differences(one, other, at=""):
+    """The slots, as JSON pointers, in which two recipes differ."""
+    if isinstance(one, dict) and isinstance(other, dict):
+        return {each for key in one.keys() | other.keys() for each in
+                (differences(one[key], other[key], at + "/" + key) if key in one and key in other else {at + "/" + key})}
+    return set() if one == other else {at}
+
+
+def check_kinds():
+    """How the agent remembers is one question. An agent without an answer has Bundle Memory alone, as before the question, and the
+    recipes of the other two are that recipe but for what makes the difference."""
+    kinds = template["variants"]["of"]
+    require(template["variants"]["setting"] == "memory" and template["parameters"]["memory"] == {"kind": "word", "default": "bundle-memory"}, "an agent without an answer to memory")
+    setup = json.loads((root / "setup.json").read_text())
+    for form in (template, setup):
+        prompt = form["install"]["prompts"]["settings.memory"]
+        require(prompt["default"] == "bundle-memory" and prompt["choices"] == ["bundle-memory", *kinds] and len(prompt["labels"]) == 3, "the question about memory")
+        require(all(key in form["install"]["prompts"] for each in kinds.values() for key in [*each["without"].get("prompts", []), *each["prompts"]]), "the questions of the other kinds")
+    require(all(len(prompt.get("help", "")) <= 400 for each in kinds.values() for prompt in each["prompts"].values()), "the length of a help")
+    require(len({"bundle-memory", *(each["profile"] for each in kinds.values())}) == 3, "a profile of its own for each kind")
+    of = {kind: json.loads((root / each["recipe"]["input"]).read_text()) for kind, each in kinds.items()}
+    config, native = "/extensions/bundle-memory/config", "/extensions/bundle-memory/config/nativeReview"
+    both, alone = of["bundle-memory-with-summaries"], of["summaries"]
+    timeline = ["v1Handoff", "v1HandoffWake", "v1TimelineTool", "v1TimelineFiles", "v1LatestTimelineEntry", "v1TimelineHandoffInstructions"]
+    require(differences(recipe, both) == {"/name", "/agent/strategy/type", config + "/facts", config + "/reviewInstructions", native + "/v1IdleReview/instructions",
+                                          native + "/v1IdleReview/fold", *(native + "/" + key for key in timeline)}, "the recipe with summaries")
+    require(both["agent"]["strategy"]["type"] == "bundle-memory-autobiographical", "the strategy with summaries")
+    words = both["extensions"]["bundle-memory"]["config"]
+    require(not re.search("timeline|idle_work|open record", words["reviewInstructions"] + words["nativeReview"]["v1IdleReview"]["instructions"]), "no timeline in the instructions with summaries")
+    require(differences(recipe, alone) == {"/name", "/extensions", "/mcpServers/memory", "/subconscious/voice", "/agent/systemPrompt", "/agent/contextBudgetTokens", "/agent/strategy/type",
+                                           "/agent/strategy/maxMessageTokens", *("/agent/" + key for key in ("contextSoftLimit", "contextHardLimit", "providerModelLimit", "mayPassHardLimit"))}, "the recipe of summaries alone")
+    require(alone["agent"]["strategy"] == {"type": "autobiographical"} and "emory" not in json.dumps(alone), "summaries alone")
+    named = setup["name_in_prompt"]
+    require(named["variant"] == "summaries" and named["parameter"] == "display_name" and named["text"] == setup["first_note"]["lines"][-1], "the name of an agent without notes")
+    # Enter alone answers their questions too.
+    size = kinds["summaries"]["prompts"]["settings.context_soft_limit"]["validation"]
+    require(size["min"] <= int(template["install"]["prompts"]["settings.context_soft_limit"]["default"]) <= size["max"] and "below" not in size, "the size of a conversation without notes")
+
+
 def check_docs():
     """The digests that docs/git-form.md lists, and that it and the README say so while the pins are of an older release than the recipe."""
     text = (root / "docs/git-form.md").read_text()
@@ -243,6 +296,9 @@ def inputs():
     yield from pins["packages"].values()
     yield template["agent"]["recipe"]
     yield template["state"]["pack"]["seed"]
+    for kind in template["variants"]["of"].values():
+        yield kind["recipe"]
+        yield from kind.get("seeds", {}).values()
     for binding in template["agent"]["model_bindings"].values():
         yield binding["plugin"]
     for name, external in template["externals"].items():
@@ -365,6 +421,7 @@ def main():
     check_web()
     check_context_size()
     check_review_timing()
+    check_kinds()
     behind = check_docs()
     require(recipe["extensions"]["bundle-memory"]["source"]["ref"] ==
             sources["host"]["extension"]["runtime_commit"], "extension")
@@ -413,7 +470,7 @@ def main():
             require(seen[name] == (url, sha), name)
             continue
         seen[name] = url, sha
-        if name in ("recipe.json", "seed.bundle"):
+        if name in TRACKED:
             require(not url and hashlib.sha256((root / name).read_bytes()).hexdigest() == sha, name)
         elif not url:
             missing.append(name)

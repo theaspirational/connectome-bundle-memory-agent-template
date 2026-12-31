@@ -33,6 +33,11 @@
       "Your name is {}. The person who set you up chose it. They can give you another one at any time."
     ]
   },
+  "name_in_prompt": {
+    "variant": "summaries",
+    "parameter": "display_name",
+    "text": "Your name is {}. The person who set you up chose it. They can give you another one at any time."
+  },
   "install": {
     "remote": "pack",
     "chat": true,
@@ -50,6 +55,22 @@
         "validation": {
           "pattern": "^[a-z][a-z0-9-]{0,30}$"
         }
+      },
+      "settings.memory": {
+        "label": "How should the agent remember?",
+        "help": "Notes are files with a Git history that the agent sorts by subject and looks up later. Summaries stay in the conversation, and older ones are folded into shorter ones. Bundle Memory alone costs the least of the two that keep notes. You choose this once: an agent stays as it was installed, and for another way you install another agent.",
+        "default": "bundle-memory",
+        "choices": [
+          "bundle-memory",
+          "bundle-memory-with-summaries",
+          "summaries"
+        ],
+        "labels": [
+          "Bundle Memory: notes by subject, and a timeline of what happened",
+          "Bundle Memory with Autobiographical: the same notes, and summaries in place of the timeline",
+          "Autobiographical alone: summaries, no notes"
+        ],
+        "required": true
       },
       "settings.shell": {
         "label": "Shell: commands on this computer",
