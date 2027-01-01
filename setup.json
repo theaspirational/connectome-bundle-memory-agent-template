@@ -343,7 +343,7 @@
       "settings.browser": {
         "label": "Browser: opens and uses web pages",
         "menu": "connectors",
-        "help": "Lets the agent open web pages, read them, click, type, and download files into its folder, in a window that you can watch. A page can try to talk it into something, and it can use whatever that browser is signed in to. It opens no page of this computer or of your home network. With Shell on, it can get around that. You choose the browser next.",
+        "help": "Lets the agent open web pages, read them, click, type, and download files into its folder, in a window that you can watch. A page can try to talk it into something, and it can use whatever that browser is signed in to. It opens no page of this computer or of the network it is in. With Shell on, it can get around that. You choose the browser next.",
         "default": "off",
         "choices": [
           "off",
