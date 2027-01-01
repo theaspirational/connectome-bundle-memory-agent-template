@@ -23,6 +23,8 @@ For a new agent the boxes marked "on" are ticked already, and Enter alone takes 
 | Reminders | Reminders, and a look every four hours | on | |
 | History search | Old messages word for word | on | |
 | Its own settings and connectors | Changes both and restarts itself | on | [What the agent may change by itself](../README.md#what-the-agent-may-change-by-itself) |
+| Its own program | Changes a copy of Connectome itself and, after your yes, runs on it | off | [When the agent changes its own program](../README.md#when-the-agent-changes-its-own-program). Needs Files or Shell to edit the copy |
+| Its own program without asking | The same, and nobody is asked | off | Up to five times a day. You see a change only afterwards. Needs Its own program |
 
 ## Connectors
 

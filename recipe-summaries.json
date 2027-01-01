@@ -72,6 +72,10 @@
     },
     "ttsRelay": false,
     "selfRestart": null,
+    "ownCode": {
+      "on": null,
+      "alone": null
+    },
     "fetch": {
       "model": null
     }
