@@ -17,7 +17,7 @@ The installer asks first how the agent is to remember. Enter takes Bundle Memory
 - **Both together are not recommended.** They use a very large number of tokens, because each memory writes its own record of the same conversation. The installer warns of it above the question.
 - **You choose once.** An agent stays as it was installed, and an update never asks. An agent from before the question has Bundle Memory. For another way, install another agent beside it.
 - **What it costs.** A stand-in for a model was given the same conversation three times, 16 long answers with small limits, and the tokens sent to the model were counted at the price of an uncached one: 192000 for Bundle Memory, 341000 for Autobiographical alone, 496000 for both together. A real model and larger limits will give other figures. Summaries are requests of their own, and with both ways together a change of a core rule makes the next request pay for the summaries anew.
-- **With both together** the soft limit is where the agent sorts the conversation into notes and folds the older part into summaries. The search of the timeline, `memory--timeline`, the handoff between windows and the setting `facts` are not there. What was said word for word is found with the search of its history. There is no list of pages for Idle Review: the agent looks for what needs tidying itself.
+- **With both together** the soft limit is where the agent sorts the conversation into notes and folds the older part into summaries. The search of the timeline, `memory--timeline`, the handoff between windows and the settings `facts` and `rules` are not there. What was said word for word is found with the search of its history. There is no list of pages for Idle Review: the agent looks for what needs tidying itself.
 - **With Autobiographical alone** there is one number for the size of the conversation, 160000 tokens unless you change it. There is nothing to back up with `connectome remote`. The agent's name and its first rules are in its system prompt, in the recipe.
 
 ## Organize your own notes
@@ -108,6 +108,30 @@ connectome start NAME
 The script declares the type of these pages in `meta/extraction-plan.md`. Each conversation begun with `/session new` has a memory of its own beside the first, so it is done for all of them. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `connectome stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
 
 To turn it off, set it to `"off"` with the agent stopped, then `connectome prepare` and `connectome start` again. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
+
+### Rules over facts
+
+With the setting `rules` on as well, the Reviews also give events, dated rows of what happened, and rules that say what follows from facts and events: what is late, how much there was in all, what to remind you of and when. The Host works them out each time it is asked. The agent's search says what follows from them about what it is asked for, and `memory--rules` answers a question of its own and lists the reminders to come.
+
+Rules stand on pages by topic under `notes/rules/`, in code blocks marked `prolog`, which GitHub and most viewers color. Any text may stand between the blocks, and you can write and edit both:
+
+````
+```prolog
+% a medicine is taken until it is called off
+starts active(T) on D :- takes(T) on D.
+ends active(T) on D :- stopped(T) on D.
+expects stopped(medicine).
+remind("take", T, Dose) on time(today, C) :- active(T), value(T, "hour", C), value(T, "dose", Dose).
+```
+````
+
+Events stand on the page of their subject under `notes/facts/`, in a table of their own. A name that no row and no rule has is an error that names the nearest one, until a line `expects` it; the rules that rest on it then say nothing, and nothing else changes.
+
+At the time of a `remind` the agent is woken and tells you in the place where you talk with it. What fell due while it was off is told once when it is back, with the time it was due, for the last day. `remind` waits for the end of quiet hours, which you tell the agent in words and it keeps as the fact `reminders`, `quiet hours`, `22:00-08:00`; an `alarm` does not wait. A reminder that an edit broke is told to you once. Of medicines the agent repeats what you said and gives no advice on a dose: do not rely on it alone for one that must not be missed.
+
+Two pages tell the agent how to use all this: a few lines in `core/memory/facts-and-rules`, about 170 tokens in each request, say when to ask the facts and rules and when a search will do, and `notes/memory/facts-and-rules` shows a fact, an event, a rule, a question and a reminder with their answers, and what to do with an error. They are ordinary pages in the Git of the same memory. You and the agent may change them, and nothing writes over that; one that you delete stays deleted. When you turn `rules` off again they stay in Git, and the agent is not shown them.
+
+Rules need facts, so they too are there with Bundle Memory alone, and not with both memories together or Autobiographical alone. To turn them on, take `"$memory" --rules --write` in the lines above, which declares their type too and adds the two pages below, commit as shown there, and add both `"facts": "on",` and `"rules": "on",` to the settings.
 
 ## A new conversation
 

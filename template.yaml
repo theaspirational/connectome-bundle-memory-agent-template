@@ -196,13 +196,17 @@
     "facts": {
       "kind": "word",
       "default": "off"
+    },
+    "rules": {
+      "kind": "word",
+      "default": "off"
     }
   },
   "agent": {
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "9ea7f6df3f9dc6cfe7f262054812566c9ae1e15da0d0566381b9dc64f5222403"
+      "sha256": "50fd99de5365d9fd25258c58b719dc0a60f2c28f04b978b287d7522ba930bc2e"
     },
     "model_bindings": {
       "codex": {
@@ -553,6 +557,14 @@
         }
       },
       {
+        "at": "/extensions/bundle-memory/config/rules",
+        "value": "parameters.rules",
+        "map": {
+          "off": false,
+          "on": true
+        }
+      },
+      {
         "at": "/mcpServers/shell/command",
         "value": "externals.shell.command"
       },
@@ -806,7 +818,8 @@
         "profile": "bundle-memory-with-summaries",
         "without": {
           "bindings": [
-            "/extensions/bundle-memory/config/facts"
+            "/extensions/bundle-memory/config/facts",
+            "/extensions/bundle-memory/config/rules"
           ]
         },
         "seeds": {
