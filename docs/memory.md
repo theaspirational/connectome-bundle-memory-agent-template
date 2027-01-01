@@ -92,7 +92,7 @@ It is off, and then nothing of it is asked, written or offered. No live model ha
 
 If you have changed `meta/extraction-plan.md` or a page of facts by hand and not committed that, the agent does not start with facts on, and its log names the file: commit it, or take it back, and start the agent again. Should `connectome stop` be refused then, the system has not given up on starting it yet, a few seconds on Linux: run it again.
 
-To turn it off, run the install command again and take the tick away. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
+To turn it off, run the install command again and take the tick away. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end. With rules on too, also delete `core/memory/facts-and-rules.md` from the memory and commit that: an earlier build shows the agent that page, and has not the tools it speaks of.
 
 ### Rules over facts
 
@@ -121,6 +121,10 @@ Rules need facts, so they too are there with Bundle Memory alone, and not with b
 ## A new conversation
 
 `/session new` starts a new conversation with a clean memory of its own: a folder `memory-<session>` beside the first one, filled from the same start set. The old conversation and its memory stay as they are, and `/session switch` brings both back. The new memory has no remote and no backup until you give it one with `connectome remote`. Leave the first memory folder where it is, also when you no longer use it.
+
+While the other conversation is in use, the rules of this one remind you of nothing: reminders by rules come only from the memory in use. When you go back, what fell due in the last day is told, and what is older is not.
+
+To begin a new topic in the same conversation and the same memory, write `/newtopic` in the terminal or the Web UI, with a few words on what comes next if you like. The old topic is written into the memory at once, and the next window opens without it. It does not work from Telegram.
 
 ## Late review of missed conversations
 
