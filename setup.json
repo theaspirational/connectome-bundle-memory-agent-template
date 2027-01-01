@@ -1,5 +1,5 @@
 {
-  "about": "What the one-command release adds to the template: the questions connectome-kitchen asks, and the name the person gives the agent. scripts/build-release.mjs of connectome-kitchen puts it into the archive's template.yaml. Labels and help that template.yaml has too are kept the same (check.py).",
+  "about": "What the one-command release adds to the template: the questions connectome-kitchen asks, the name the person gives the agent, and two connectors whose packages are built with the release (the browser and Computer Use). scripts/build-release.mjs of connectome-kitchen puts it into the archive's template.yaml. Labels and help that template.yaml has too are kept the same (check.py).",
   "parameters": {
     "display_name": {
       "kind": "title",
@@ -20,6 +20,124 @@
       "value": "parameters.agent_name"
     }
   ],
+  "connectors": {
+    "browser": {
+      "parameters": {
+        "browser": {
+          "kind": "toggle",
+          "connector": "browser",
+          "default": "off"
+        },
+        "browser_profile": {
+          "kind": "word",
+          "needs": "browser",
+          "default": "chromium"
+        }
+      },
+      "server": {
+        "source": {
+          "external": true
+        },
+        "command": null,
+        "args": [
+          null,
+          "--profile",
+          null,
+          "--files",
+          null,
+          "--state",
+          null,
+          "--agent",
+          null,
+          "--chromium",
+          null
+        ],
+        "toolPrefix": "browser",
+        "requestTimeoutMs": 300000
+      },
+      "bindings": [
+        {
+          "at": "/mcpServers/browser/command",
+          "value": "externals.browser.command"
+        },
+        {
+          "at": "/mcpServers/browser/args/0",
+          "value": "externals.browser.script"
+        },
+        {
+          "at": "/mcpServers/browser/args/2",
+          "value": "parameters.browser_profile"
+        },
+        {
+          "at": "/mcpServers/browser/args/4",
+          "value": "paths.data_dir",
+          "folder": "files"
+        },
+        {
+          "at": "/mcpServers/browser/args/6",
+          "value": "paths.data_dir",
+          "folder": "browser"
+        },
+        {
+          "at": "/mcpServers/browser/args/8",
+          "value": "parameters.display_name"
+        },
+        {
+          "at": "/mcpServers/browser/args/10",
+          "value": "externals.browser.programs.chromium"
+        }
+      ]
+    },
+    "computer": {
+      "parameters": {
+        "computer": {
+          "kind": "toggle",
+          "connector": "computer",
+          "default": "off"
+        }
+      },
+      "server": {
+        "source": {
+          "external": true
+        },
+        "command": null,
+        "args": [
+          null,
+          "--state",
+          null,
+          "--agent",
+          null,
+          "--driver",
+          null
+        ],
+        "toolPrefix": "computer",
+        "requestTimeoutMs": 300000
+      },
+      "bindings": [
+        {
+          "at": "/mcpServers/computer/command",
+          "value": "externals.computer.command"
+        },
+        {
+          "at": "/mcpServers/computer/args/0",
+          "value": "externals.computer.script"
+        },
+        {
+          "at": "/mcpServers/computer/args/2",
+          "value": "paths.data_dir",
+          "folder": "computer"
+        },
+        {
+          "at": "/mcpServers/computer/args/4",
+          "value": "parameters.display_name"
+        },
+        {
+          "at": "/mcpServers/computer/args/6",
+          "value": "externals.computer.programs.driver"
+        }
+      ]
+    }
+  },
   "first_note": {
     "state": "pack",
     "path": "core/identity/name.md",
@@ -219,6 +337,42 @@
         "menu": "connectors",
         "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
         "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.browser": {
+        "label": "Browser: opens and uses web pages",
+        "menu": "connectors",
+        "help": "Lets the agent open web pages, read them, click, type, and download files into its folder, in a window that you can watch. A page can try to talk it into something, and it can use whatever that browser is signed in to. It opens no page of this computer or of your home network. With Shell on, it can get around that. You choose the browser next.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.browser_profile": {
+        "label": "Which browser does it use?",
+        "help": "A profile is what a browser remembers: sign-ins, cookies, history. With answers 1 and 2 the agent starts signed in nowhere, and has only the sign-ins that you make in its window.",
+        "warning": "In your own profile (answer 3) the agent sees every site that you are signed in to, such as your mail and your bank, and can act there as you. So can a page that talks it into something. It asks you on the screen before each new site, and Chrome needs Microsoft's Playwright Extension for it.",
+        "default": "chromium",
+        "choices": [
+          "chromium",
+          "chrome",
+          "mine"
+        ],
+        "labels": [
+          "A separate Chromium, downloaded now (about 210 MB)",
+          "Your Google Chrome, with a profile of the agent's own",
+          "Your Google Chrome in your own profile: it sees all your sign-ins"
+        ]
+      },
+      "settings.computer": {
+        "label": "Computer Use: works in programs on your screen",
+        "menu": "connectors",
+        "help": "Lets the agent see the windows of programs that you allow, and click and type there. It asks you on the screen about each program first. Terminals, system settings and password managers stay closed to it. It needs a screen, and a program called CuaDriver, downloaded now, to which macOS asks you to give two permissions. What a window shows can try to talk the agent into something.",
+        "default": "off",
         "choices": [
           "off",
           "on"
