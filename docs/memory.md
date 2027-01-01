@@ -90,7 +90,7 @@ A fact here is a value that changes: who is the contact, which plan is paid, whe
 
 It is off, and then nothing of it is asked, written or offered. No live model has worked with it yet. To turn it on for an agent, run the install command again, name the agent, and tick "Facts by date" among the tools. That is all: the first start with it declares the type of these pages in `meta/extraction-plan.md` of the memory, in a commit of its own. A conversation begun with `/session new` has a memory of its own beside the first, and it gets the same when you go back to it.
 
-If you have changed `meta/extraction-plan.md` or a page of facts by hand and not committed that, the agent does not start with facts on, and its log names the file: commit it, or take it back, and start the agent again. Should `connectome stop` be refused then, the system has not given up on starting it yet, a few seconds on Linux: run it again.
+If you have changed `meta/extraction-plan.md` by hand and not committed that, the agent does not start with facts on, and its log names the file: commit it, or take it back, and start the agent again. Should `connectome stop` be refused then, the system has not given up on starting it yet, a few seconds on Linux: run it again.
 
 To turn it off, run the install command again and take the tick away. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end. With rules on too, also delete `core/memory/facts-and-rules.md` from the memory and commit that: an earlier build shows the agent that page, and has not the tools it speaks of.
 
