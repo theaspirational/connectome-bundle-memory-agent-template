@@ -157,7 +157,7 @@
   "install": {
     "remote": "pack",
     "chat": true,
-    "launch": "stable",
+    "releases": "theaspirational/connectome-bundle-memory-agent-template",
     "prompts": {
       "settings.display_name": {
         "label": "What is your agent called?",
