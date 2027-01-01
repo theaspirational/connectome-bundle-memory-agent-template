@@ -165,6 +165,29 @@ def check_tools():
     require("conversations" not in recipe, "one conversation")
 
 
+def check_release_connectors():
+    """The browser and Computer Use, which only a release has: off for everybody, asked about in the installer alone, and named in the docs."""
+    setup, page = json.loads((root / "setup.json").read_text()), (root / "docs/browser-and-computer.md").read_text()
+    prompts, connectors = setup["install"]["prompts"], setup["connectors"]
+    require(list(connectors) == ["browser", "computer"], "the connectors of a release")
+    for name, each in connectors.items():
+        require(each["parameters"][name] == {"kind": "toggle", "connector": name, "default": "off"}, "an agent without an answer to " + name)
+        box = prompts["settings." + name]
+        require(box["default"] == "off" and box["menu"] == "connectors" and "askOnUpdate" not in box, "the box of " + name)
+        require(name not in template["parameters"] and name not in recipe["mcpServers"], name + " is not in the Git form")
+        label = box["label"].split(": ")[0]
+        require(f"| {label} |" in (root / "docs/tools.md").read_text() and f"## {label}" in page, "the docs about " + name)
+        # Each empty slot of its server is filled once, and nothing else.
+        server, slots = each["server"], sorted(slot["at"] for slot in each["bindings"])
+        empty = ["command"] + [f"args/{i}" for i, arg in enumerate(server["args"]) if arg is None] + ["env/" + key for key in server["env"]]
+        require(server["command"] is None and set(server["env"].values()) == {None} and slots == sorted(f"/mcpServers/{name}/{at}" for at in empty), "the slots of " + name)
+        require(server["requestTimeoutMs"] >= 180000, "time for the person to answer")
+    which = prompts["settings.browser_profile"]
+    require(connectors["browser"]["parameters"]["browser_profile"] == {"kind": "word", "needs": "browser", "default": which["default"]} and which["default"] == "chromium"
+            and which["choices"] == ["chromium", "chrome", "mine"] and "own profile" in which["warning"], "the question about the browser")
+    require(list(prompts).index("settings.browser") < list(prompts).index("settings.browser_profile"), "the order of the two questions")
+
+
 def check_web():
     """The Web UI: ticked for a new agent, off for one that has no answer, on this computer only, and with the password by its name."""
     parameters = template["parameters"]
@@ -418,6 +441,7 @@ def main():
     check_defaults()
     check_self_manage()
     check_tools()
+    check_release_connectors()
     check_web()
     check_context_size()
     check_review_timing()

@@ -29,6 +29,7 @@ You need an account with a model provider: a ChatGPT subscription, a Claude API 
 | Connectome | The agent itself: Host, Agent Framework, Context Manager and Membrane, these four modified, and Chronicle, which keeps the conversation |
 | Bundle Memory with OKFy | An experimental memory extension, and the first of [three ways to remember](docs/memory.md#three-ways-to-remember) that the installer offers. Bundle Memory is a working title. [How this agent remembers](docs/memory.md), and [how an older agent moves here](docs/moving.md) |
 | Shell and Telegram | Commands on this computer, ticked in the installer until you take the tick away, and chats with the agent in Telegram, off until you turn them on |
+| Browser and Computer Use | The agent opens and uses web pages, and works in programs on your screen that you allow. Off until you turn them on. What they drive, a Chromium and CuaDriver, is downloaded only then. [What they can do, and what is not protected](docs/browser-and-computer.md) |
 | Web UI | A page for your browser with everything of the agent, ticked in the installer. [What it does](docs/web-ui.md) |
 | connectome-kitchen | The tool that installs the agent from this template, and starts, stops and updates it. Its command is `connectome` |
 | Bun 1.5 and Python 3.12 | What all of this runs on. On a Mac they come along and your own copies stay as they are. On Ubuntu they are added where they are missing |
@@ -61,7 +62,7 @@ For an agent called Mac:
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
 - **To use it in your browser:** `~/.local/bin/connectome web mac` opens its Web UI and shows the login and password. [More about it](docs/web-ui.md).
-- **To change its settings, or what it may use,** run the install command again. Its tools, such as Shell, files, web pages and subagents, are one list of boxes, and its connectors (Telegram, Web UI and Identity) another, after it. [What each one gives the agent](docs/tools.md).
+- **To change its settings, or what it may use,** run the install command again. Its tools, such as Shell, files, web pages and subagents, are one list of boxes, and its connectors (Telegram, Web UI, Browser, Computer Use and Identity) another, after it. [What each one gives the agent](docs/tools.md).
 - **To update it:** `~/.local/bin/connectome update mac`. It looks for a newer release, shows what would change and asks. The install command of that release does the same. Memory, conversation and settings stay.
 - **To delete it** with its memory, conversation and keys: `~/.local/bin/connectome delete mac`.
 - **To remove everything,** every agent of your account, connectome-kitchen and Connectome: `~/.local/bin/connectome uninstall`.

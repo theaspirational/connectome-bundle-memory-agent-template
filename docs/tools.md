@@ -10,7 +10,7 @@ For a new agent the boxes marked "on" are ticked already, and Enter alone takes 
 | --- | --- | --- | --- |
 | Shell | Commands on this computer | on | [Before you leave Shell on](../README.md#before-you-leave-shell-on) |
 | Files | One folder, `conversation/files` in its own folder, to keep files in, read, change and search | on | With these tools it reaches nothing else, but for its own settings where you let it change those. Pictures there can be looked at |
-| Web pages | Opens an address and reads the page as text | on | Not a search engine. A page can hold words that try to steer the agent |
+| Web pages | Opens an address and reads the page as text | on | Not a search engine, and it clicks nothing: that is the Browser, among the connectors. A page can hold words that try to steer the agent |
 | Code | A short script that calls its other tools many times in one step | on | No files, network or programs: only the tools that it has anyway |
 | Subagents | Helpers with a task and a conversation of their own | on | They search and read the memory and never write it. Each uses your model's limits |
 | Quiet chats | Stops listening to a chat for a while. A copy of the agent reads what comes in there and reports | off | The copy posts nothing. Each look costs about one message |
@@ -30,6 +30,8 @@ For a new agent the boxes marked "on" are ticked already, and Enter alone takes 
 | --- | --- | --- | --- |
 | Telegram | A private chat with you through your own bot | off | Needs a bot token and your numeric ID |
 | Web UI | A page in your browser | on | [What it does](web-ui.md) |
+| Browser | A web browser of its own, to open, read and use pages in, with a window that you can watch | off | [The browser and Computer Use](browser-and-computer.md). You choose the browser: a separate Chromium, or your Google Chrome |
+| Computer Use | Sees and works in the windows of programs that you allow | off | [The browser and Computer Use](browser-and-computer.md). It asks you about each program first |
 | Identity | A key to prove who it is at Connectome services | off | Needs an invitation from whoever runs the identity server |
 
 Always there: this chat, the memory with its search, a clock, a place to think and to write a private note, and the choice to say nothing.
