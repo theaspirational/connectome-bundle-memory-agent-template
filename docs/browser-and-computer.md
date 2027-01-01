@@ -21,7 +21,7 @@ What the connector sees to:
 - **This computer and the network it is in are not opened**: no page of a program on this computer, of a device beside it, or at a private address of your router or your company, also not when a page asks for it or sends the agent there. This holds for the first two answers.
 - **Only web pages.** No files of this computer, no settings of the browser, and no tool that runs code in a page.
 - **Files go through one folder.** What the agent downloads goes to `conversation/files/browser`, and it can give a page only what is in `conversation/files`.
-- **In your own profile it asks you about each new site**, in a window on your screen that names the site. The agent cannot answer it. You can allow a site for an hour or for good, and no answer is a no. A yes is for that host and that port, not for others of the same company.
+- **In your own profile it asks you about each new site**, in a window on your screen that names the site. The agent cannot answer it. You can allow a site for an hour or for good, and no answer is a no. A yes is for that host and that port, not for others of the same company, and not for the same one without encryption. After three noes it asks nothing for ten minutes.
 - **The browser's own sandbox stays on.**
 
 ## Computer Use
@@ -42,7 +42,7 @@ What you allowed for good is in `conversation/computer/apps.json` and, for sites
 - **With Shell, Child agents or "Its own settings and connectors" on, all of this can be got around.** With any of them the agent can start programs with everything your account can do. The limits here keep a page or a window from steering the browser and the mouse. They do not lock up an agent that has a command line.
 - **The agent can still be talked into something within its limits**: into sending a form on a site where it is signed in, or into telling a page something that it knows from your conversation. What it reads is marked as coming from outside, and a model can miss that.
 - **Your router may answer at your connection's public address too**, from inside your home. The browser cannot tell that address from others on the internet.
-- **In your own profile a site that you allow is allowed whole.** The agent can do there what you can, also write, buy and delete. Parts of other sites that are built into a page are not asked about one by one, and there pages of your home network can be opened when you allow them.
+- **In your own profile a site that you allow is allowed whole.** The agent can do there what you can, also write, buy and delete. Parts of other sites that are built into a page are seen with it and not asked about one by one. A site that sends the browser on to another one makes your Chrome call that other one, and only what comes back is kept from the agent. And there pages of your home network can be opened when you allow them.
 - **A browser, a file manager or a code editor that you allow in Computer Use opens much more than one program.** The window that asks says so.
 - **The Playwright Extension comes from the Chrome Web Store**, which updates it by itself. Everything else is pinned to one version and checked by its SHA-256.
 
