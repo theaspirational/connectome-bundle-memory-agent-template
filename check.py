@@ -260,7 +260,7 @@ def check_kinds():
     config, native = "/extensions/bundle-memory/config", "/extensions/bundle-memory/config/nativeReview"
     both, alone = of["bundle-memory-with-summaries"], of["summaries"]
     timeline = ["v1Handoff", "v1HandoffWake", "v1TimelineTool", "v1TimelineFiles", "v1LatestTimelineEntry", "v1TimelineHandoffInstructions"]
-    require(differences(recipe, both) == {"/name", "/agent/strategy/type", config + "/facts", config + "/reviewInstructions", native + "/v1IdleReview/instructions",
+    require(differences(recipe, both) == {"/name", "/agent/strategy/type", config + "/facts", config + "/rules", config + "/reviewInstructions", native + "/v1IdleReview/instructions",
                                           native + "/v1IdleReview/fold", *(native + "/" + key for key in timeline)}, "the recipe with summaries")
     require(both["agent"]["strategy"]["type"] == "bundle-memory-autobiographical", "the strategy with summaries")
     words = both["extensions"]["bundle-memory"]["config"]

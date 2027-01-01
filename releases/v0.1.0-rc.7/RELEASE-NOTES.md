@@ -48,6 +48,7 @@ This release is about how the agent remembers: when it sorts a conversation into
 - **A browser and Computer Use.** Two new boxes among the connectors, both off, also for an agent you have. With Browser the agent opens and uses web pages, in a Chromium of its own or in your Google Chrome. With Computer Use it works in programs on your screen, and asks you about each one first. What they drive is downloaded only when you tick them. [What they can do, and what is not protected](../../docs/browser-and-computer.md).
 - **For trying out:** the setting `review_reasoning: on` lets a review keep the model's own reasoning between its rounds. It is off.
 - **For trying out:** the setting `facts` keeps values that change, such as a contact, a plan or a deadline, as dated rows, one page for each subject. The search then says which value holds now, and `memory--facts` answers what held on a day. It is off, and then nothing changes for the agent. Turning it on takes [a few commands](../../docs/memory.md#facts-for-trying-out). No live model has worked with it yet.
+- **Also for trying out:** the setting `rules`, over `facts`: dated events, rules in `prolog` blocks on pages by topic that say what follows from them (what is late, how much in all), and reminders at the time a rule gives, told once and after quiet hours. `memory--rules` answers questions and lists the reminders to come. Off unless you turn it on, and there with Bundle Memory alone. [How to turn it on](../../docs/memory.md#rules-over-facts).
 
 ## What changes for an agent you have
 
