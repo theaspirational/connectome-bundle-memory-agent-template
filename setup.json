@@ -41,19 +41,17 @@
         "command": null,
         "args": [
           null,
-          "--profile",
-          null,
-          "--files",
-          null,
-          "--state",
-          null,
-          "--agent",
-          null,
           "--chromium",
           null
         ],
         "toolPrefix": "browser",
-        "requestTimeoutMs": 300000
+        "requestTimeoutMs": 300000,
+        "env": {
+          "BROWSER_PROFILE": null,
+          "BROWSER_FILES": null,
+          "BROWSER_STATE": null,
+          "BROWSER_AGENT": null
+        }
       },
       "bindings": [
         {
@@ -66,25 +64,25 @@
         },
         {
           "at": "/mcpServers/browser/args/2",
+          "value": "externals.browser.programs.chromium"
+        },
+        {
+          "at": "/mcpServers/browser/env/BROWSER_PROFILE",
           "value": "parameters.browser_profile"
         },
         {
-          "at": "/mcpServers/browser/args/4",
+          "at": "/mcpServers/browser/env/BROWSER_FILES",
           "value": "paths.data_dir",
           "folder": "files"
         },
         {
-          "at": "/mcpServers/browser/args/6",
+          "at": "/mcpServers/browser/env/BROWSER_STATE",
           "value": "paths.data_dir",
           "folder": "browser"
         },
         {
-          "at": "/mcpServers/browser/args/8",
+          "at": "/mcpServers/browser/env/BROWSER_AGENT",
           "value": "parameters.display_name"
-        },
-        {
-          "at": "/mcpServers/browser/args/10",
-          "value": "externals.browser.programs.chromium"
         }
       ]
     },
@@ -103,15 +101,15 @@
         "command": null,
         "args": [
           null,
-          "--state",
-          null,
-          "--agent",
-          null,
           "--driver",
           null
         ],
         "toolPrefix": "computer",
-        "requestTimeoutMs": 300000
+        "requestTimeoutMs": 300000,
+        "env": {
+          "COMPUTER_STATE": null,
+          "COMPUTER_AGENT": null
+        }
       },
       "bindings": [
         {
@@ -124,16 +122,16 @@
         },
         {
           "at": "/mcpServers/computer/args/2",
+          "value": "externals.computer.programs.driver"
+        },
+        {
+          "at": "/mcpServers/computer/env/COMPUTER_STATE",
           "value": "paths.data_dir",
           "folder": "computer"
         },
         {
-          "at": "/mcpServers/computer/args/4",
+          "at": "/mcpServers/computer/env/COMPUTER_AGENT",
           "value": "parameters.display_name"
-        },
-        {
-          "at": "/mcpServers/computer/args/6",
-          "value": "externals.computer.programs.driver"
         }
       ]
     }
