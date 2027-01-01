@@ -33,7 +33,7 @@ It works with [CuaDriver](https://github.com/trycua/cua), an open-source program
 - **Some programs are never opened to it**: the terminals, system settings, password managers and installers that it knows. The list cannot have every program there is, so look at the name in the window before you allow one.
 - **Questions of macOS for a permission or a password are yours.** CuaDriver gives them no input.
 
-On a Mac, macOS asks for two permissions for CuaDriver when the agent uses it for the first time: Accessibility, and Screen & System Audio Recording. Without them it can do nothing. On Ubuntu it works best in an Xorg session. Under Wayland it can see and use less.
+On a Mac, macOS asks for two permissions for CuaDriver when the agent uses it for the first time: Accessibility, and Screen & System Audio Recording. A window called "Set up Cua Driver" leads you through them, and without them it can do nothing. At the first picture of a window macOS asks once more, whether Cua Driver may "bypass the system private window picker": that is the same right to see the screen, so choose Allow. macOS repeats that question from time to time. On Ubuntu it works best in an Xorg session. Under Wayland it can see and use less.
 
 What you allowed for good is in `conversation/computer/apps.json` and, for sites, in `conversation/browser/sites.json`. Delete a line, or the file, to be asked again. On Ubuntu a yes is for a program together with its file, so a program that an update moves is asked about anew.
 
