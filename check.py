@@ -142,6 +142,20 @@ def check_own_code():
                       "/modules/ownCode/alone": ("parameters.own_code_alone", {"off": False, "on": True})}, "what own_code turns on")
 
 
+def check_facts():
+    """Facts by date and the rules over them: two boxes, off for everyone, and there only where Bundle Memory is the whole memory."""
+    require(template["parameters"]["facts"] == {"kind": "toggle", "default": "off"}, "facts")
+    require(template["parameters"]["rules"] == {"kind": "toggle", "needs": "facts", "default": "off"}, "rules")
+    asked = json.loads((root / "setup.json").read_text())["install"]["prompts"]
+    for name in ("facts", "rules"):
+        prompt = template["install"]["prompts"]["settings." + name]
+        require(prompt == asked["settings." + name] and prompt["default"] == "off", "the question about " + name)
+        for variant in template["variants"]["of"].values():
+            require("settings." + name in variant["without"]["prompts"], name + " is not offered beside summaries")
+    slots = {slot["at"]: (slot["value"], slot.get("map")) for slot in template["agent"]["bindings"] if slot["at"].endswith(("/config/facts", "/config/rules"))}
+    require(slots == {"/extensions/bundle-memory/config/" + name: ("parameters." + name, {"off": False, "on": True}) for name in ("facts", "rules")}, "what facts and rules turn on")
+
+
 def check_tools():
     """What the agent may use: off for an agent from before the box, except what every agent had, and each on a slot of its own."""
     parameters, prompts = template["parameters"], template["install"]["prompts"]
@@ -453,6 +467,7 @@ def main():
     check_defaults()
     check_self_manage()
     check_own_code()
+    check_facts()
     check_tools()
     check_release_connectors()
     check_web()

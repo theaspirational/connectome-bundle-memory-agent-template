@@ -203,11 +203,12 @@
       "default": "off"
     },
     "facts": {
-      "kind": "word",
+      "kind": "toggle",
       "default": "off"
     },
     "rules": {
-      "kind": "word",
+      "kind": "toggle",
+      "needs": "facts",
       "default": "off"
     }
   },
@@ -845,6 +846,10 @@
           "bindings": [
             "/extensions/bundle-memory/config/facts",
             "/extensions/bundle-memory/config/rules"
+          ],
+          "prompts": [
+            "settings.facts",
+            "settings.rules"
           ]
         },
         "seeds": {
@@ -891,7 +896,9 @@
             "git.name",
             "git.email",
             "settings.context_soft_limit",
-            "settings.pass_hard_limit"
+            "settings.pass_hard_limit",
+            "settings.facts",
+            "settings.rules"
           ]
         },
         "prompts": {
@@ -1138,6 +1145,24 @@
         "label": "History search: finds old messages word for word",
         "help": "Lets the agent search and read everything that was ever said in its conversation, also what no longer fits into its working room. Without this it has only its memory of it.",
         "default": "on",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.facts": {
+        "label": "Facts by date: what holds now, and what held before",
+        "help": "Values that change, such as who the contact is, what is paid or when something is due, are kept as dated rows in tables of its memory, and its search says which one holds now. The first start adds what its memory needs for that. Off again, the tables stay as notes. New: no live model has worked with it yet.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.rules": {
+        "label": "Rules over facts: what follows from them, and reminders",
+        "help": "It also keeps what happened by date, and rules you can read and edit, and works out what follows: what is late, how much there was in all, what to remind you of and when. At that time it writes to you by itself. Works with the line above only.",
+        "default": "off",
         "choices": [
           "off",
           "on"

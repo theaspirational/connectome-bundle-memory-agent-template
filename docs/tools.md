@@ -22,6 +22,8 @@ For a new agent the boxes marked "on" are ticked already, and Enter alone takes 
 | Child agents | Starts and stops other agents from recipes, its own or from a web address | off | The same as Shell: a recipe can start any program with everything your account can do, and a child can reach the files of the memory. Text that the agent reads could talk it into that |
 | Reminders | Reminders, and a look every four hours | on | |
 | History search | Old messages word for word | on | |
+| Facts by date | Values that change, as dated rows in its memory, and a search that says which one holds | off | [Facts](memory.md#facts-for-trying-out). Asked only where Bundle Memory is its whole memory |
+| Rules over facts | What follows from the facts and from what happened, and reminders that it works out | off | [Rules over facts](memory.md#rules-over-facts). Needs Facts by date |
 | Its own settings and connectors | Changes both and restarts itself | on | [What the agent may change by itself](../README.md#what-the-agent-may-change-by-itself) |
 | Its own program | Changes a copy of Connectome itself and, after your yes, runs on it | off | [When the agent changes its own program](../README.md#when-the-agent-changes-its-own-program). Needs Files or Shell to edit the copy |
 | Its own program without asking | The same, and nobody is asked | off | Up to five times a day. You see a change only afterwards. Needs Its own program |

@@ -88,26 +88,11 @@ If the conversation store is missing while the pack already holds published memo
 
 A fact here is a value that changes: who is the contact, which plan is paid, when something is due. On a topic page an old value can stay beside the new one, and the agent may take the wrong one. With the setting `facts` on, the Reviews give such values as dated rows, and the Host keeps them in tables, one page for each subject under `notes/facts/`. The agent's search says which value holds now, and `memory--facts` answers what held on a day and shows the whole history. You can read and edit the pages like any other.
 
-It is off, and then nothing of it is asked, written or offered. No live model has worked with it yet. To turn it on for an agent (here `NAME`):
+It is off, and then nothing of it is asked, written or offered. No live model has worked with it yet. To turn it on for an agent, run the install command again, name the agent, and tick "Facts by date" among the tools. That is all: the first start with it declares the type of these pages in `meta/extraction-plan.md` of the memory, in a commit of its own. A conversation begun with `/session new` has a memory of its own beside the first, and it gets the same when you go back to it.
 
-```sh
-connectome stop NAME
-script=$(find ~/connectome/NAME/system -path '*bundle-memory/scripts/facts-by-subject.ts' | head -1)
-for memory in ~/connectome/NAME/memory*; do
-  bun "$script" "$memory" --write && git -C "$memory" commit -am 'Declare the type facts'
-done
-```
+If you have changed `meta/extraction-plan.md` or a page of facts by hand and not committed that, the agent does not start with facts on, and its log names the file: commit it, or take it back, and start the agent again. Should `connectome stop` be refused then, the system has not given up on starting it yet, a few seconds on Linux: run it again.
 
-Then add `"facts": "on",` under `"settings"` in `~/connectome/NAME/agent.yaml` and run:
-
-```sh
-connectome prepare NAME
-connectome start NAME
-```
-
-The script declares the type of these pages in `meta/extraction-plan.md`. Each conversation begun with `/session new` has a memory of its own beside the first, so it is done for all of them. Without that commit the agent does not start with facts on, and its log says so. Should that happen, `connectome stop NAME` may be refused until the system has given up on starting it, a few seconds on Linux: run it again.
-
-To turn it off, set it to `"off"` with the agent stopped, then `connectome prepare` and `connectome start` again. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
+To turn it off, run the install command again and take the tick away. The pages stay and are searched as notes. Before you go back to an earlier build, turn it off and let one Review end.
 
 ### Rules over facts
 
@@ -131,7 +116,7 @@ At the time of a `remind` the agent is woken and tells you in the place where yo
 
 Two pages tell the agent how to use all this: a few lines in `core/memory/facts-and-rules`, about 170 tokens in each request, say when to ask the facts and rules and when a search will do, and `notes/memory/facts-and-rules` shows a fact, an event, a rule, a question and a reminder with their answers, and what to do with an error. They are ordinary pages in the Git of the same memory. You and the agent may change them, and nothing writes over that; one that you delete stays deleted. When you turn `rules` off again they stay in Git, and the agent is not shown them.
 
-Rules need facts, so they too are there with Bundle Memory alone, and not with both memories together or Autobiographical alone. To turn them on, take `"$memory" --rules --write` in the lines above, which declares their type too and adds the two pages below, commit as shown there, and add both `"facts": "on",` and `"rules": "on",` to the settings.
+Rules need facts, so they too are there with Bundle Memory alone, and not with both memories together or Autobiographical alone. To turn them on, tick "Rules over facts" under "Facts by date". The same commit then declares their type too and adds the two pages above.
 
 ## A new conversation
 
