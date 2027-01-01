@@ -324,6 +324,24 @@
         ],
         "askOnUpdate": true
       },
+      "settings.own_code": {
+        "label": "Its own program: changes it, and you approve each change",
+        "help": "Lets the agent change a copy of the program that it runs on, Connectome itself. Nothing of it runs until you have looked at the change and said yes, with connectome code in your terminal. A changed program has the agent's keys. If it does not work, the one from the release comes back by itself. Works with Files or Shell.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.own_code_alone": {
+        "label": "Its own program without asking: nobody approves a change",
+        "help": "The agent then restarts into its own changes at once, up to five times a day, and you see them only afterwards. What it reads, in a chat or on a page, could talk it into a change that gives its keys away. The way back is the same. Works with the line above only.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
       "settings.telegram_owner": {
         "label": "Your Telegram user ID, a number",
         "menu": "connectors",

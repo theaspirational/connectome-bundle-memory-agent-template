@@ -144,6 +144,15 @@
       "kind": "toggle",
       "default": "off"
     },
+    "own_code": {
+      "kind": "toggle",
+      "default": "off"
+    },
+    "own_code_alone": {
+      "kind": "toggle",
+      "needs": "own_code",
+      "default": "off"
+    },
     "web": {
       "kind": "toggle",
       "module": "webui",
@@ -206,7 +215,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "50fd99de5365d9fd25258c58b719dc0a60f2c28f04b978b287d7522ba930bc2e"
+      "sha256": "77c466a7c6b6a93407d241b079007a79e26de65c29db7ca7b439b07ea59b5c5a"
     },
     "model_bindings": {
       "codex": {
@@ -618,6 +627,22 @@
         }
       },
       {
+        "at": "/modules/ownCode/on",
+        "value": "parameters.own_code",
+        "map": {
+          "off": false,
+          "on": true
+        }
+      },
+      {
+        "at": "/modules/ownCode/alone",
+        "value": "parameters.own_code_alone",
+        "map": {
+          "off": false,
+          "on": true
+        }
+      },
+      {
         "at": "/mcpServers/telegram/env/TELEGRAM_UPLOAD_ROOT",
         "value": "paths.data_dir",
         "folder": "telegram-files"
@@ -813,7 +838,7 @@
       "bundle-memory-with-summaries": {
         "recipe": {
           "input": "recipe-with-summaries.json",
-          "sha256": "ee33578674f36bf7838f839637fefa1fa086ffe7a58b270047f5c87538d78d09"
+          "sha256": "a7c6a824c56d2d47ef87dcce244a0528e46c9ccbb2f5b39e1842a9f9673dfdd9"
         },
         "profile": "bundle-memory-with-summaries",
         "without": {
@@ -838,7 +863,7 @@
       "summaries": {
         "recipe": {
           "input": "recipe-summaries.json",
-          "sha256": "2fdb7647ae875a5374a59ac8c861fe5e0733e1021965d47c7891f2b676e52ca5"
+          "sha256": "6b4b21c0592e5b2817fe2883d6d429f4ef0e34e406a1e336ef868e6abc6f96dc"
         },
         "profile": "summaries",
         "plugin": {
@@ -1127,6 +1152,24 @@
           "on"
         ],
         "askOnUpdate": true
+      },
+      "settings.own_code": {
+        "label": "Its own program: changes it, and you approve each change",
+        "help": "Lets the agent change a copy of the program that it runs on, Connectome itself. Nothing of it runs until you have looked at the change and said yes, with connectome code in your terminal. A changed program has the agent's keys. If it does not work, the one from the release comes back by itself. Works with Files or Shell.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
+      },
+      "settings.own_code_alone": {
+        "label": "Its own program without asking: nobody approves a change",
+        "help": "The agent then restarts into its own changes at once, up to five times a day, and you see them only afterwards. What it reads, in a chat or on a page, could talk it into a change that gives its keys away. The way back is the same. Works with the line above only.",
+        "default": "off",
+        "choices": [
+          "off",
+          "on"
+        ]
       },
       "settings.telegram_owner": {
         "label": "Your Telegram user ID, a number",

@@ -89,6 +89,33 @@ A new agent looks after itself: it can change its own settings and connectors, f
 
 To turn it off, run the install command again and take the tick away. What the agent had set and added stays in its folder, and is used again if you turn it on. An agent you have is asked about once, when it is updated.
 
+### When the agent changes its own program
+
+With "Its own program" ticked, the agent can mend or extend the program that it runs on, Connectome itself. It is off for every agent until you tick it. The agent works on a copy; the program from the release is never changed.
+
+1. The agent changes its copy and hands it in, with a few sentences on what was wrong and what it changed. The copy is put together as a whole, without running any of it, and a change that does not fit is refused.
+2. You look at it in a terminal and answer:
+
+   ```
+   ~/.local/bin/connectome code mac
+   ```
+
+   It shows the agent's words and every changed line. Nothing runs until you say yes.
+3. After your yes the changed program is started once with a stand-in model, on an empty folder and without the agent's keys. If that works, the agent restarts into it at a quiet moment, tries it and confirms it.
+
+**The program from the release comes back by itself** when the changed one does not start, ends by itself before the agent has confirmed it or three times in a row after, or is not confirmed within 15 minutes. The conversation stays. You can bring it back at any time, also when the agent hangs:
+
+```
+~/.local/bin/connectome code mac back
+```
+
+- **A new release starts as released.** The agent keeps its change, can put it into the new program, and asks you again.
+- **Only on macOS and Linux.** The installer for Windows does not offer it yet.
+- **Only for an agent that runs in the background.** One that runs only while its chat is open (`--tui`) has nothing that would start it again.
+- **Say yes only to a change that you understand.** A changed program has the agent's keys and everything that the agent can do.
+- **Your yes guards against mistakes and against an agent that was talked into something.** It is no wall: with Shell on, or with its own connectors, the agent runs programs as you, and such a program could do what you can do.
+- **"Its own program without asking" takes your yes away.** The checks and the way back stay. Leave it off if the agent reads what others write.
+
 Your model provider receives the conversation, and parts of the memory with it.
 
 ## Build on it

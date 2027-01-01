@@ -130,6 +130,18 @@ def check_self_manage():
                       "/ownSettings": {"off": "read", "on": "all"}}, "what self_manage turns on")
 
 
+def check_own_code():
+    """The agent's own program: off for everyone, each change asked about, and the box that takes the asking away only after it."""
+    require(template["parameters"]["own_code"] == {"kind": "toggle", "default": "off"}, "own_code")
+    require(template["parameters"]["own_code_alone"] == {"kind": "toggle", "needs": "own_code", "default": "off"}, "own_code_alone")
+    for form in (template, json.loads((root / "setup.json").read_text())):
+        for name in ("own_code", "own_code_alone"):
+            require(form["install"]["prompts"]["settings." + name]["default"] == "off", "the question about " + name)
+    slots = {slot["at"]: (slot["value"], slot.get("map")) for slot in template["agent"]["bindings"] if slot["at"].startswith("/modules/ownCode")}
+    require(slots == {"/modules/ownCode/on": ("parameters.own_code", {"off": False, "on": True}),
+                      "/modules/ownCode/alone": ("parameters.own_code_alone", {"off": False, "on": True})}, "what own_code turns on")
+
+
 def check_tools():
     """What the agent may use: off for an agent from before the box, except what every agent had, and each on a slot of its own."""
     parameters, prompts = template["parameters"], template["install"]["prompts"]
@@ -440,6 +452,7 @@ def main():
     check_questions()
     check_defaults()
     check_self_manage()
+    check_own_code()
     check_tools()
     check_release_connectors()
     check_web()
