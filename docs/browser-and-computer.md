@@ -18,10 +18,10 @@ With the first two answers the profile is kept in the agent's folder, in `conver
 
 What the connector sees to:
 
-- **Nothing of this computer or your home network is opened**: no page of your router, of a program on this computer or of a company's own network, also not when a page asks for it or sends the agent there. This holds for the first two answers.
+- **This computer and the network it is in are not opened**: no page of a program on this computer, of a device beside it, or at a private address of your router or your company, also not when a page asks for it or sends the agent there. This holds for the first two answers.
 - **Only web pages.** No files of this computer, no settings of the browser, and no tool that runs code in a page.
 - **Files go through one folder.** What the agent downloads goes to `conversation/files/browser`, and it can give a page only what is in `conversation/files`.
-- **In your own profile it asks you about each new site**, in a window on your screen that names the site. The agent cannot answer it. You can allow a site for an hour or for good, and no answer is a no.
+- **In your own profile it asks you about each new site**, in a window on your screen that names the site. The agent cannot answer it. You can allow a site for an hour or for good, and no answer is a no. A yes is for that host and that port, not for others of the same company.
 - **The browser's own sandbox stays on.**
 
 ## Computer Use
@@ -30,17 +30,18 @@ It works with [CuaDriver](https://github.com/trycua/cua), an open-source program
 
 - **It asks you about each program first**, in a window on your screen. You can allow a program for an hour or for good. Without your yes the agent sees only the names of the programs.
 - **CuaDriver itself refuses every other window**, and the clipboard, the whole screen and ending programs, whatever the agent asks of it.
-- **Some programs are never opened to it**: terminals, system settings, password managers, and programs that install or script things.
+- **Some programs are never opened to it**: the terminals, system settings, password managers and installers that it knows. The list cannot have every program there is, so look at the name in the window before you allow one.
 - **Questions of macOS for a permission or a password are yours.** CuaDriver gives them no input.
 
 On a Mac, macOS asks for two permissions for CuaDriver when the agent uses it for the first time: Accessibility, and Screen & System Audio Recording. Without them it can do nothing. On Ubuntu it works best in an Xorg session. Under Wayland it can see and use less.
 
-What you allowed for good is in `conversation/computer/apps.json` and, for sites, in `conversation/browser/sites.json`. Delete a line, or the file, to be asked again.
+What you allowed for good is in `conversation/computer/apps.json` and, for sites, in `conversation/browser/sites.json`. Delete a line, or the file, to be asked again. On Ubuntu a yes is for a program together with its file, so a program that an update moves is asked about anew.
 
 ## What is not protected
 
 - **With Shell, Child agents or "Its own settings and connectors" on, all of this can be got around.** With any of them the agent can start programs with everything your account can do. The limits here keep a page or a window from steering the browser and the mouse. They do not lock up an agent that has a command line.
 - **The agent can still be talked into something within its limits**: into sending a form on a site where it is signed in, or into telling a page something that it knows from your conversation. What it reads is marked as coming from outside, and a model can miss that.
+- **Your router may answer at your connection's public address too**, from inside your home. The browser cannot tell that address from others on the internet.
 - **In your own profile a site that you allow is allowed whole.** The agent can do there what you can, also write, buy and delete. Parts of other sites that are built into a page are not asked about one by one, and there pages of your home network can be opened when you allow them.
 - **A browser, a file manager or a code editor that you allow in Computer Use opens much more than one program.** The window that asks says so.
 - **The Playwright Extension comes from the Chrome Web Store**, which updates it by itself. Everything else is pinned to one version and checked by its SHA-256.
