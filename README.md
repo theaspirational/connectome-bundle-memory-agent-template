@@ -20,7 +20,7 @@ sh -c "$(curl -fsSL https://github.com/theaspirational/connectome-bundle-memory-
 
 It first shows what it will put on your computer, where, and why. Nothing is installed until you say yes. Then you choose how the agent is to remember and how it gets to its model, give it a name, any name in any language, and can start talking to it.
 
-You need an account with a model provider: a ChatGPT subscription, a Claude API key or subscription token, or a Codex gateway. You need an administrator password once. On a Mac, Git comes with Apple's Command Line Tools (`xcode-select --install`).
+You need an account with a model provider: a ChatGPT subscription, a Claude API key (you make one in [Claude Console](https://platform.claude.com/keys/api-keys)), or a Gate: a server of yours or of your team that has the accounts or keys, and gives the agent a token. A gateway fits if it speaks Anthropic's Messages API for Claude models and OpenAI's Responses API for GPT ones; Chat Completions alone is not enough. The installer asks for the way to the model first, then for the rest; Shift+Tab goes back to the question before, and at the end all your answers are on one list, where you can change any of them. You need an administrator password once. On a Mac, Git comes with Apple's Command Line Tools (`xcode-select --install`).
 
 ### What it installs
 
