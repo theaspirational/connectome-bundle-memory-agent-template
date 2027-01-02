@@ -127,7 +127,7 @@ To make your own version, copy this repository and change
 | File | What it decides |
 | --- | --- |
 | [recipe.json](recipe.json) | How the agent works: its extensions, its limits, when it reviews its memory. `recipe-with-summaries.json` and `recipe-summaries.json` are those of the other two ways to remember |
-| [seed/](seed/), as `seed.bundle` | What a new agent knows on its first day: who it is, its rules, its first notes |
+| [seed/](seed/), as `seed.bundle` | What is in a new agent's memory on its first day. What the system tells every agent is in the recipe |
 | [template.yaml](template.yaml) | The exact versions and checksums, the models on offer, the connectors, the settings |
 | [setup.json](setup.json) | What the installer asks, in which words, with which defaults |
 

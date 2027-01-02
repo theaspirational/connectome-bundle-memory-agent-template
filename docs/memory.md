@@ -10,8 +10,8 @@ The installer asks first how the agent is to remember. Enter takes Bundle Memory
 
 | Answer | What the agent keeps | What the model gets, in this order |
 | --- | --- | --- |
-| Bundle Memory | Notes by subject, and a timeline page for each stretch of conversation | `dna/`, `core/`, the last timeline entry, the newest conversation |
-| Bundle Memory with Autobiographical | The same notes. What happened is kept in summaries, and no timeline is written | `dna/`, `core/`, the summaries, the newest conversation |
+| Bundle Memory | Notes by subject, and a timeline page for each stretch of conversation | The system's text, `core/`, the last timeline entry, the newest conversation |
+| Bundle Memory with Autobiographical | The same notes. What happened is kept in summaries, and no timeline is written | The system's text, `core/`, the summaries, the newest conversation |
 | Autobiographical alone | Summaries, in the conversation. No notes, no memory folder | A short system prompt, the summaries, the newest conversation |
 
 - **Both together are not recommended.** They use a very large number of tokens, because each memory writes its own record of the same conversation. The installer warns of it above the question.
@@ -26,11 +26,28 @@ Edit the pack of your installed agent. The [starter tree](../seed/) is a referen
 
 | Location | Use |
 | --- | --- |
-| [dna/](../seed/dna/) | Owner instructions about identity and authority |
-| [core/](../seed/core/) | Short rules that should affect the next action. Host includes them in context. |
+| `core/` | Short rules that should affect the next action. Host includes them in context. A new agent has one page there, with its name |
 | [notes/](../seed/notes/) | Searchable evidence, project details, history and decisions |
 | `notes/timeline/` | One page per reviewed stretch of conversation, written by the Host after each Memory Review |
 | [meta/](../seed/meta/) and [protocols/](../seed/protocols/) | Bundle configuration, generated records and OKFy guidance |
+| `dna/` | Your own fixed instructions, which no Review changes. They come first in every request. A new agent has none |
+
+What the memory itself needs the model to know is not in these files, so that no edit of yours can take it away: when to look things up, that an old approval permits nothing new, whom not to tell what, where to answer, and what core is. That text is in the recipe, as `prompts.corePreamble` in [recipe.json](../recipe.json) and [recipe-with-summaries.json](../recipe-with-summaries.json). It stands over core in every request and comes with each release.
+
+### Who gave a rule
+
+Under each rule in core stands one line in brackets:
+
+```markdown
+Push to `next`, never to `main`. Run the checks locally.
+[said Ada 2026-12-31 · why: a release went out untested · only: project Harbor · recheck]
+```
+
+- **Who and when:** `said` and the name of the person or agent that wrote it, `own lesson` for a conclusion of the agent's own, or `source unknown`.
+- **Why**, in a few words, and **only**, where the rule is not for everything.
+- **How long:** `recheck` is the usual one, `until` and a date or an event for a rule that ends, `permanent` only where the person said so.
+
+Idle Review goes through the rules that say `recheck`. What a person said changes only on newer words of that person. An own lesson that is over a week old and that nothing has confirmed since moves to a topic note. And no rule in core keeps the agent from asking you, or from telling you that a rule is in the way. These are instructions to the model: the Host does not check yet whether a name or a date is right. Rules from before get their line as Idle Review comes to them.
 
 Choose your own topics and folders. A single file such as `notes/travel.md` works, as does a hierarchy such as `notes/projects/atlas/decisions/api.md`. Start each path component with a lowercase ASCII letter or digit. For pages the agent can write, use lowercase ASCII letters and digits, with single hyphens between words. Avoid underscores, repeated hyphens and trailing hyphens. Use Markdown with a lowercase `.md` extension. Titles and text can use your language.
 
@@ -47,7 +64,7 @@ The dashboard needs different fields on each screen. The project team chose Grap
 
 The default is `Memory`. The list in [meta/extraction-plan.md](../seed/meta/extraction-plan.md) also holds `timeline`, the type of the Host's timeline pages. To add a type, keep `Memory` and `timeline` in the YAML list, for example `types: [Memory, timeline, Decision, Runbook]`. Host can list up to 32 unique type names in Review guidance. Use names matching `[A-Za-z][A-Za-z0-9_-]{0,63}`. Direct updates preserve the existing type. A folder is enough if you only need to group related notes.
 
-The ordinary agent searches and reads under `notes/`. A page elsewhere can appear in the standalone OKFy index and remain invisible to the agent. Ordinary Memory Review prioritizes rules that change the next action. Keep the cue, action, completion check and exceptions together in the most specific `core/` file. The rule needs no companion note at once: its timeline entry keeps who said it and why, and Idle Review files that in a topic note. Reserve `notes/` for independently useful material. For example, an acknowledgment can leave a handoff pending until delivery is verified.
+The ordinary agent searches and reads under `notes/`. A page elsewhere can appear in the standalone OKFy index and remain invisible to the agent. Ordinary Memory Review prioritizes rules that change the next action. Keep the cue, action, completion check and exceptions together in the most specific `core/` file. The line under the rule says who gave it and why. What else is worth keeping of it goes to its timeline entry, and Idle Review files that in a topic note. Reserve `notes/` for independently useful material. For example, an acknowledgment can leave a handoff pending until delivery is verified.
 
 Aim for 8 KB or less per topic (`maxNoteBytes: 8192` in [recipe.json](../recipe.json)). Split larger pages by subject and link them. Existing long notes can shrink gradually. Late Gap Review does not grow a page past that size either.
 
@@ -130,4 +147,4 @@ To begin a new topic in the same conversation and the same memory, write `/newto
 
 A late Gap Review covers a stretch that no Review could credit in time. It uses the agent's own model, unless your recipe names another one for it; if that one cannot be used, the agent's own model takes over. The Host retries an open gap after 24 hours, again after 24 hours and then every 7 days. It does not retry a gap once Git shows that its notes were already changed. A late Review writes one timeline page. It can add to topic pages that exist, and creates none. Where the stretch differs from a page, the later of the two counts, by the date of what happened: the agent adds what changed right after the older statement, with its date, and Idle Review later makes one of the two. The older text is never taken away by a late Review. What has no page yet stays on its timeline page for Idle Review. It never changes core rules: where the stretch shows a new or corrected rule, it quotes it in its timeline page under "For core:", with who said it and when, and a later Idle Review can check that against the current core. Review does not grant new permissions.
 
-For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming. Use the Host owner adoption procedure for manual DNA changes: editing `dna/` alone cannot update the pinned state.
+For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming. Use the Host owner adoption procedure for manual DNA changes, the first file of a `dna/` included: the recipe pins what is in there, and with an edit alone the agent stops answering until the pin and the state follow. A rule of yours in `core/` needs none of that.

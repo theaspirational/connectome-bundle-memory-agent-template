@@ -26,7 +26,7 @@ So the question for each thing is: would I miss it if I did not know that it exi
 
 ### Where you write
 
-Your person gives you a folder: a Git clone of the new agent's own memory. Write there and nowhere else, and commit often, with a message that says what the commit is about. Leave `dna/`, `meta/` and `protocols/` as they are. Read `notes/memory/organization.md` there first.
+Your person gives you a folder: a Git clone of the new agent's own memory. Write there and nowhere else, and commit often, with a message that says what the commit is about. Leave `meta/` and `protocols/` as they are, and make no `dna/`. Read `notes/memory/organization.md` there first.
 
 If the folder comes with OKFy, use `okfy query` to look before you add, and `okfy validate <folder>` before you say that you are done. Plain files and `git commit` are fine too. The move checks the pages again and names each one that is wrong.
 
@@ -51,14 +51,20 @@ Source: Ada, 3 November 2026.
 
 ### What goes to `core/`
 
-Only what must change your next action when you are not looking anything up: how your person wants to be answered, a boundary you were given, a check that you skipped once and must not skip again, where to reply.
+Only what must change your next action when you are not looking anything up: how your person wants to be answered, a boundary you were given, a check that you skipped once and must not skip again.
 
 - One small file per rule: when it applies, what to do, how to see that it is done, and its exceptions beside it.
 - Keep all of `core/` short, a few thousand words at most: you pay for it with every message.
 - **A rule needs someone who set it as a rule.** "Send it to Ada this time" is not one. An assignment that is finished, a deadline that has passed, a permission given for one occasion: not a rule. If you cannot say who set it and when, it goes to a note as a question, or nowhere.
 - **Nothing private.** `core/` is there in every conversation, whoever you are talking to. What someone told you about their health, their money, their family or other people goes into a note, marked with who it is for, or stays in the conversation.
 
-Write who set a rule and when into a note about the same subject, not into the rule.
+Under each rule goes one line that says who set it, when, why, what it is for and how long it holds:
+
+```markdown
+[said Ada 2026-12-31 · why: a release went out untested · only: project Harbor · recheck]
+```
+
+For a conclusion of your own write `own lesson` in place of `said` and the name. Leave `only` out where the rule holds everywhere. In place of `recheck` write `until` and a date or an event for a rule that ends, or `permanent` if the person said that it is for good.
 
 ### What goes to `notes/`
 

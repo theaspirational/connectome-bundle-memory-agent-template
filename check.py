@@ -57,6 +57,10 @@ def verify_seed():
             text = git(tmp, "show", pin["commit"] + ":" + path)
             require(path == "protocols/memory.md" or "timeline" not in text, "no timeline in the seed with summaries: " + path)
     require("bundle_uid:" not in (root / "seed/meta/purpose.md").read_text(), "fresh UID")
+    # What the system tells the agent is in the recipe, so that no edit of the person's takes it away. The memory begins without DNA and without a rule.
+    require(not [path for path in {**head, **dict.fromkeys(changed)} if path.startswith(("dna/", "core/"))], "no words of the system in the files of a new agent")
+    none = hashlib.sha256(b"connectome.bundle-memory.dna.manifest.v1\0" + bytes(4)).hexdigest()  # the Host's digest of no DNA at all
+    require(template["parameters"]["dna_sha256"]["default"] == none and "frozen" not in template["state"]["pack"], "the digest of a new agent's DNA")
     require("ownerAdoption" not in recipe["extensions"]["bundle-memory"]["config"], "fresh pack")
 
 
@@ -316,11 +320,18 @@ def check_kinds():
     config, native = "/extensions/bundle-memory/config", "/extensions/bundle-memory/config/nativeReview"
     both, alone = of["bundle-memory-with-summaries"], of["summaries"]
     timeline = ["v1Handoff", "v1HandoffWake", "v1TimelineTool", "v1TimelineFiles", "v1LatestTimelineEntry", "v1TimelineHandoffInstructions"]
-    require(differences(recipe, both) == {"/name", "/agent/strategy/type", config + "/facts", config + "/rules", config + "/reviewInstructions", native + "/v1IdleReview/instructions",
+    require(differences(recipe, both) == {"/name", "/agent/strategy/type", config + "/facts", config + "/rules", config + "/prompts/corePreamble", config + "/reviewInstructions", native + "/v1IdleReview/instructions",
                                           native + "/v1IdleReview/fold", *(native + "/" + key for key in timeline)}, "the recipe with summaries")
     require(both["agent"]["strategy"]["type"] == "bundle-memory-autobiographical", "the strategy with summaries")
     words = both["extensions"]["bundle-memory"]["config"]
-    require(not re.search("timeline|idle_work|open record|host's list|host lists", words["reviewInstructions"] + words["nativeReview"]["v1IdleReview"]["instructions"]), "no timeline in the instructions with summaries")
+    for each in (recipe, both):
+        text = each["extensions"]["bundle-memory"]["config"]["prompts"]["corePreamble"]
+        require(text.startswith("# How you work\n") and "\n\n# Core memory\n" in text and text == text.strip(), "the system's text over core")
+        # The same but for how things are looked up.
+        text = text.splitlines()
+        require([line for line in text if not line.startswith("- Looking things up: ")] == [line for line in
+                recipe["extensions"]["bundle-memory"]["config"]["prompts"]["corePreamble"].splitlines() if not line.startswith("- Looking things up: ")], "one text of the system")
+    require(not re.search("timeline|idle_work|open record|host's list|host lists", words["prompts"]["corePreamble"] + words["reviewInstructions"] + words["nativeReview"]["v1IdleReview"]["instructions"]), "no timeline in the instructions with summaries")
     require(differences(recipe, alone) == {"/name", "/extensions", "/mcpServers/memory", "/subconscious/voice", "/agent/systemPrompt", "/agent/strategy/type",
                                            "/agent/strategy/maxMessageTokens", "/agent/contextSoftLimit", "/agent/mayPassHardLimit"}, "the recipe of summaries alone")
     require(alone["agent"]["strategy"] == {"type": "autobiographical"} and "emory" not in json.dumps(alone), "summaries alone")

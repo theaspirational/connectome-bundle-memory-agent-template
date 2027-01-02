@@ -58,7 +58,7 @@
   "parameters": {
     "dna_sha256": {
       "kind": "sha256",
-      "default": "d0d178f147c3ff680b216ce22b9fd8302f0e5246519a134143395b04220251d4"
+      "default": "d5ecaa15fdd1a1d40765bf1dcc8e5df395c22895d0ce3ab13d662bf60aa4472b"
     },
     "memory": {
       "kind": "word",
@@ -216,7 +216,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "77c466a7c6b6a93407d241b079007a79e26de65c29db7ca7b439b07ea59b5c5a"
+      "sha256": "b0aa809cf45a2805f74d76a783c676f64cbbbc6df7623f4693c9bd402151102a"
     },
     "model_bindings": {
       "codex": {
@@ -775,15 +775,10 @@
   "state": {
     "pack": {
       "kind": "git",
-      "frozen": [
-        "dna/00-identity.md",
-        "dna/10-discipline.md",
-        "dna/20-disclosure.md"
-      ],
       "seed": {
         "input": "seed.bundle",
-        "sha256": "75b328b46800d789b5cdae024587b5cf119371fce14bb780fd3203a14f69424c",
-        "commit": "560f1e995d88fc027b5f2c0962b5a132e2d159d6"
+        "sha256": "7916c545fef948225145f53967c1b92ba7c86cd7178540ee7010c3f109d1673a",
+        "commit": "9da21ad4126609bab21a096b589d758bf267cdbd"
       },
       "init": {
         "okfy": {
@@ -840,7 +835,7 @@
       "bundle-memory-with-summaries": {
         "recipe": {
           "input": "recipe-with-summaries.json",
-          "sha256": "a7c6a824c56d2d47ef87dcce244a0528e46c9ccbb2f5b39e1842a9f9673dfdd9"
+          "sha256": "0b5c41be93731899c0d9c1fe3c56b7c9023ffa63d7f62eec7f0cad6adf39f99a"
         },
         "profile": "bundle-memory-with-summaries",
         "without": {
@@ -856,8 +851,8 @@
         "seeds": {
           "pack": {
             "input": "seed-with-summaries.bundle",
-            "sha256": "ff824e9666ff7834c79fe5be4489be93c5c5be1de1bb6af60dc6f8f796aa1549",
-            "commit": "744eae6d560023188ffa3dea3a3ec863d0525a30"
+            "sha256": "75d645486d54e33e55035329c9126b122ec7c783d831cdefb3d71d8d16a31c5d",
+            "commit": "740278c727f22a092cd1de359ab316a336eede4f"
           }
         },
         "prompts": {
