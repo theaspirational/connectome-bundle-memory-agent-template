@@ -161,6 +161,6 @@ Edit `core/`, `notes/` or `dna/` in the agent's memory folder and commit. That i
 | `core/` | From its next window on | Not read. Reviews record nothing until you commit or undo it, so that they never write over your draft; the agent goes on answering |
 | `dna/` | From its next window on | Not read, and it holds nothing up. You are told once that it waits for a commit |
 
-The next window begins after any Review, manual or automatic, and with `/newtopic`. Until then the agent works with what it began the window with, also over a restart.
+The next window begins after a Review, manual or automatic, and with `/newtopic`. Only the late review described above begins none. Until then the agent works with what it began the window with, also over a restart.
 
 DNA files are called `NN-name.md`, for example `dna/10-style.md`: two digits, a hyphen, small letters, digits and hyphens. They hold plain UTF-8 text and are no links. Together they may take about a quarter of the model's context. When new DNA is in use, you get one line with the commit, its author and the files. If a file can't be used, the agent keeps the DNA that it had, and you are told which file it is and why. To take the DNA away, delete the files and commit.
