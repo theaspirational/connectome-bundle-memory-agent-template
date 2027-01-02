@@ -143,13 +143,13 @@ def check_own_code():
 
 
 def check_facts():
-    """Facts by date and the rules over them: two boxes, off for everyone, and there only where Bundle Memory is the whole memory."""
+    """Facts by date and the rules over them: two boxes, off for everyone, asked right after the memory, and there only where Bundle Memory is the whole memory."""
     require(template["parameters"]["facts"] == {"kind": "toggle", "default": "off"}, "facts")
     require(template["parameters"]["rules"] == {"kind": "toggle", "needs": "facts", "default": "off"}, "rules")
     asked = json.loads((root / "setup.json").read_text())["install"]["prompts"]
     for name in ("facts", "rules"):
         prompt = template["install"]["prompts"]["settings." + name]
-        require(prompt == asked["settings." + name] and prompt["default"] == "off", "the question about " + name)
+        require(prompt == asked["settings." + name] and prompt["default"] == "off" and prompt["menu"] == "memory", "the question about " + name)
         for variant in template["variants"]["of"].values():
             require("settings." + name in variant["without"]["prompts"], name + " is not offered beside summaries")
     slots = {slot["at"]: (slot["value"], slot.get("map")) for slot in template["agent"]["bindings"] if slot["at"].endswith(("/config/facts", "/config/rules"))}

@@ -1,6 +1,6 @@
 # What the agent may use
 
-The installer asks with two lists of boxes, first the tools and then the connectors. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. A tool that works only with another one is dim until you tick that one, and goes off with it.
+The installer asks with two lists of boxes, first the tools and then the connectors. What belongs to the memory, Facts by date and Rules over facts, has a short list of its own right after you choose Bundle Memory. Up and down move, Space ticks, Enter goes on, and the row you stand on is explained. A tool that works only with another one is dim until you tick that one, and goes off with it.
 
 For a new agent the boxes marked "on" are ticked already, and Enter alone takes them. An installation that nobody answers, with `--answers`, takes only what its file names, and beside that reminders and the search of its history. To change a choice later, run the install command again: it starts from what the agent has now. An update keeps what you chose, turns nothing on by itself, and names what is new. Only about "Its own settings and connectors" it asks, once, an agent that never had that choice.
 
@@ -22,7 +22,7 @@ For a new agent the boxes marked "on" are ticked already, and Enter alone takes 
 | Child agents | Starts and stops other agents from recipes, its own or from a web address | off | The same as Shell: a recipe can start any program with everything your account can do, and a child can reach the files of the memory. Text that the agent reads could talk it into that |
 | Reminders | Reminders, and a look every four hours | on | |
 | History search | Old messages word for word | on | |
-| Facts by date | Values that change, as dated rows in its memory, and a search that says which one holds | off | [Facts](memory.md#facts-for-trying-out). Asked only where Bundle Memory is its whole memory |
+| Facts by date | Values that change, as dated rows in its memory, and a search that says which one holds | off | [Facts](memory.md#facts-for-trying-out). Asked right after the memory, and only where Bundle Memory is its whole memory |
 | Rules over facts | What follows from the facts and from what happened, and reminders that it works out | off | [Rules over facts](memory.md#rules-over-facts). Needs Facts by date |
 | Its own settings and connectors | Changes both and restarts itself | on | [What the agent may change by itself](../README.md#what-the-agent-may-change-by-itself) |
 | Its own program | Changes a copy of Connectome itself and, after your yes, runs on it | off | [When the agent changes its own program](../README.md#when-the-agent-changes-its-own-program). Needs Files or Shell to edit the copy |

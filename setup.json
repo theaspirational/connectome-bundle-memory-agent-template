@@ -316,6 +316,7 @@
       },
       "settings.facts": {
         "label": "Facts by date: what holds now, and what held before",
+        "menu": "memory",
         "help": "Values that change, such as who the contact is, what is paid or when something is due, are kept as dated rows in tables of its memory, and its search says which one holds now. The first start adds what its memory needs for that. Off again, the tables stay as notes. New: no live model has worked with it yet.",
         "default": "off",
         "choices": [
@@ -325,6 +326,7 @@
       },
       "settings.rules": {
         "label": "Rules over facts: what follows from them, and reminders",
+        "menu": "memory",
         "help": "It also keeps what happened by date, and rules you can read and edit, and works out what follows: what is late, how much there was in all, what to remind you of and when. At that time it writes to you by itself. Works with the line above only.",
         "default": "off",
         "choices": [
