@@ -164,14 +164,15 @@ def check_tools():
     for slot in template["agent"]["bindings"]:
         bound.setdefault(slot["value"], []).append(slot["at"])
     boxes = [name for name, spec in parameters.items() if spec["kind"] == "toggle"]
-    # What the installer shows ticked for a new agent, and on which of its two lists each box is.
+    # What the installer shows ticked for a new agent. The Git form has two lists of boxes, a release has categories (check_categories).
     ticked = {"shell", "files", "web_pages", "code", "subagents", "reminders", "history_search", "self_manage", "web"}
     for form in (template, json.loads((root / "setup.json").read_text())):
         asked = form["install"]["prompts"]
         of = {name: asked["settings." + name] for name in boxes + ["telegram_owner"]}
         require({name for name, each in of.items() if each["default"] != "off"} == ticked, "the boxes of a new agent")
         order = [key.removeprefix("settings.") for key in asked if key.removeprefix("settings.") in of]
-        require([name for name in order if of[name].get("menu") == "connectors"] == order[-3:] == ["telegram_owner", "web", "identity"], "the connectors, after the tools")
+        require(order[-3:] == ["telegram_owner", "web", "identity"], "the connectors, after the tools")
+        require([name for name in order if of[name].get("menu") == "connectors"] == (order[-3:] if form is template else []), "the lists of the boxes")
         # An update asks about this one alone. Every other new box is named there and stays off.
         require([name for name, each in of.items() if each.get("askOnUpdate")] == ["self_manage"], "what an update asks about")
         require(all(parameters[name]["needs"] not in ticked or name not in ticked for name in boxes if "needs" in parameters[name]), "a ticked box that waits for another")
@@ -191,6 +192,30 @@ def check_tools():
     require("conversations" not in recipe, "one conversation")
 
 
+def check_categories():
+    """Everything that an agent of a release can have, in categories: each box and each single tool once, and every one of them in the docs."""
+    setup, page = json.loads((root / "setup.json").read_text()), (root / "docs/tools.md").read_text()
+    prompts, categories = setup["install"]["prompts"], setup["install"]["tools"]
+    parameters = {**template["parameters"], **setup["parameters"], **{key: each for one in setup["connectors"].values() for key, each in one["parameters"].items()}}
+    boxes = {key for key in prompts if key.startswith("settings.") and parameters[key[9:]]["kind"] in ("toggle", "optional_id")}
+    rows, tools = [row for each in categories for row in each["rows"]], [(name, tool) for each in categories for name, tool in each["tools"].items()]
+    names = [name for name, _ in tools]
+    require({row for row in rows if row.startswith("settings.")} == boxes and len(rows) == len(set(rows)), "each box in one category")
+    require(len(names) == len(set(names)), "each tool in one category")
+    require(setup["parameters"]["tools_off"] == {"kind": "tools", "default": "none"} and prompts["settings.tools_off"]["default"] == "none", "an agent without an answer about single tools")
+    require({"at": "/agent/withheldTools", "value": "parameters.tools_off"} in setup["bindings"], "what turns a single tool off")
+    for name, tool in tools:
+        require(len(tool["label"]) <= 120 and not tool["label"].endswith("."), "the words of " + name)
+        require(all("settings." + need in boxes for need in tool.get("needs", [])), "what has to be on for " + name)
+        require(f"- `{name}`: {tool['label']}" in page, "docs/tools.md: " + name)
+        require("always" not in tool or tool["always"].endswith("."), "why " + name + " stays on")
+    require(all(f"### {each['title']}\n" in page for each in categories), "docs/tools.md: the categories")
+    # Without these the memory, a helper's report or the way to the rarely used tools would be gone.
+    require({name for name, tool in tools if "always" in tool} == {"memory--search", "memory--read", "memory--timeline", "subagent--return", "deliver_summary", "cancel_tuneout",
+            *("toolsets--" + each for each in ("open", "act", "look", "close"))}, "what stays on")
+    require(set(setup["without_tools"]) <= set(template["variants"]["of"]) and all(set(each) <= set(names) for each in setup["without_tools"].values()), "the tools that a kind of memory lacks")
+
+
 def check_release_connectors():
     """The browser and Computer Use, which only a release has: off for everybody, asked about in the installer alone, and named in the docs."""
     setup, page = json.loads((root / "setup.json").read_text()), (root / "docs/browser-and-computer.md").read_text()
@@ -199,7 +224,7 @@ def check_release_connectors():
     for name, each in connectors.items():
         require(each["parameters"][name] == {"kind": "toggle", "connector": name, "default": "off"}, "an agent without an answer to " + name)
         box = prompts["settings." + name]
-        require(box["default"] == "off" and box["menu"] == "connectors" and "askOnUpdate" not in box, "the box of " + name)
+        require(box["default"] == "off" and "menu" not in box and "askOnUpdate" not in box, "the box of " + name)
         require(name not in template["parameters"] and name not in recipe["mcpServers"], name + " is not in the Git form")
         label = box["label"].split(": ")[0]
         require(f"| {label} |" in (root / "docs/tools.md").read_text() and f"## {label}" in page, "the docs about " + name)
@@ -469,6 +494,7 @@ def main():
     check_own_code()
     check_facts()
     check_tools()
+    check_categories()
     check_release_connectors()
     check_web()
     check_context_size()

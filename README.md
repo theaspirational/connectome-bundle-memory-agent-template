@@ -62,7 +62,7 @@ For an agent called Mac:
 In the chat, `/detach` leaves and the agent keeps running. If the chat closes right after you sent a message, open it again and look before you send it twice: the agent may have answered already. On a Mac the agent runs while you are logged in at the screen, on Ubuntu also after you log out.
 
 - **To use it in your browser:** `~/.local/bin/connectome web mac` opens its Web UI and shows the login and password. [More about it](docs/web-ui.md).
-- **To change its settings, or what it may use,** run the install command again. What Bundle Memory keeps besides notes (facts by date, and rules over them) is a short list of boxes at the start. Its tools, such as Shell, files, web pages and subagents, are the next one, and its connectors (Telegram, Web UI, Browser, Computer Use and Identity) the last. [What each one gives the agent](docs/tools.md).
+- **To change its settings, or what it may use,** `~/.local/bin/connectome configure mac`. It shows what the agent may use in categories, from thinking aside and the search of its history to Shell, Browser and Telegram, and every single tool can be turned on or off. The install command, run again, offers the same. [What each one gives the agent](docs/tools.md).
 - **To update it:** `~/.local/bin/connectome update mac`. It looks for a newer release, shows what would change and asks. The install command of that release does the same. Memory, conversation and settings stay.
 - **To delete it** with its memory, conversation and keys: `~/.local/bin/connectome delete mac`.
 - **To remove everything,** every agent of your account, connectome-kitchen and Connectome: `~/.local/bin/connectome uninstall`.
@@ -87,7 +87,7 @@ A new agent looks after itself: it can change its own settings and connectors, f
 - **Its memory keeps its own way.** The agent cannot replace the memory's own connector, and a connector that names the memory's folder or the record of the conversation is refused. That keeps it from a mistake, no more: a program that it starts runs as you, so like a command in Shell it can reach those files.
 - **Text that it reads can try to talk it into something.** A web page or a message can ask it to add a connector. The agent is told not to take orders from what it reads, but nothing technical stops it when it is persuaded, and nobody is asked. If it reads much that others wrote, turn this, Shell and Child agents off, or give it an account of its own on the computer.
 
-To turn it off, run the install command again and take the tick away. What the agent had set and added stays in its folder, and is used again if you turn it on. An agent you have is asked about once, when it is updated.
+To turn it off, run `~/.local/bin/connectome configure mac`, open "Changing itself" and take the tick away. What the agent had set and added stays in its folder, and is used again if you turn it on. An agent you have is asked about once, when it is updated.
 
 ### When the agent changes its own program
 

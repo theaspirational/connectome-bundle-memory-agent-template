@@ -4,7 +4,7 @@ The agent has a page for your browser. The installer shows it ticked for a new a
 
 ## Turn it on and open it
 
-Leave **Web UI** ticked in the installer. For an agent you have, run the install command again, say yes to going through the questions, and tick it there. The installer makes a password, waits until the page answers, shows the way in and offers to open it:
+Leave **Web UI** ticked in the installer. For an agent you have, run `connectome configure`, open "Chats and waking up" and tick it there. The installer makes a password, waits until the page answers, shows the way in and offers to open it:
 
 ```
 Web UI:    http://127.0.0.1:7340
@@ -28,7 +28,7 @@ To turn it off, take the tick away in the same way. The password goes with it, a
 
 ## Settings
 
-They are in `agent.yaml` in the agent's folder. After a change, run the install command again and go through the questions.
+They are in `agent.yaml` in the agent's folder. After a change, run `connectome configure` and go through all its settings.
 
 | Setting | What it is |
 | --- | --- |

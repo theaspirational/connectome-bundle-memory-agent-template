@@ -930,7 +930,7 @@
             "help": "Lets the agent search and read everything that was ever said in its conversation, also what no longer fits into its working room. Without this it has only its summaries of it."
           },
           "settings.web": {
-            "help": "A page in your browser with everything of the agent: its conversation, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again."
+            "help": "A page in your browser with everything of the agent: its conversation, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run connectome configure."
           }
         }
       }
@@ -1027,7 +1027,7 @@
       },
       "settings.shell": {
         "label": "Shell: commands on this computer",
-        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on or off later, run the install command again.",
+        "help": "Lets the agent run commands on this computer with everything your account can do: read and change your files, start programs, use what you are signed in to. On a Mac, windows may then ask whether it may read your music, photos or other folders: Don't Allow is fine, the agent works without them. Without Shell the agent works too. To turn it on or off later, run connectome configure.",
         "default": "on",
         "choices": [
           "off",
@@ -1173,7 +1173,7 @@
       },
       "settings.self_manage": {
         "label": "Its own settings and connectors",
-        "help": "Lets the agent change its own settings and connectors, add new ones and restart itself. A connector is a program, so the agent can then start programs on this computer with everything your account can do, also when Shell is off, and text that it reads could try to talk it into that. To turn it off later, run the install command again.",
+        "help": "Lets the agent change its own settings and connectors, add new ones and restart itself. A connector is a program, so the agent can then start programs on this computer with everything your account can do, also when Shell is off, and text that it reads could try to talk it into that. To turn it off later, run connectome configure.",
         "default": "on",
         "choices": [
           "off",
@@ -1208,7 +1208,7 @@
       "settings.web": {
         "label": "Web UI: a page in your browser",
         "menu": "connectors",
-        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run the install command again.",
+        "help": "A page in your browser with everything of the agent: its conversation, its memory's work, its connectors and settings. It opens on this computer only, with a password that the installer makes. Its buttons can also hide or take back messages and change settings, so it is for people who know what they do. To turn it on or off later, run connectome configure.",
         "default": "on",
         "choices": [
           "off",
