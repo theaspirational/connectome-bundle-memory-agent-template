@@ -210,6 +210,11 @@ def check_categories():
         require(f"- `{name}`: {tool['label']}" in page, "docs/tools.md: " + name)
         require("always" not in tool or tool["always"].endswith("."), "why " + name + " stays on")
     require(all(f"### {each['title']}\n" in page for each in categories), "docs/tools.md: the categories")
+    for each in categories:
+        part = page.split(f"**{each['title']}**\n", 1)[-1].split("\n**", 1)[0].split("\n#", 1)[0]
+        for row in each["rows"]:
+            label = "Telegram" if row == "settings.telegram_owner" else prompts[row]["label"].split(": ")[0] if row in prompts else None
+            require(label is None or f"| {label} |" in part, "docs/tools.md: " + row + " under " + each["title"])
     # Without these the memory, a helper's report or the way to the rarely used tools would be gone.
     require({name for name, tool in tools if "always" in tool} == {"memory--search", "memory--read", "memory--timeline", "subagent--return", "deliver_summary", "cancel_tuneout",
             *("toolsets--" + each for each in ("open", "act", "look", "close"))}, "what stays on")

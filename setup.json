@@ -888,7 +888,7 @@
         }
       },
       {
-        "title": "Chats and waking up",
+        "title": "Chats and wake-ups",
         "group": "Built into Connectome",
         "rows": [
           "settings.web",
@@ -1180,7 +1180,7 @@
       },
       {
         "title": "This computer",
-        "group": "Separate programs that it uses",
+        "group": "Separate programs",
         "about": "Programs of their own, which the agent is connected to.",
         "rows": [
           "settings.shell",
@@ -1379,7 +1379,7 @@
       },
       {
         "title": "Other chats",
-        "group": "Separate programs that it uses",
+        "group": "Separate programs",
         "about": "Programs of their own, which bring it the messages of another service.",
         "rows": [
           "settings.telegram_owner"

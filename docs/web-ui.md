@@ -4,7 +4,7 @@ The agent has a page for your browser. The installer shows it ticked for a new a
 
 ## Turn it on and open it
 
-Leave **Web UI** ticked in the installer. For an agent you have, run `connectome configure`, open "Chats and waking up" and tick it there. The installer makes a password, waits until the page answers, shows the way in and offers to open it:
+Leave **Web UI** ticked in the installer. For an agent you have, run `connectome configure`, open "Chats and wake-ups" and tick it there. The installer makes a password, waits until the page answers, shows the way in and offers to open it:
 
 ```
 Web UI:    http://127.0.0.1:7340
