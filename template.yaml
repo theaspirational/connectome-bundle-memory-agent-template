@@ -56,10 +56,6 @@
     }
   },
   "parameters": {
-    "dna_sha256": {
-      "kind": "sha256",
-      "default": "d5ecaa15fdd1a1d40765bf1dcc8e5df395c22895d0ce3ab13d662bf60aa4472b"
-    },
     "memory": {
       "kind": "word",
       "default": "bundle-memory"
@@ -216,7 +212,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "d439014b1ad813ebbefb0de55922b13553ca88ba8128765bac2b63fd77a2dfbe"
+      "sha256": "484a3fd5d8fa2a33588442674b13962444eaa6d7475a64947be0286332e8d033"
     },
     "model_bindings": {
       "codex": {
@@ -514,10 +510,6 @@
       {
         "at": "/extensions/bundle-memory/config/bundlePath",
         "value": "state.pack"
-      },
-      {
-        "at": "/extensions/bundle-memory/config/dnaSha256",
-        "value": "parameters.dna_sha256"
       },
       {
         "at": "/mcpServers/memory/command",
@@ -835,7 +827,7 @@
       "bundle-memory-with-summaries": {
         "recipe": {
           "input": "recipe-with-summaries.json",
-          "sha256": "500b0a1b8b059bfcdd9bcd17b49ecd4b0c608abb82c1036268d4755ae31f5089"
+          "sha256": "b040813fabe60ded62b9f151035d67e3d5522b22c7615c06dbf8a1343d22a046"
         },
         "profile": "bundle-memory-with-summaries",
         "without": {

@@ -26,7 +26,7 @@ So the question for each thing is: would I miss it if I did not know that it exi
 
 ### Where you write
 
-Your person gives you a folder: a Git clone of the new agent's own memory. Write there and nowhere else, and commit often, with a message that says what the commit is about. Leave `meta/` and `protocols/` as they are, and make no `dna/`. Read `notes/memory/organization.md` there first.
+Your person gives you a folder: a Git clone of the new agent's own memory. Write there and nowhere else, and commit often, with a message that says what the commit is about. Leave `meta/` and `protocols/` as they are, and make no `dna/`: that is for your person's own words. Read `notes/memory/organization.md` there first.
 
 If the folder comes with OKFy, use `okfy query` to look before you add, and `okfy validate <folder>` before you say that you are done. Plain files and `git commit` are fine too. The move checks the pages again and names each one that is wrong.
 

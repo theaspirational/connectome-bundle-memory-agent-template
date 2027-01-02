@@ -30,7 +30,6 @@
       "path": "index.ts",
       "config": {
         "bundlePath": null,
-        "dnaSha256": null,
         "dnaAlertKind": "bundle-dna-unavailable",
         "gitPublication": true,
         "readBeforeWrite": {

@@ -30,7 +30,7 @@ Edit the pack of your installed agent. The [starter tree](../seed/) is a referen
 | [notes/](../seed/notes/) | Searchable evidence, project details, history and decisions |
 | `notes/timeline/` | One page per reviewed stretch of conversation, written by the Host after each Memory Review |
 | [meta/](../seed/meta/) and [protocols/](../seed/protocols/) | Bundle configuration, generated records and OKFy guidance |
-| `dna/` | Your own fixed instructions, which no Review changes. They come first in every request. A new agent has none |
+| `dna/` | Your own fixed instructions, which no Review changes. They come first in every request. A new agent has none. A change that you commit is used from the agent's next window on |
 
 What the memory itself needs the model to know is not in these files, so that no edit of yours can take it away: when to look things up, that an old approval permits nothing new, whom not to tell what, where to answer, and what core is. That text is in the recipe, as `prompts.corePreamble` in [recipe.json](../recipe.json) and [recipe-with-summaries.json](../recipe-with-summaries.json). It stands over core in every request and comes with each release.
 
@@ -149,4 +149,18 @@ To begin a new topic in the same conversation and the same memory, write `/newto
 
 A late Gap Review covers a stretch that no Review could credit in time. It uses the agent's own model, unless your recipe names another one for it; if that one cannot be used, the agent's own model takes over. The Host retries an open gap after 24 hours, again after 24 hours and then every 7 days. It does not retry a gap once Git shows that its notes were already changed. A late Review writes one timeline page. It can add to topic pages that exist, and creates none. Where the stretch differs from a page, the later of the two counts, by the date of what happened: the agent adds what changed right after the older statement, with its date, and Idle Review later makes one of the two. The older text is never taken away by a late Review. What has no page yet stays on its timeline page for Idle Review. It never changes core rules: where the stretch shows a new or corrected rule, it quotes it in its timeline page under "For core:", with who said it and when, and a later Idle Review can check that against the current core. Review does not grant new permissions.
 
-For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming. Use the Host owner adoption procedure for manual DNA changes, the first file of a `dna/` included: the recipe pins what is in there, and with an edit alone the agent stops answering until the pin and the state follow. A rule of yours in `core/` needs none of that.
+For manual maintenance, pause writers and start from the latest clean pack. Keep the pack UID and ledger intact. Check changes with `okfy index <pack>` and `okfy validate <pack>` and commit the intended changes before resuming.
+
+### Your own edits
+
+Edit `core/`, `notes/` or `dna/` in the agent's memory folder and commit. That is all: no command, no restart and no change of a recipe.
+
+| | When the agent has your commit | An edit that isn't committed |
+| --- | --- | --- |
+| `notes/`, facts, rules in `notes/` | At its next search or read | Not read. A Review leaves that page alone until you commit or undo it |
+| `core/` | From its next window on | Not read. Reviews record nothing until you commit or undo it, so that they never write over your draft; the agent goes on answering |
+| `dna/` | From its next window on | Not read, and it holds nothing up. You are told once that it waits for a commit |
+
+The next window begins after any Review, manual or automatic, and with `/newtopic`. Until then the agent works with what it began the window with, also over a restart.
+
+DNA files are called `NN-name.md`, for example `dna/10-style.md`: two digits, a hyphen, small letters, digits and hyphens. They hold plain UTF-8 text and are no links. Together they may take about a quarter of the model's context. When new DNA is in use, you get one line with the commit, its author and the files. If a file can't be used, the agent keeps the DNA that it had, and you are told which file it is and why. To take the DNA away, delete the files and commit.

@@ -59,8 +59,8 @@ def verify_seed():
     require("bundle_uid:" not in (root / "seed/meta/purpose.md").read_text(), "fresh UID")
     # What the system tells the agent is in the recipe, so that no edit of the person's takes it away. The memory begins without DNA and without a rule.
     require(not [path for path in {**head, **dict.fromkeys(changed)} if path.startswith(("dna/", "core/"))], "no words of the system in the files of a new agent")
-    none = hashlib.sha256(b"connectome.bundle-memory.dna.manifest.v1\0" + bytes(4)).hexdigest()  # the Host's digest of no DNA at all
-    require(template["parameters"]["dna_sha256"]["default"] == none and "frozen" not in template["state"]["pack"], "the digest of a new agent's DNA")
+    # A person may give it DNA at any time: the Host takes a committed change up by itself, so nothing here may hold one still.
+    require("dnaSha256" not in recipe["extensions"]["bundle-memory"]["config"] and "frozen" not in template["state"]["pack"], "no pin of the DNA")
     require("ownerAdoption" not in recipe["extensions"]["bundle-memory"]["config"], "fresh pack")
 
 
