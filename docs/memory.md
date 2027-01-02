@@ -60,7 +60,7 @@ Two numbers size the conversation, both in tokens, and everything else follows f
 
 What the model itself takes comes with the template, beside its models (`limits` in [template.yaml](../template.yaml)), and connectome-kitchen puts it into the recipe, also when you change the model. Those of the ChatGPT models are the `max_context_window` of the Codex client's own list, and those of Claude are from Anthropic's documentation, both read on 30 December 2026. A hard limit over it is lowered to it, and the soft one in proportion. For a model that is not in the list, your hard limit is the only limit.
 
-With `pass_hard_limit: yes` a request may go past the hard limit, up to what the model takes, but only where the agent would otherwise have to stop in the middle of a task, or a Review could not be finished. The log and the agent's notices say each time that it did. A new agent does not, unless you say yes when you install it.
+With `pass_hard_limit: yes` a request may go past the hard limit, up to the context limit of the model at its provider (1000000 tokens for Claude Opus 5, for example; the installer names the number of the model that you chose), but only where the agent would otherwise have to stop in the middle of a task, or a Review could not be finished. The log and the agent's notices say each time that it did. A new agent does not, unless you say yes when you install it.
 
 An agent from before these settings has 60% and 100% of its old size (`context_max`) as its two limits, and may pass the hard one. Before, only its Reviews could. Now a long task may too, where it would otherwise have to stop. An update at a terminal asks whether you want that, and says so where nobody can be asked.
 
