@@ -216,7 +216,7 @@
     "model": "gpt-6.3-astra",
     "recipe": {
       "input": "recipe.json",
-      "sha256": "b0aa809cf45a2805f74d76a783c676f64cbbbc6df7623f4693c9bd402151102a"
+      "sha256": "ae19c854609179b2c50cca12ff286a619c0771ff71ccc13dd136545e9899ca24"
     },
     "model_bindings": {
       "codex": {
@@ -835,7 +835,7 @@
       "bundle-memory-with-summaries": {
         "recipe": {
           "input": "recipe-with-summaries.json",
-          "sha256": "0b5c41be93731899c0d9c1fe3c56b7c9023ffa63d7f62eec7f0cad6adf39f99a"
+          "sha256": "500b0a1b8b059bfcdd9bcd17b49ecd4b0c608abb82c1036268d4755ae31f5089"
         },
         "profile": "bundle-memory-with-summaries",
         "without": {
@@ -864,7 +864,7 @@
       "summaries": {
         "recipe": {
           "input": "recipe-summaries.json",
-          "sha256": "6b4b21c0592e5b2817fe2883d6d429f4ef0e34e406a1e336ef868e6abc6f96dc"
+          "sha256": "29e865126043226f8c9cfa6267732aac47dcbac6cf2ba849dc877920adb78fca"
         },
         "profile": "summaries",
         "plugin": {

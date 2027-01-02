@@ -331,6 +331,9 @@ def check_kinds():
         text = text.splitlines()
         require([line for line in text if not line.startswith("- Looking things up: ")] == [line for line in
                 recipe["extensions"]["bundle-memory"]["config"]["prompts"]["corePreamble"].splitlines() if not line.startswith("- Looking things up: ")], "one text of the system")
+    # An agent goes on while its person is away (docs/memory.md): each way to remember says so, in the same words.
+    told = [line.partition("our person ")[2] for each in (words["prompts"]["corePreamble"], alone["agent"]["systemPrompt"]) for line in each.splitlines() if "our person may be away" in line]
+    require(len(told) == 2 and told[0] == told[1], "what an agent does while its person is away")
     require(not re.search("timeline|idle_work|open record|host's list|host lists", words["prompts"]["corePreamble"] + words["reviewInstructions"] + words["nativeReview"]["v1IdleReview"]["instructions"]), "no timeline in the instructions with summaries")
     require(differences(recipe, alone) == {"/name", "/extensions", "/mcpServers/memory", "/subconscious/voice", "/agent/systemPrompt", "/agent/strategy/type",
                                            "/agent/strategy/maxMessageTokens", "/agent/contextSoftLimit", "/agent/mayPassHardLimit"}, "the recipe of summaries alone")
